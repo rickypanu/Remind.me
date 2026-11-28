@@ -29,8 +29,8 @@
     }
   ],
   "start_url": "/",
-  "background_color": "#f6f2e9",
-  "theme_color": "#f6f2e9",
+  "background_color": "#f6f7fb",
+  "theme_color": "#f6f7fb",
   "display": "standalone",
   "orientation": "any",
   "description": "Specific, daily and weekly reminders delivered to Telegram and your browser.",

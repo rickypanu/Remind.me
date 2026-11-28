@@ -129,7 +129,6 @@ export default function AppearanceSettings() {
             Black uses the Minimalism theme. Colours change buttons, links and highlights across the app.
           </p>
         </div>
-        <LookPicker name="font" />
         <LookPicker name="cards" />
         <LookPicker name="density" />
       </div>

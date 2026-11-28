@@ -237,7 +237,6 @@ html.dark input, html.dark textarea, html.dark select { color-scheme: dark; }
    ===================================================================== */
 html[data-theme="minimal"] {
   --page-bg: #fafafa;
-  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", Roboto, Arial, sans-serif;
   --radius-xs: 2px; --radius-sm: 2px; --radius-md: 3px; --radius-lg: 4px;
   --radius-xl: 4px; --radius-2xl: 6px; --radius-3xl: 6px; --radius-4xl: 8px;
   --shadow-2xs: none; --shadow-xs: none; --shadow-sm: none; --shadow-md: none;
@@ -355,8 +354,6 @@ html[data-theme="minimal"] {
   --color-teal-900: #000000;
   --color-teal-950: #000000;
 }
-html[data-theme="minimal"] body { font-family: var(--font-sans); letter-spacing: -0.005em; }
-html[data-theme="minimal"] [class*="font-["] { font-family: var(--font-sans); }
 
 
 /* arbitrary radii & shadows that tokens can't reach */
@@ -543,10 +540,10 @@ html.dark[data-theme="minimal"] [class~="bg-[#E5E5EA]"] { background-color: #1c1
    Replaces hard-coded hex colours so every theme (light / dark / minimal) applies everywhere.
    ===================================================================== */
 :root {
-  --rm-page: #F6FAFF;
-  --rm-soft: #EEF4FB;
-  --rm-soft-2: #E4EFFC;
-  --rm-hero-top: #E6F0FF;
+  --rm-page: #f6f7fb;
+  --rm-soft: #eceff5;
+  --rm-soft-2: #e3e7ef;
+  --rm-hero-top: #f6f7fb;
   --rm-ink: #1E293B;
   --rm-accent: #2563EB;
   --rm-icon-bg: #DBEAFE;
@@ -558,9 +555,9 @@ html.dark[data-theme="minimal"] [class~="bg-[#E5E5EA]"] { background-color: #1c1
 }
 html.dark {
   --rm-page: #0f1117;
-  --rm-soft: #232833;
-  --rm-soft-2: #1c2029;
-  --rm-hero-top: #151b2b;
+  --rm-soft: #1a1e28;
+  --rm-soft-2: #171b24;
+  --rm-hero-top: #0f1117;
   --rm-ink: #f1f4f9;
   --rm-accent: #60a5fa;
   --rm-icon-bg: #1e3a5f;
@@ -687,10 +684,6 @@ html[data-theme="classic"][data-accent="indigo"]:not(.dark) {
   --rm-cta-1: #e0e7ff;
   --rm-cta-2: #eef2ff;
   --rm-cta-3: #e0e7ff;
-  --rm-hero-top: #e0e7ff;
-  --rm-page: color-mix(in oklab, #eef2ff 55%, #ffffff);
-  --rm-soft: color-mix(in oklab, #e0e7ff 60%, #ffffff);
-  --rm-soft-2: #e0e7ff;
 }
 html[data-theme="classic"][data-accent="indigo"].dark {
   --color-blue-400: #818cf8;
@@ -704,7 +697,6 @@ html[data-theme="classic"][data-accent="indigo"].dark {
   --rm-cta-1: color-mix(in oklab, #6366f1 14%, #0f1117);
   --rm-cta-2: color-mix(in oklab, #6366f1 10%, #0f1117);
   --rm-cta-3: color-mix(in oklab, #6366f1 14%, #0f1117);
-  --rm-hero-top: color-mix(in oklab, #6366f1 9%, #0f1117);
 }
 html[data-theme="classic"][data-accent="violet"]:not(.dark) {
   --color-blue-50: #f5f3ff;
@@ -745,10 +737,6 @@ html[data-theme="classic"][data-accent="violet"]:not(.dark) {
   --rm-cta-1: #ede9fe;
   --rm-cta-2: #f5f3ff;
   --rm-cta-3: #ede9fe;
-  --rm-hero-top: #ede9fe;
-  --rm-page: color-mix(in oklab, #f5f3ff 55%, #ffffff);
-  --rm-soft: color-mix(in oklab, #ede9fe 60%, #ffffff);
-  --rm-soft-2: #ede9fe;
 }
 html[data-theme="classic"][data-accent="violet"].dark {
   --color-blue-400: #a78bfa;
@@ -762,7 +750,6 @@ html[data-theme="classic"][data-accent="violet"].dark {
   --rm-cta-1: color-mix(in oklab, #8b5cf6 14%, #0f1117);
   --rm-cta-2: color-mix(in oklab, #8b5cf6 10%, #0f1117);
   --rm-cta-3: color-mix(in oklab, #8b5cf6 14%, #0f1117);
-  --rm-hero-top: color-mix(in oklab, #8b5cf6 9%, #0f1117);
 }
 html[data-theme="classic"][data-accent="pink"]:not(.dark) {
   --color-blue-50: #fdf2f8;
@@ -803,10 +790,6 @@ html[data-theme="classic"][data-accent="pink"]:not(.dark) {
   --rm-cta-1: #fce7f3;
   --rm-cta-2: #fdf2f8;
   --rm-cta-3: #fce7f3;
-  --rm-hero-top: #fce7f3;
-  --rm-page: color-mix(in oklab, #fdf2f8 55%, #ffffff);
-  --rm-soft: color-mix(in oklab, #fce7f3 60%, #ffffff);
-  --rm-soft-2: #fce7f3;
 }
 html[data-theme="classic"][data-accent="pink"].dark {
   --color-blue-400: #f472b6;
@@ -820,7 +803,6 @@ html[data-theme="classic"][data-accent="pink"].dark {
   --rm-cta-1: color-mix(in oklab, #ec4899 14%, #0f1117);
   --rm-cta-2: color-mix(in oklab, #ec4899 10%, #0f1117);
   --rm-cta-3: color-mix(in oklab, #ec4899 14%, #0f1117);
-  --rm-hero-top: color-mix(in oklab, #ec4899 9%, #0f1117);
 }
 html[data-theme="classic"][data-accent="orange"]:not(.dark) {
   --color-blue-50: #fff7ed;
@@ -861,10 +843,6 @@ html[data-theme="classic"][data-accent="orange"]:not(.dark) {
   --rm-cta-1: #ffedd5;
   --rm-cta-2: #fff7ed;
   --rm-cta-3: #ffedd5;
-  --rm-hero-top: #ffedd5;
-  --rm-page: color-mix(in oklab, #fff7ed 55%, #ffffff);
-  --rm-soft: color-mix(in oklab, #ffedd5 60%, #ffffff);
-  --rm-soft-2: #ffedd5;
 }
 html[data-theme="classic"][data-accent="orange"].dark {
   --color-blue-400: #fb923c;
@@ -878,7 +856,6 @@ html[data-theme="classic"][data-accent="orange"].dark {
   --rm-cta-1: color-mix(in oklab, #f97316 14%, #0f1117);
   --rm-cta-2: color-mix(in oklab, #f97316 10%, #0f1117);
   --rm-cta-3: color-mix(in oklab, #f97316 14%, #0f1117);
-  --rm-hero-top: color-mix(in oklab, #f97316 9%, #0f1117);
 }
 html[data-theme="classic"][data-accent="green"]:not(.dark) {
   --color-blue-50: #ecfdf5;
@@ -919,10 +896,6 @@ html[data-theme="classic"][data-accent="green"]:not(.dark) {
   --rm-cta-1: #d1fae5;
   --rm-cta-2: #ecfdf5;
   --rm-cta-3: #d1fae5;
-  --rm-hero-top: #d1fae5;
-  --rm-page: color-mix(in oklab, #ecfdf5 55%, #ffffff);
-  --rm-soft: color-mix(in oklab, #d1fae5 60%, #ffffff);
-  --rm-soft-2: #d1fae5;
 }
 html[data-theme="classic"][data-accent="green"].dark {
   --color-blue-400: #34d399;
@@ -936,7 +909,6 @@ html[data-theme="classic"][data-accent="green"].dark {
   --rm-cta-1: color-mix(in oklab, #10b981 14%, #0f1117);
   --rm-cta-2: color-mix(in oklab, #10b981 10%, #0f1117);
   --rm-cta-3: color-mix(in oklab, #10b981 14%, #0f1117);
-  --rm-hero-top: color-mix(in oklab, #10b981 9%, #0f1117);
 }
 html[data-theme="classic"][data-accent="teal"]:not(.dark) {
   --color-blue-50: #f0fdfa;
@@ -977,10 +949,6 @@ html[data-theme="classic"][data-accent="teal"]:not(.dark) {
   --rm-cta-1: #ccfbf1;
   --rm-cta-2: #f0fdfa;
   --rm-cta-3: #ccfbf1;
-  --rm-hero-top: #ccfbf1;
-  --rm-page: color-mix(in oklab, #f0fdfa 55%, #ffffff);
-  --rm-soft: color-mix(in oklab, #ccfbf1 60%, #ffffff);
-  --rm-soft-2: #ccfbf1;
 }
 html[data-theme="classic"][data-accent="teal"].dark {
   --color-blue-400: #2dd4bf;
@@ -994,7 +962,6 @@ html[data-theme="classic"][data-accent="teal"].dark {
   --rm-cta-1: color-mix(in oklab, #14b8a6 14%, #0f1117);
   --rm-cta-2: color-mix(in oklab, #14b8a6 10%, #0f1117);
   --rm-cta-3: color-mix(in oklab, #14b8a6 14%, #0f1117);
-  --rm-hero-top: color-mix(in oklab, #14b8a6 9%, #0f1117);
 }
 
 

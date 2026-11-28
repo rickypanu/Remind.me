@@ -48,7 +48,6 @@ button:not(:disabled), a[role="button"] { -webkit-tap-highlight-color: transpare
 @media (min-width: 1024px) { html { scroll-padding-top: 6rem; } }
 
 /* ---- Shared page styles (were inline <style> blocks injected with dangerouslySetInnerHTML; finding Q8) ---- */
-.rm-display { font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; }
 
 @keyframes rm-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .rm-rise { animation: rm-rise .45s ease-out both; }

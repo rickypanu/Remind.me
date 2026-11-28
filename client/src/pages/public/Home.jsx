@@ -273,7 +273,7 @@ export default function Home() {
             </div>
             <div className="rs-device">
               <h3>Android app</h3>
-              <p className="rs-device-note" style={{ color: "#f6f2e9", fontSize: 17 }}>
+              <p className="rs-device-note" style={{ color: "#f6f7fb", fontSize: 17 }}>
                 Alarm-style alerts with your own sound, a home-screen widget for the next deadline, and full offline use.
               </p>
               <a href={SITE.apkUrl} className="rs-btn rs-btn--gold rs-btn--small" style={{ justifySelf: "start" }}>

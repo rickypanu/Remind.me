@@ -1,15 +1,6 @@
-/** Per-device "look" choices: font, card style and density. Saved in localStorage, applied as data attributes on <html>.
- *  Keep the keys and ids in sync with the inline script in index.html and the [data-font] / [data-cards] / [data-density] rules in design.css. */
+/** Per-device "look" choices: card style and density (the font is the same everywhere). Saved in localStorage, applied as data attributes on <html>.
+ *  Keep the keys and ids in sync with the inline script in index.html and the [data-cards] / [data-density] rules in design.css. */
 export const LOOK_OPTIONS = {
-  font: {
-    label: "Font",
-    items: [
-      { id: "brand", label: "Calm Clock", hint: "Serif headings, clean body" },
-      { id: "bricolage", label: "Bold", hint: "Bricolage Grotesque" },
-      { id: "clean", label: "Clean", hint: "Schibsted Grotesk" },
-      { id: "system", label: "System", hint: "Your device font" },
-    ],
-  },
   cards: {
     label: "Cards",
     items: [
@@ -26,7 +17,7 @@ export const LOOK_OPTIONS = {
     ],
   },
 };
-export const LOOK_DEFAULTS = { font: "brand", cards: "soft", density: "cozy" };
+export const LOOK_DEFAULTS = { cards: "soft", density: "cozy" };
 const key = (name) => `remindme-look-${name}`;
 
 export function readLook() {

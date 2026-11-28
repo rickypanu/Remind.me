@@ -62,7 +62,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <div className="min-h-screen bg-background text-gray-900 font-sans">
+        <div className="min-h-screen bg-[color:var(--rm-page)] text-gray-900 font-sans">
           <AppToaster />
           <OfflineBootstrap />
           <ConnectionStatus />

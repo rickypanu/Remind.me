@@ -25,8 +25,8 @@ export const ACCENTS = [
 const ACCENT_IDS = ACCENTS.map((a) => a.id);
 
 const META_COLORS = {
-  "classic-light": "#f6f2e9",
-  "classic-dark": "#0d0f12",
+  "classic-light": "#f6f7fb",
+  "classic-dark": "#0f1117",
   "minimal-light": "#fafafa",
   "minimal-dark": "#0a0a0a",
 };

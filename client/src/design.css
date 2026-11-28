@@ -88,16 +88,16 @@
 
 /* Page surfaces (light, classic): off-white page, white cards, tinted soft fills that follow the accent. */
 html:not(.dark):not([data-theme="minimal"]) {
-  --rm-page: #f6f2e9;
-  --rm-soft: #efe9dc;
-  --rm-soft-2: #e6dfcf;
-  --rm-hero-top: #f6f2e9;
+  --rm-page: #f6f7fb;
+  --rm-soft: #eceff5;
+  --rm-soft-2: #e3e7ef;
+  --rm-hero-top: #f6f7fb;
   --rm-ink: #14161f;
   --rm-accent: var(--color-blue-600);
   --rm-icon-bg: var(--color-blue-100);
   --rm-cta-1: var(--color-blue-50);
-  --rm-cta-2: #efe9dc;
-  --rm-cta-3: #f6f2e9;
+  --rm-cta-2: #eceff5;
+  --rm-cta-3: #f6f7fb;
   --rm-toast-bg: #14161f;
 }
 html.dark:not([data-theme="minimal"]) { --rm-accent: var(--color-blue-400); }
@@ -185,7 +185,7 @@ html.dark .dl-next { background: var(--color-blue-800); }
 
 /* Premium charcoal dark: a slate-charcoal page, raised cards with a fine border (loaded after theme.css). */
 html.dark:not([data-theme="minimal"]) {
-  --page-bg: #0d0f12;
+  --page-bg: #0f1117;
   --dk-card: #15181d;
   --color-white: #15181d;
   --color-gray-50: #1a1e24;   --color-slate-50: #1a1e24;   --color-zinc-50: #1a1e24;
@@ -203,12 +203,19 @@ html.dark:not([data-theme="minimal"]) .bg-white.border { border-color: rgba(255,
 /* ---------------------------------------------------------------------------------------------------------
  * Look: what the visitor picked in Profile > Look (utils/look.js). Calm Clock is the default.
  * ------------------------------------------------------------------------------------------------------- */
-html { --font-display: "Fraunces", "Iowan Old Style", ui-serif, Georgia, serif; --rs-display: var(--font-display); }
-html h1, html h2, html h3 { font-weight: 600; letter-spacing: -0.02em; }
-html[data-font="bricolage"] { --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif; --rs-display: var(--font-display); }
-html[data-font="bricolage"] h1, html[data-font="bricolage"] h2, html[data-font="bricolage"] h3 { font-weight: 700; letter-spacing: -0.03em; }
-html[data-font="clean"] { --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; --font-display: var(--font-sans); --rs-display: var(--font-display); --rs-body: var(--font-sans); }
-html[data-font="system"] { --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; --font-display: var(--font-sans); --rs-display: var(--font-sans); --rs-body: var(--font-sans); }
+/* One type system on every page (public site, app, auth, settings): Instrument Sans for text, Bricolage Grotesque
+   for headings. The public site's --rs-* fonts point at the same two, so nothing can drift apart. */
+html {
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Arabic", Roboto, Arial, sans-serif;
+  --rs-display: var(--font-display);
+  --rs-body: var(--font-sans);
+}
+html h1, html h2, html h3 { font-weight: 700; letter-spacing: -0.03em; }
+html h4 { font-weight: 650; }
+.rs h1, .rs h2, .rs h3, .rs h4 { font-weight: 700; letter-spacing: -0.03em; }
+/* Form controls and anything with an arbitrary font class use the same text font. */
+input, textarea, select, button { font-family: inherit; }
+[class*="font-["] { font-family: var(--font-sans); }
 
 html[data-density="compact"] { --spacing: 0.19rem; }
 

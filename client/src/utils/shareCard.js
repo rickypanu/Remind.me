@@ -46,7 +46,7 @@ export function drawShareCard(canvas, { name, streak = 0, best = 0, doneToday = 
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#f6f2e9";
+  ctx.fillStyle = "#f6f7fb";
   ctx.fillRect(0, 0, W, H);
 
   // Card: flat ultramarine panel with a hard offset shadow, like the site.
@@ -60,7 +60,7 @@ export function drawShareCard(canvas, { name, streak = 0, best = 0, doneToday = 
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = "#f6f2e9";
+  ctx.fillStyle = "#f6f7fb";
   ctx.textAlign = "center";
   ctx.font = `700 40px ${FONT}`;
   ctx.fillText(name ? `${name}'s streak` : "My streak", W / 2 - 16, 270);
