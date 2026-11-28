@@ -14,6 +14,7 @@ import confetti from "../../utils/confetti";
 import { takePendingInvite } from "../../utils/invite";
 import { socialApi } from "../../api";
 import { PENDING_KEY } from "../../components/site/TryIt";
+import { syncLearning } from "../../utils/learning";
 import useMe, { userIdOf } from "../../hooks/useMe";
 import useDashboardTasks from "../../hooks/useDashboardTasks";
 import { filterByIstDate, greetingForHour } from "./buckets";
@@ -110,6 +111,11 @@ export default function Dashboard() {
       }
     } catch { /* ignore a malformed value */ }
   }, [userId, t]);
+
+  // What quick add learned on other devices (encrypted on the account) is merged in once per visit.
+  useEffect(() => {
+    if (userId) syncLearning();
+  }, [userId]);
 
   // A friend's invite link (/join/CODE) is used once the person is signed in.
   useEffect(() => {

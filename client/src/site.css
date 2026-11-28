@@ -330,7 +330,7 @@ html.dark .rs {
 
 /* Brand mark (the RM monogram, drawn from /rm-mark.png so it follows the colour of its tile) */
 .rm-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; background: var(--rs-blue, #2a47d9); border-radius: 24%; position: relative; }
-.rm-mark::after { content: ""; width: 64%; height: 64%; background: #fff; -webkit-mask: url(/rm-mark.png) center / contain no-repeat; mask: url(/rm-mark.png) center / contain no-repeat; }
+.rm-mark::after { content: ""; width: 78%; height: 78%; background: #fff; -webkit-mask: url(/rm-mark.png) center / contain no-repeat; mask: url(/rm-mark.png) center / contain no-repeat; }
 
 /* No visible vertical scrollbar anywhere on the site; scrolling itself (wheel, touch, keys) is unchanged. */
 html { scrollbar-width: none; -ms-overflow-style: none; }

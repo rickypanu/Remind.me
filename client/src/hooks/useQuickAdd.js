@@ -1,6 +1,7 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createTask } from "../offline/taskStore";
-import { parseQuick } from "../utils/quickParse";
+import { smartParse } from "../utils/smartAdd";
+import { LEARNING_EVENT, habitsChanged, rememberAcronyms } from "../utils/learning";
 import { learnHabit } from "../utils/timeHabits";
 import { loadHabits, saveHabits } from "../utils/habits";
 import { pingServer } from "../utils/warmup";
@@ -22,9 +23,15 @@ export default function useQuickAdd() {
   const [habits, setHabits] = useState(loadHabits);
   const habitsRef = useRef(habits);
   habitsRef.current = habits;
+  // The account copy arrived, or "Forget" was pressed: read the usual times again.
+  useEffect(() => {
+    const reload = () => setHabits(loadHabits());
+    window.addEventListener(LEARNING_EVENT, reload);
+    return () => window.removeEventListener(LEARNING_EVENT, reload);
+  }, []);
 
   const add = useCallback(async (text) => {
-    const parsed = parseQuick(text, Date.now(), habitsRef.current);
+    const parsed = smartParse(text, Date.now(), habitsRef.current);
     if (!parsed) return null;
     const task = await createTask(parsed.payload, { silent: true, learn: false });
     pingServer({ force: true });
@@ -32,7 +39,9 @@ export default function useQuickAdd() {
     if (learned !== habitsRef.current) {
       saveHabits(learned);
       setHabits(learned);
+      habitsChanged();
     }
+    rememberAcronyms(parsed.typedAcronyms);
     return { task, parsed };
   }, []);
 

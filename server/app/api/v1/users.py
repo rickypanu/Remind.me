@@ -1,10 +1,10 @@
 """/v1/user: profile, avatar, account deletion."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, File, Request, UploadFile
+from fastapi import APIRouter, Body, File, Request, UploadFile
 
-from app.api.deps import CurrentUser, UserId, UserSvc
+from app.api.deps import CurrentUser, QuickMemorySvc, UserId, UserSvc
 from app.core.errors import AppError
 from app.core.rate_limit import Limits, limiter
 from app.services.avatars import AvatarError, read_limited
@@ -48,3 +48,22 @@ async def delete_account(user_id: UserId, users: UserSvc) -> MessageResponse:
     """Permanently delete the user and everything stored for them (reminders, avatar, sessions, tokens)."""
     await users.delete_account(user_id)
     return MessageResponse(message="Account and all associated data permanently deleted.")
+
+
+# ---- quick-add memory: what quick add learned for this person (encrypted, follows them across browsers) ----------
+@router.get("/me/quick-memory")
+async def get_quick_memory(user_id: UserId, memory: QuickMemorySvc) -> dict:
+    return await memory.get(user_id)
+
+
+@router.put("/me/quick-memory")
+async def save_quick_memory(
+    user_id: UserId, memory: QuickMemorySvc, body: Annotated[dict[str, Any], Body()]
+) -> dict:
+    return {"updated_at": await memory.save(user_id, body.get("memory"))}
+
+
+@router.delete("/me/quick-memory", response_model=MessageResponse)
+async def forget_quick_memory(user_id: UserId, memory: QuickMemorySvc) -> MessageResponse:
+    await memory.forget(user_id)
+    return MessageResponse(message="Quick add memory cleared.")

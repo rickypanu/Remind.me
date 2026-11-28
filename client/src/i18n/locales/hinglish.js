@@ -1099,4 +1099,6 @@ export default {
 "Report (PDF)": "Report (PDF)",
 "Last day, week, month, year or your own dates": "Pichla din, hafta, mahina, saal ya apni dates",
 "Language": "Bhasha",
+"It learns your categories, usual times and short forms (like DBMS), kept encrypted with your account. Forgetting clears them on every device. Your reminders stay as they are.": "Ye aapki categories, usual time aur short forms (jaise DBMS) seekhta hai, jo aapke account ke saath encrypted rehte hain. Forget karne se har device se mit jaate hain. Aapke reminders waise hi rehte hain.",
+"Quick add has forgotten what it learned.": "Quick add ne seekha hua sab bhula diya.",
 };

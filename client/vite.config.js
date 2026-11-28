@@ -16,7 +16,7 @@ const pwaPlugin = VitePWA({
   registerType: 'prompt',
   injectRegister: false, // registration happens in src/components/UpdatePrompt.jsx
   manifest: false, // public/manifest.json is the single manifest
-  includeAssets: ['favicon.ico', 'favicon-*.png', 'apple-touch-icon.png', 'icon-*.png'],
+  includeAssets: ['favicon.ico', 'favicon-*.png', 'apple-touch-icon.png', 'icon-*.png', 'maskable-*.png'],
   workbox: {
     // Loads the push / notification / background-sync handlers inside the generated sw.js
     importScripts: ['/push-sw.js'],

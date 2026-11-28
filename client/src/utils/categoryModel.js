@@ -22,6 +22,7 @@ const SEED = {
 
 const ALPHA = 0.05; // small, so a single word that only one category knows is already convincing
 const PREFIX_WEIGHT = 0.5;
+const TRIGRAM_WEIGHT = 0.9; // spread over the trigrams of a word
 const CONFIDENT = 0.6; // share of the probability the best category needs before it is trusted
 const PERSONAL_WEIGHT = 3; // one example the person filed counts as much as three seed words
 
@@ -30,12 +31,24 @@ export function words(text) {
   return String(text || '').toLowerCase().match(/[\p{L}\p{M}]{2,}/gu) || [];
 }
 
-/** Features of a text: each word, plus ~xxxx (its first four letters) for long words, so small typos still match. */
+/**
+ * Features of a text: each word; ~xxxx (its first four letters) for long words; and #abc character trigrams of the
+ * word with its edges marked (" ab", "abc", ... "yz "). The trigrams are a tiny "embedding": spellings that share
+ * most letters share most features, so "assigment", "padhaai" or "interveiw" still land on the right category,
+ * in any script, with no model file to download.
+ */
 export function features(text) {
   const out = new Map();
   for (const w of new Set(words(text))) {
     out.set(w, 1);
     if (w.length >= 5 && /^[a-z]+$/.test(w)) out.set(`~${w.slice(0, 4)}`, PREFIX_WEIGHT);
+    if (w.length >= 4) {
+      const g = ` ${w} `;
+      const grams = [];
+      for (let i = 0; i + 3 <= g.length; i++) grams.push(g.slice(i, i + 3));
+      const each = TRIGRAM_WEIGHT / Math.sqrt(grams.length); // long words do not outvote short ones
+      for (const t of grams) out.set(`#${t}`, Math.max(out.get(`#${t}`) || 0, each));
+    }
   }
   return out;
 }

@@ -1285,4 +1285,6 @@ export default {
 "Pending": "बाकी",
 "Report (PDF)": "रिपोर्ट (PDF)",
 "Last day, week, month, year or your own dates": "पिछला दिन, हफ़्ता, महीना, साल या अपनी तारीखें",
+"It learns your categories, usual times and short forms (like DBMS), kept encrypted with your account. Forgetting clears them on every device. Your reminders stay as they are.": "यह आपकी श्रेणियाँ, सामान्य समय और छोटे रूप (जैसे DBMS) सीखता है, जो आपके खाते के साथ एन्क्रिप्टेड रहते हैं। भूलने पर ये हर डिवाइस से मिट जाते हैं। आपके रिमाइंडर वैसे ही रहते हैं।",
+"Quick add has forgotten what it learned.": "क्विक ऐड ने सीखा हुआ सब भुला दिया।",
 };

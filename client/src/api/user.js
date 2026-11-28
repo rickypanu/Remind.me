@@ -14,4 +14,8 @@ export const userApi = {
       .then((r) => r.data);
   },
   remove: () => api.delete("/user/me").then((r) => r.data),
+  // What quick add learned (categories, usual times, short forms). Encrypted on the server, used only in the browser.
+  getQuickMemory: () => api.get("/user/me/quick-memory").then((r) => r.data),
+  saveQuickMemory: (memory) => api.put("/user/me/quick-memory", { memory }).then((r) => r.data),
+  forgetQuickMemory: () => api.delete("/user/me/quick-memory").then((r) => r.data),
 };

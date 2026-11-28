@@ -6,7 +6,8 @@ import useSpeechRecognition from "../../hooks/useSpeechRecognition";
 import { feedback } from "../../feedback/feedback";
 import notify from "../../utils/notify";
 import { describeScheduleLocal, formatDueIst } from "../../utils/date";
-import { parseQuick, TIME_CHIPS } from "../../utils/quickParse";
+import { TIME_CHIPS } from "../../utils/quickParse";
+import { smartParse } from "../../utils/smartAdd";
 import { useI18n } from "../../i18n/index.jsx";
 import { dateLocale } from "../../i18n/languages";
 import { deleteTask, editTask } from "../../offline/taskStore";
@@ -56,7 +57,7 @@ export default function MagicAddForm({ isOffline, titles = [] }) {
     if (q.length < 2 || q.length > 40) return [];
     return titles.filter((x) => x.toLowerCase().startsWith(q) && x.toLowerCase() !== q).slice(0, 3);
   }, [text, titles]);
-  const preview = useMemo(() => (text.trim() ? parseQuick(text, Date.now(), habits) : null), [text, habits]);
+  const preview = useMemo(() => (text.trim() ? smartParse(text, Date.now(), habits) : null), [text, habits]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();

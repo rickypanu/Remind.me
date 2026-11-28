@@ -471,13 +471,13 @@ export default function Profile() {
             <div className="bg-white border-[1.5px] border-slate-900 rounded-[24px] p-4 shadow-[4px_4px_0_0_#14161f] flex items-center justify-between gap-4">
               <div className="text-left">
                 <p className="font-medium text-gray-900">Forget what quick add learned</p>
-                <p className="text-xs text-gray-500 mt-0.5">It learns on this device only which category you pick. Your reminders stay as they are.</p>
+                <p className="text-xs text-gray-500 mt-0.5">It learns your categories, usual times and short forms (like DBMS), kept encrypted with your account. Forgetting clears them on every device. Your reminders stay as they are.</p>
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  forgetLearning();
-                  notify.success("Quick add has forgotten your category choices.");
+                onClick={async () => {
+                  await forgetLearning();
+                  notify.success("Quick add has forgotten what it learned.");
                 }}
                 className="shrink-0 rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
               >
