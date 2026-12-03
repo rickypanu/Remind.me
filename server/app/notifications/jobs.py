@@ -30,9 +30,14 @@ from app.notifications.messages import (
     get_tomorrow_digest_copy,
 )
 from app.notifications.queries import find_recurring_projected_to_day, find_tasks
-from app.notifications.rules import REMINDER_OFFSETS, minutes_left, offsets_for, reminder_flag, reminder_window
+from app.core.config import get_settings
+from app.notifications.delivery_log import log_delivery
+from app.notifications.rules import REMINDER_OFFSETS, email_backup_offset, minutes_left, offsets_for, reminder_flag, reminder_window
+from app.services.email import send_reminder_email
+from app.services.push_actions import action_token
 from app.notifications.voice import voice_of
 from app.repositories import TaskRepository
+from app.repositories.insights import DeliveryRepository, TaskExtrasRepository
 from utils.recurrence import MISSED_GRACE, RECURRING_TYPES, advance_after_miss
 from utils.timezone import as_utc, ist_day_bounds_utc, now_ist, now_utc
 
@@ -67,6 +72,7 @@ async def _remind_one(n: Notifier, task: dict, minutes: int, now, users: dict) -
         title = f"\u2757 {title}"
     category = task.get("category", "Other")
 
+    results: list = []
     for channel in n.channels:
         flag = reminder_flag(channel, minutes)
         fields = _claim_fields(channel, minutes, now)
@@ -87,11 +93,36 @@ async def _remind_one(n: Notifier, task: dict, minutes: int, now, users: dict) -
             delivery = await n.send_telegram(user, *copy)
         else:
             copy = get_push_due_soon_copy(title, voice, seed) if minutes == 60 else get_short_reminder_copy(title, category, left, voice=voice, seed=seed)
-            delivery = await n.send_push(user, *copy)
+            # The notification carries the task and a short-lived signed token, so its Snooze / Done buttons work
+            # from the service worker without the page being open (see app/services/push_actions.py).
+            data = {"task_id": str(task["_id"]), "token": action_token(task["user_id"], task["_id"]), "tag": f"task-{task['_id']}"}
+            delivery = await n.send_push(user, *copy, data=data)
 
+        results.append(delivery)
+        await log_delivery(n.db, task=task, channel=channel, offset=minutes, result=delivery.value, now=now)
         if delivery is Delivery.FAILED:
             # try again next minute, if the grace window allows
             await TaskRepository(n.db).release_reminder(task["_id"], fields)
+
+    # E-mail backup (opt-in): once per reminder, at its 10-minute alert (or the closest one), when no channel got
+    # through this time. The claim makes it at-most-once even with several workers.
+    if user is not None and user.get("email_backup") and user.get("email") and minutes == email_backup_offset(task):
+        if results and Delivery.SENT not in results or not results and not await _already_sent(n, task, minutes):
+            mail_fields = {reminder_flag("mail", minutes): True}
+            if await TaskRepository(n.db).claim_reminder(task["_id"], reminder_flag("mail", minutes), mail_fields):
+                left = min(minutes, minutes_left(task["due_date"], now))
+                head, line = get_short_reminder_copy(task.get("title", "Reminder"), task.get("category", "Other"), left, voice=voice_of(user), seed=str(task.get("_id")))
+                try:
+                    ok = await send_reminder_email(user["email"], head, line, f"{get_settings().frontend_url.rstrip('/')}/u")
+                except Exception:  # noqa: BLE001
+                    log.warning("Backup e-mail failed", exc_info=True)
+                    ok = False
+                await log_delivery(n.db, task=task, channel="mail", offset=minutes, result="sent" if ok else "failed", now=now)
+
+
+async def _already_sent(n: Notifier, task: dict, minutes: int) -> bool:
+    """No channel was tried this minute: true when one already delivered this alert in an earlier minute."""
+    return await DeliveryRepository(n.db).was_sent(task["_id"], minutes)
 
 
 async def remind_upcoming_tasks(n: Notifier) -> None:
@@ -228,3 +259,84 @@ async def roll_missed_recurring_tasks(n: Notifier) -> int:
     if rolled:
         log.info("Rolled %d missed recurring reminder(s) to their next occurrence", rolled)
     return rolled
+
+
+
+# =====================================================================================================
+# Snoozed reminders (the "Remind in 10 min / 1 hour" buttons), every minute
+# =====================================================================================================
+async def remind_snoozed(n: Notifier) -> None:
+    now = now_utc()
+    extras = TaskExtrasRepository(n.db)
+    for task_id in await extras.snoozed_due(now):
+        if not await extras.claim_snooze(task_id, now):
+            continue
+        tasks = await find_tasks(n.db, {"_id": task_id})
+        if not tasks:
+            continue
+        task = tasks[0]
+        users = await n.load_users([task.get("user_id")])
+        user = users.get(to_object_id(task.get("user_id")))
+        if user is None:
+            continue
+        left = minutes_left(task["due_date"], now) if task.get("due_date") and as_utc(task["due_date"]) > now else 0
+        head, line = get_short_reminder_copy(task.get("title", "Reminder"), task.get("category", "Other"), left, voice=voice_of(user), seed=f"snooze|{task['_id']}")
+        data = {"task_id": str(task["_id"]), "token": action_token(task["user_id"], task["_id"]), "tag": f"task-{task['_id']}"}
+        if "web" in n.channels:
+            result = await n.send_push(user, head, line, data=data)
+            await log_delivery(n.db, task=task, channel="web", offset=0, result=result.value, now=now)
+        if "tele" in n.channels:
+            tele_head, tele_line = get_short_reminder_copy(task.get("title", "Reminder"), task.get("category", "Other"), left, html=True, voice=voice_of(user), seed=f"snooze|{task['_id']}")
+            result = await n.send_telegram(user, tele_head, tele_line)
+            await log_delivery(n.db, task=task, channel="tele", offset=0, result=result.value, now=now)
+
+
+# =====================================================================================================
+# Weekly summary, Sunday evening (opt-out in Notifications)
+# =====================================================================================================
+async def weekly_summary(n: Notifier) -> None:
+    now_local = now_ist()
+    if not await n.claim_slot("weekly-summary", now_local.strftime("%G-W%V")):
+        return
+    now = now_utc()
+    week_ago, week_ahead = now - timedelta(days=7), now + timedelta(days=7)
+    done = await find_tasks(n.db, {"status": "completed", "completed_at": {"$gte": week_ago}})
+    missed = await find_tasks(n.db, {"status": {"$ne": "completed"}, "due_date": {"$gte": week_ago, "$lt": now}})
+    coming = await find_tasks(n.db, {"status": {"$ne": "completed"}, "due_date": {"$gte": now, "$lt": week_ahead}})
+    per: dict = defaultdict(lambda: {"done": 0, "missed": 0, "coming": []})
+    for t in done:
+        per[to_object_id(t.get("user_id"))]["done"] += 1
+    for t in missed:
+        per[to_object_id(t.get("user_id"))]["missed"] += 1
+    for t in coming:
+        per[to_object_id(t.get("user_id"))]["coming"].append(t)
+    per.pop(None, None)
+    users = await n.load_users(per)
+
+    async def one(uid, s) -> None:
+        user = users.get(uid)
+        if user is None or user.get("weekly_summary") is False:
+            return
+        total = s["done"] + s["missed"]
+        if not total and not s["coming"]:
+            return
+        head = "Your week"
+        line = f"Done {s['done']} of {total} last week." if total else "A fresh week."
+        if s["coming"]:
+            nxt = sorted(s["coming"], key=lambda t: as_utc(t["due_date"]))[:3]
+            line += f" {len(s['coming'])} due this week: " + ", ".join(t.get("title", "Task") for t in nxt) + ("…" if len(s["coming"]) > 3 else "")
+        if "web" in n.channels:
+            await n.send_push(user, head, line)
+        if "tele" in n.channels:
+            await n.send_telegram(user, f"<b>{head}</b>", line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+    await n.run_bounded((one(uid, s) for uid, s in per.items()), "weekly-summary")
+
+
+async def group_fanout(n: Notifier) -> int:
+    """Finish sending big group reminders (and whole date sheets) to every member, in the background."""
+    from app.services.groups import GroupService
+    from app.services.tasks import build_task_service
+
+    groups = GroupService(n.db, build_task_service(n.db))
+    return await groups.resume_fanouts()

@@ -99,6 +99,8 @@ export async function wipeOfflineData() {
   } catch {
     /* IndexedDB unavailable: nothing was stored */
   }
+  // Quick add's memory (categories, usual times, short forms) belongs to the same account: utils/learning.js listens.
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('rm-account-data-wiped'));
 }
 
 /** If a different account signs in on this browser, drop the previous account's local copy first. */

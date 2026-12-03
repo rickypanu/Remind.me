@@ -117,7 +117,26 @@ export function learnCategory(personal, title, category) {
     }
     next.counts[category] = counts;
   }
-  return next;
+  return trimPersonal(next);
+}
+
+/**
+ * Keep the personal model small: past MAX_PERSONAL_FEATURES word weights, the smallest are dropped (the totals stay
+ * consistent). Without this the memory grows with every title for as long as someone uses the site.
+ */
+const MAX_PERSONAL_FEATURES = 6000;
+export function trimPersonal(p) {
+  const all = [];
+  for (const [cat, feats] of Object.entries(p.counts || {})) for (const [f, w] of Object.entries(feats)) all.push([cat, f, w]);
+  if (all.length <= MAX_PERSONAL_FEATURES) return p;
+  all.sort((a, b) => b[2] - a[2]);
+  const counts = {};
+  const totals = {};
+  for (const [cat, f, w] of all.slice(0, Math.round(MAX_PERSONAL_FEATURES * 0.8))) {
+    (counts[cat] ||= {})[f] = w;
+    totals[cat] = (totals[cat] || 0) + w;
+  }
+  return { ...p, counts, totals };
 }
 
 let current = emptyPersonal();

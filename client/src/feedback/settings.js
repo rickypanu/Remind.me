@@ -42,6 +42,8 @@ async function mirrorToServiceWorker(s) {
       { soundEffects: s.soundEffects, haptics: s.haptics, alertSound: s.alertSound },
       'settings'
     );
+    // Where the notification buttons (Done / Snooze) send their request: the API lives on another host.
+    tx.objectStore('kv').put((import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/+$/, ''), 'api');
     await new Promise((resolve) => (tx.oncomplete = tx.onerror = tx.onabort = resolve));
     db.close();
   } catch {

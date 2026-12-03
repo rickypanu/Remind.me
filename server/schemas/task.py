@@ -190,6 +190,12 @@ class TaskResponse(BaseModel):
     priority: Priority = "normal"
     subtasks: list[Subtask] = Field(default_factory=list)
     alert_offsets: list[int] | None = None
+    group_id: str | None = None  # set on a member's copy of a group reminder
+    group_post_id: str | None = None  # which group reminder this copy came from
+    seen_at: IstDatetime | None = None  # the member tapped "Seen"
+    group_kind: str | None = None  # "event" when the group asked for Going / Maybe / Can't
+    rsvp: str | None = None  # the member's answer to an event: going / maybe / no
+    org_id: str | None = None  # set when that group belongs to an organization (the dashboard switcher uses it)
     updated_at: IstDatetime | None = Field(default=None, description="Last change (IST): the delta-sync clock")
 
 

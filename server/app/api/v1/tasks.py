@@ -8,6 +8,7 @@ from fastapi import APIRouter, BackgroundTasks, Query, Request, status
 from app.api.deps import CurrentUser, QuickAddSvc, SocialSvc, TaskSvc, UserId
 from app.core.rate_limit import Limits, limiter
 from schemas.auth import MessageResponse
+from schemas.insights import MagicParseOut
 from schemas.task import (
     TaskCreate,
     TaskResponse,
@@ -51,7 +52,7 @@ async def magic_add(request: Request, payload: MagicAddRequest, user_id: UserId,
     return await quick.add(user_id, payload.text)
 
 
-@router.post("/magic-parse")
+@router.post("/magic-parse", response_model=MagicParseOut)
 @limiter.limit(Limits.magic_add)
 async def magic_parse(request: Request, payload: MagicAddRequest, user_id: UserId, quick: QuickAddSvc) -> dict:
     """Same AI reading as ``/magic-add`` but nothing is saved: the app applies the result to a reminder it already has."""

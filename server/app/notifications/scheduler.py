@@ -5,6 +5,7 @@ Schedules (IST), unchanged from before:
     Telegram            today 08 / 17 / 21 / 23, tomorrow 21
     Web Push            today 08 / 13 / 17 / 21, tomorrow 21 / 23
     every 5 minutes     roll missed recurring reminders forward
+    every 15 seconds    finish sending big group reminders (group_fanout)
 
 Several processes may run this at once (``uvicorn --workers N``, or two instances during a deploy): due-soon
 reminders are protected by per-task atomic claims, digests by a one-winner slot lock in MongoDB. To run the API
@@ -67,6 +68,24 @@ def start_scheduler(notifier: Notifier) -> AsyncIOScheduler:
             id=f"tomorrow_{channel}",
             **common,
         )
+    scheduler.add_job(
+        _safe("snoozed", jobs.remind_snoozed, notifier),
+        CronTrigger(minute="*", second="20", timezone=IST),
+        id="snoozed",
+        **common,
+    )
+    scheduler.add_job(
+        _safe("weekly_summary", jobs.weekly_summary, notifier),
+        CronTrigger(day_of_week="sun", hour=19, minute="7", timezone=IST),
+        id="weekly_summary",
+        **common,
+    )
+    scheduler.add_job(
+        _safe("group_fanout", jobs.group_fanout, notifier),
+        IntervalTrigger(seconds=15, timezone=IST),
+        id="group_fanout",
+        **common,
+    )
     scheduler.add_job(
         _safe("roll_missed", jobs.roll_missed_recurring_tasks, notifier),
         IntervalTrigger(minutes=5, timezone=IST),

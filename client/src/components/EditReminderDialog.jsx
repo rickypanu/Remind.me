@@ -1,3 +1,4 @@
+import CalendarMenu from "./CalendarMenu";
 import React, { useEffect, useRef, useState } from "react";
 import { X, Check, Repeat, Loader2 } from "./icons";
 import Modal from "./Modal";
@@ -93,9 +94,12 @@ export default function EditReminderDialog({ task, onClose, onSave }) {
               </p>
             )}
           </div>
+          <div className="flex items-center">
+          <CalendarMenu task={task} className="-mt-1" />
           <button type="button" onClick={onClose} disabled={saving} aria-label="Close" className="-mr-2 -mt-1 rounded-full p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
             <X size={20} strokeWidth={2.25} />
           </button>
+          </div>
         </div>
 
         {error && (

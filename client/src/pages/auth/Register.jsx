@@ -7,6 +7,7 @@ import useRegisterForm from "../../hooks/useRegisterForm";
 import usePageMeta from "../../utils/usePageMeta";
 import { routeMeta } from "../../seo/routes";
 import AuthShell from "./AuthShell";
+import GoogleButton from "../../components/GoogleButton";
 import PasswordChecklist from "./PasswordChecklist";
 import RegisterSuccess from "./RegisterSuccess";
 import { useI18n } from "../../i18n/index.jsx";
@@ -169,6 +170,7 @@ export default function Register() {
           </p>
         )}
       </form>
+      <GoogleButton />
 
       <p className="mt-4 text-center text-xs text-slate-600 leading-relaxed">
         {t("By clicking Create account, you agree to our")}{" "}

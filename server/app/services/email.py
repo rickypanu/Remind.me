@@ -64,3 +64,23 @@ async def send_success_email(to_email: str) -> bool:
         <p>If you did not perform this action, please reset your password again immediately and contact support.</p>
         """,
     )
+
+
+async def send_reminder_email(to_email: str, title: str, line: str, link: str) -> bool:
+    """Backup for one reminder that push and Telegram could not deliver (only when the person turned it on)."""
+    safe_title, safe_line, safe_link = html.escape(title), html.escape(line), html.escape(link, quote=True)
+    return await _send(
+        to_email,
+        f"Reminder: {title[:120]}",
+        f"""
+        <h3 style="margin:0 0 8px">{safe_title}</h3>
+        <p style="margin:0 0 16px">{safe_line}</p>
+        <p><a href="{safe_link}">Open GetRemindMe</a></p>
+        <p style="color:#667085;font-size:12px">You get this e-mail because browser and Telegram alerts did not reach you.
+        Turn it off in Profile → Notifications.</p>
+        """,
+    )
+
+
+async def send_weekly_summary_email(to_email: str, subject: str, body_html: str) -> bool:
+    return await _send(to_email, subject, body_html)

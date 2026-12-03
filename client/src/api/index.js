@@ -8,3 +8,5 @@ export { updatesApi } from "./updates";
 export { userApi } from "./user";
 export { webpushApi } from "./webpush";
 export { logoutFromServer } from "../utils/api";
+export { groupsApi } from "./groups";
+export { orgsApi } from "./orgs";

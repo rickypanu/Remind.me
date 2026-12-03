@@ -27,6 +27,30 @@ function readSettings() {
   });
 }
 
+function readKv(key) {
+  return new Promise((resolve) => {
+    try {
+      const open = indexedDB.open('remindme-sw', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('kv');
+      open.onerror = () => resolve(null);
+      open.onsuccess = () => {
+        const db = open.result;
+        const get = db.transaction('kv', 'readonly').objectStore('kv').get(key);
+        get.onsuccess = () => {
+          db.close();
+          resolve(get.result ?? null);
+        };
+        get.onerror = () => {
+          db.close();
+          resolve(null);
+        };
+      };
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
 // ---- push -------------------------------------------------------------------------------------------
 self.addEventListener('push', (event) => {
   let data = { title: 'Reminder', body: '' };
@@ -48,20 +72,65 @@ self.addEventListener('push', (event) => {
       const pageHandlesSound = appIsOpen && settings.alertSound !== 'system';
       if (appIsOpen) windows.forEach((c) => c.postMessage({ type: 'PLAY_ALERT' }));
 
+      // A reminder push carries its task and a one-task token: offer Done / Snooze right on the notification.
+      const actions = data.task_id && data.token
+        ? [
+            { action: 'done', title: 'Done ✓' },
+            { action: 'snooze10', title: 'In 10 min' },
+          ]
+        : undefined;
       await self.registration.showNotification(data.title, {
         body: data.body,
         icon: '/icon-192x192.png',
         badge: '/icon-192x192.png',
         tag: data.tag || undefined,
+        renotify: Boolean(data.tag),
         vibrate: settings.haptics ? [100, 50, 100] : undefined,
         silent: pageHandlesSound ? true : undefined,
+        actions,
+        data: { task_id: data.task_id, token: data.token },
       });
     })()
   );
 });
 
+async function runAction(action, info) {
+  const api = await readKv('api');
+  if (!api || !info?.token) return false;
+  try {
+    const res = await fetch(`${api}/v1/push-actions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: info.token, action }),
+    });
+    if (!res.ok) return false;
+    // An open page refreshes its list (the change came from the server).
+    const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    windows.forEach((c) => c.postMessage({ type: 'SYNC_NOW' }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
+  const action = event.action;
+  if (action === 'done' || action === 'snooze10' || action === 'snooze60') {
+    event.waitUntil(
+      (async () => {
+        const ok = await runAction(action, event.notification.data);
+        if (!ok) {
+          // Could not reach the server (offline, expired): open the app so the person can do it there.
+          const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+          if (windows[0] && 'focus' in windows[0]) return windows[0].focus();
+          return clients.openWindow('/u');
+        }
+        return undefined;
+      })()
+    );
+    return;
+  }
   event.waitUntil(
     (async () => {
       const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });

@@ -86,6 +86,10 @@ class UserUpdate(BaseModel):
     # How notifications talk (Telegram and browser push; the phone app keeps its own copy of the same choice).
     notify_tone: Literal["friendly", "funny", "strict", "calm"] | None = None
     notify_lang: Literal["en", "hinglish"] | None = None
+    # Backup channels and summaries (opt-in)
+    email_backup: bool | None = None      # e-mail a reminder when push and Telegram could not deliver it
+    weekly_summary: bool | None = None    # Sunday evening: last week done, next week due
+    onboarding_done: bool | None = None   # the first-run checklist was finished or dismissed
 
     @field_validator("username", mode="before")
     @classmethod
@@ -106,6 +110,11 @@ class UserResponse(BaseModel):
     is_admin: bool = False
     notify_tone: str = "friendly"
     notify_lang: str = "en"
+    email_backup: bool = False
+    weekly_summary: bool = True
+    onboarding_done: bool = False
+    telegram_linked: bool = False
+    google_linked: bool = False
 
 
 class ProfileUpdateResponse(BaseModel):

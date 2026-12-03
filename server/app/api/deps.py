@@ -25,6 +25,8 @@ from app.services.social import SocialService
 from app.services.tasks import TaskService, build_task_service
 from app.services.users import UserService
 from app.services.quick_memory import QuickMemoryService
+from app.services.groups import GroupService
+from app.services.orgs import OrgService
 from utils.security import decode_access_token
 
 # Swagger's "Authorize" button posts the login form here.
@@ -116,6 +118,10 @@ def get_auth_service(db: Db) -> AuthService:
     return AuthService(db)
 
 
+def get_group_service(db: Db, tasks: TaskSvc) -> GroupService:
+    return GroupService(db, tasks)
+
+
 def get_quick_memory_service(db: Db) -> QuickMemoryService:
     return QuickMemoryService(db)
 
@@ -137,5 +143,13 @@ UserSvc = Annotated[UserService, Depends(get_user_service)]
 QuickMemorySvc = Annotated[QuickMemoryService, Depends(get_quick_memory_service)]
 QuickAddSvc = Annotated[QuickAddService, Depends(get_quick_add_service)]
 SocialSvc = Annotated[SocialService, Depends(get_social_service)]
+GroupSvc = Annotated[GroupService, Depends(get_group_service)]
+
+
+def get_org_service(db: Db, groups: GroupSvc) -> OrgService:
+    return OrgService(db, groups)
+
+
+OrgSvc = Annotated[OrgService, Depends(get_org_service)]
 AnnouncementSvc = Annotated[AnnouncementService, Depends(get_announcement_service)]
 PushSvc = Annotated[PushService, Depends(get_push_service)]

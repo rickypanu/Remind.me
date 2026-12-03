@@ -5,6 +5,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Body, File, Request, UploadFile
 
 from app.api.deps import CurrentUser, QuickMemorySvc, UserId, UserSvc
+from schemas.insights import QuickMemoryOut, QuickMemorySaved
 from app.core.errors import AppError
 from app.core.rate_limit import Limits, limiter
 from app.services.avatars import AvatarError, read_limited
@@ -51,12 +52,12 @@ async def delete_account(user_id: UserId, users: UserSvc) -> MessageResponse:
 
 
 # ---- quick-add memory: what quick add learned for this person (encrypted, follows them across browsers) ----------
-@router.get("/me/quick-memory")
+@router.get("/me/quick-memory", response_model=QuickMemoryOut)
 async def get_quick_memory(user_id: UserId, memory: QuickMemorySvc) -> dict:
     return await memory.get(user_id)
 
 
-@router.put("/me/quick-memory")
+@router.put("/me/quick-memory", response_model=QuickMemorySaved)
 async def save_quick_memory(
     user_id: UserId, memory: QuickMemorySvc, body: Annotated[dict[str, Any], Body()]
 ) -> dict:

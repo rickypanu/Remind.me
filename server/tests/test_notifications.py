@@ -35,7 +35,7 @@ class FakePush:
     def __init__(self, enabled=True):
         self.enabled, self.outcomes, self.sent = enabled, {}, []
 
-    async def send(self, subscription, title, body):
+    async def send(self, subscription, title, body, data=None):
         endpoint = subscription.get("endpoint")
         self.sent.append((endpoint, title, body))
         return self.outcomes.get(endpoint, PushOutcome.SENT)
@@ -56,10 +56,6 @@ class Base(unittest.IsolatedAsyncioTestCase):
         await self.db["users"].insert_one(
             {"_id": self.uid, "telegram_chat_id": "42", "push_subscriptions": [{"endpoint": "https://fcm.googleapis.com/a", "keys": {}}]}
         )
-        # the AI is never needed: force the template wording
-        p = patch("app.notifications.messages._ai_copy", side_effect=RuntimeError("no ai in tests"))
-        p.start()
-        self.addCleanup(p.stop)
 
     async def add_task(self, minutes=9, **extra):
         doc = task_doc(extra.pop("user_id", self.uid), now_utc() + timedelta(minutes=minutes), **extra)
@@ -84,7 +80,7 @@ class DueSoonTests(Base):
         task_id = await self.add_task(9)
         self.assertNotEqual((await self.task(task_id))["title"], "Submit report")
         await jobs.remind_upcoming_tasks(self.n)
-        self.assertIn("Submit report", self.tg.sent[0][2])
+        self.assertIn("Submit report", self.tg.sent[0][1] + self.tg.sent[0][2])  # the title is the headline
 
     async def test_only_tasks_inside_a_window_are_reminded(self):
         await self.add_task(30)
@@ -365,6 +361,58 @@ class RollMissedTests(Base):
         self.assertEqual(await jobs.roll_missed_recurring_tasks(self.n), 0)
 
 
+class DeliveryLogAndBackupTests(Base):
+    async def test_every_attempt_is_logged(self):
+        await self.add_task(9)
+        await jobs.remind_upcoming_tasks(self.n)
+        rows = await self.db["deliveries"].find({}).to_list(10)
+        self.assertEqual(sorted(r["channel"] for r in rows), ["tele", "web"])
+        self.assertTrue(all(r["result"] == "sent" and r["offset"] == 10 for r in rows))
+        from app.notifications.delivery_log import delivery_stats
+
+        stats = await delivery_stats(self.db, 7)
+        self.assertEqual(stats["sent"], 2)
+        self.assertEqual(stats["channels"]["web"]["on_time_pct"], 100.0)
+
+    async def test_email_backup_only_when_nothing_got_through(self):
+        sent = []
+
+        async def fake_mail(to, head, line, link):
+            sent.append((to, head))
+            return True
+
+        with patch.object(jobs, "send_reminder_email", fake_mail):
+            await self.db["users"].update_one({"_id": self.uid}, {"$set": {"email": "a@b.co", "email_backup": True}})
+            await self.add_task(9)
+            await jobs.remind_upcoming_tasks(self.n)
+            self.assertEqual(sent, [])  # push and Telegram worked
+            other = ObjectId()
+            await self.db["users"].insert_one({"_id": other, "email": "c@d.co", "email_backup": True})  # no channels
+            await self.add_task(9, user_id=other)
+            await jobs.remind_upcoming_tasks(self.n)
+            await jobs.remind_upcoming_tasks(self.n)
+            self.assertEqual([s[0] for s in sent], ["c@d.co"])
+
+    async def test_snooze_sends_one_more_alert(self):
+        task_id = await self.add_task(300)
+        await self.db["tasks"].update_one({"_id": task_id}, {"$set": {"snooze_until": now_utc() - timedelta(seconds=1)}})
+        await jobs.remind_snoozed(self.n)
+        await jobs.remind_snoozed(self.n)
+        self.assertEqual(len(self.push.sent), 1)
+        self.assertNotIn("snooze_until", await self.task(task_id))
+
+    def test_action_token_is_bound_to_one_task(self):
+        from app.services.push_actions import action_token, read_action_token
+
+        tid = ObjectId()
+        uid, got = read_action_token(action_token(self.uid, tid))
+        self.assertEqual((uid, got), (self.uid, str(tid)))
+        from app.core.errors import Unauthorized
+
+        with self.assertRaises(Unauthorized):
+            read_action_token(action_token(self.uid, tid)[:-3] + "abc")
+
+
 class RulesAndSchedulerTests(Base):
     def test_derived_flags_cover_everything_the_old_tuple_did(self):
         old = {
@@ -373,6 +421,7 @@ class RulesAndSchedulerTests(Base):
             "notified_web_60m", "notified_web_10m", "notified_web_1m",
         }
         new = {f"notified_{c}_{m}m" for c in ("tele", "web") for m in (1440, 180)}  # the opt-in early alerts
+        new |= {f"notified_mail_{m}m" for m in (1440, 180, 60, 10, 1)}  # the e-mail backup
         self.assertEqual(set(NOTIFICATION_FLAGS), old | new)
         self.assertEqual(len(NOTIFICATION_FLAGS), len(old | new))
         self.assertEqual(set(rules.NOTIFICATION_FLAGS), old | new)
@@ -380,13 +429,13 @@ class RulesAndSchedulerTests(Base):
     def test_scheduler_registers_jobs_for_configured_channels_only(self):
         scheduler = start_scheduler(self.n)
         ids = sorted(j["id"] for j in scheduler.jobs)
-        self.assertEqual(ids, ["due_soon", "roll_missed", "today_tele", "today_web", "tomorrow_tele", "tomorrow_web"])
+        self.assertEqual(ids, ["due_soon", "group_fanout", "roll_missed", "snoozed", "today_tele", "today_web", "tomorrow_tele", "tomorrow_web", "weekly_summary"])
         self.assertTrue(scheduler.started)
         for job in scheduler.jobs:
             self.assertEqual((job["max_instances"], job["coalesce"]), (1, True))
         self.push.enabled = False
         ids = sorted(j["id"] for j in start_scheduler(self.n).jobs)
-        self.assertEqual(ids, ["due_soon", "roll_missed", "today_tele", "tomorrow_tele"])
+        self.assertEqual(ids, ["due_soon", "group_fanout", "roll_missed", "snoozed", "today_tele", "tomorrow_tele", "weekly_summary"])
         self.assertEqual(DIGEST_HOURS["tele"]["today"], "8,17,21,23")
 
     async def test_a_failing_job_is_logged_not_raised(self):

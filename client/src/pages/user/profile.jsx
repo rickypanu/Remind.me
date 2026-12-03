@@ -1,28 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  Bell,
-  LogOut,
-  Trash2,
-  User as UserIcon,
-  AlertTriangle,
-  Loader2,
-  CalendarDays,
-  Info,
-  HelpCircle,
-  Camera,
-  Edit2,
-  Check,
-  X,
-  Newspaper,
-  Shield,
-  Download,
-  Smartphone,
-  ChevronDown,
-  Share,
-  CheckCircle2,
-  Gift,
-} from "../../components/icons";
+import { Bell, LogOut, Trash2, User as UserIcon, AlertTriangle, Loader2, CalendarDays, Info, HelpCircle, Camera, Edit2, Check, X, Newspaper, Shield, Download, Smartphone, ChevronDown, Share, CheckCircle2, Gift, Megaphone, Upload, Briefcase } from "../../components/icons";
 import { logoutFromServer } from "../../api";
 import useMe from "../../hooks/useMe";
 import useTaskStats from "../../hooks/useTaskStats";
@@ -445,7 +423,12 @@ export default function Profile() {
             <h3 className="px-3 text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">General</h3>
             <div className="bg-white border-[1.5px] border-slate-900 rounded-[24px] overflow-hidden shadow-[4px_4px_0_0_#14161f]">
               <MenuItem icon={Bell} label="Notifications" subLabel="Browser alerts, Telegram, sound and vibration" to="/notifications" />
+              <MenuItem icon={Briefcase} label="Organizations" subLabel="Your college, company or NGO: join with a code, an admin approves" to="/orgs" />
+              <MenuItem icon={Megaphone} label="Groups" subLabel="Your class or club: one reminder from the CR reaches everyone" to="/groups" />
+              <MenuItem icon={Upload} label="Import reminders" subLabel="Paste a date sheet or timetable, or pick a CSV" to="/import" />
               <MenuItem icon={Download} label="Report (PDF)" subLabel="Last day, week, month, year or your own dates" to="/report" />
+              {userInfo?.is_admin && <MenuItem icon={Shield} label="Admin" subLabel="Delivery, errors and reported groups" to="/admin" />}
+              <MenuItem icon={HelpCircle} label="Reminder did not ring?" subLabel="Fix it for Android, iPhone, laptop or Telegram" to="/help/reminders" />
               <MenuItem icon={Newspaper} label="Updates" to="/updates" badge={unreadUpdatesCount} />
               <MenuItem icon={HelpCircle} label="FAQs" to="/faqs" />
               <MenuItem icon={Shield} label="Legal & Privacy" to="/terms" />

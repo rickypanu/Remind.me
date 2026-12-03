@@ -288,7 +288,12 @@ class FakeDb:
         self._c: dict[str, FakeCollection] = {}
 
     # The unique indexes that app/db/indexes.py creates in a real database (partial: only documents with all keys).
-    UNIQUE = {"tasks": [("user_id", "client_id")], "users": [("email",)]}
+    UNIQUE = {
+        "tasks": [("user_id", "client_id")],
+        "users": [("email",)],
+        "org_members": [("org_id", "user_id")],
+        "orgs": [("code",)],
+    }
 
     def __getitem__(self, name: str) -> FakeCollection:
         if name not in self._c:

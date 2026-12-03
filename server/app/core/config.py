@@ -230,6 +230,9 @@ class Settings(BaseSettings):
     telegram_webhook_secret: SecretStr | None = None
     admin_telegram_id: str | None = None
     admin_secret: SecretStr | None = None
+    # Google sign-in through Firebase Authentication: the Firebase project id (Project settings → General).
+    # Unset = the /auth/google route answers "not configured".
+    firebase_project_id: str | None = None
 
     # ---- email (Brevo) -------------------------------------------------------------------
     brevo_api_key: SecretStr | None = None

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Calendar,
@@ -13,12 +13,21 @@ import {
   Repeat,
   CalendarClock,
   CalendarDays,
+  Sparkles,
+  Mic,
+  MicOff,
+  ChevronDown,
+  Plus,
 } from "../../components/icons";
 import { createTask } from "../../offline/taskStore";
 import AppPage from "../../components/AppPage";
 import notify from "../../utils/notify";
 import usePageMeta from "../../utils/usePageMeta";
-import { getIstNowInputValue, istInputToUtcIso } from "../../utils/date";
+import { getIstNowInputValue, istInputToUtcIso, utcToIstInput } from "../../utils/date";
+import { smartParse } from "../../utils/smartAdd";
+import useSpeechRecognition from "../../hooks/useSpeechRecognition";
+import { useI18n } from "../../i18n/index.jsx";
+import { dateLocale } from "../../i18n/languages";
 import TaskExtrasFields from "../../components/TaskExtrasFields";
 import { cleanAlerts, cleanSteps } from "../../utils/taskExtras";
 
@@ -54,6 +63,18 @@ const TIME_PRESETS = [
   { label: "In 3 days", value: () => atIstClock(3, 9) },
 ];
 
+const CLOCK_PRESETS = [
+  ["07:00", "7 am"],
+  ["09:00", "9 am"],
+  ["13:00", "1 pm"],
+  ["18:00", "6 pm"],
+  ["21:00", "9 pm"],
+];
+const CATEGORIES = ["Assignment", "Project", "Exam / Quiz", "Placement / Internship", "Extracurricular", "Personal"];
+const voiceLang = (lang) => (lang === "en" ? "en-IN" : lang === "hinglish" ? "hi-IN" : dateLocale(lang));
+// Fields the sentence in the title box can fill in. Once the person changes one by hand, the sentence leaves it alone.
+const AUTO = ["schedule", "due_date", "time_of_day", "weekdays", "category"];
+
 const fieldBase =
   "w-full pl-10 pr-4 py-2.5 bg-slate-100/70 border border-transparent rounded-xl text-sm text-slate-900 placeholder-slate-500 focus:bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/10 transition-all font-normal min-h-[44px]";
 
@@ -72,7 +93,7 @@ export default function CreateTask() {
     title: "",
     description: "",
     category: "Assignment",
-    due_date: "",
+    due_date: atIstClock(1, 9), // a sensible default: one tap less for most reminders
     time_of_day: "09:00",
     ends_on: "",
   });
@@ -82,6 +103,13 @@ export default function CreateTask() {
   const [extras, setExtras] = useState({ priority: "normal", subtasks: [], alertOffsets: null });
 
   const [customCategory, setCustomCategory] = useState("");
+  const { lang, t } = useI18n();
+  const titleRef = useRef(null);
+  const [moreOpen, setMoreOpen] = useState(false);
+  // Which fields the person set by hand (the sentence never overwrites those) and which the sentence filled.
+  const touched = useRef(new Set());
+  const [autoFilled, setAutoFilled] = useState([]);
+  const touch = (key) => touched.current.add(key);
   const customInputRef = useRef(null);
 
   // `min` for the picker must be IST wall-clock time (toISOString() alone is UTC, 5h30m behind)
@@ -95,11 +123,74 @@ export default function CreateTask() {
   }, [formData.category]);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    if (name !== "title") touch(name === "category" ? "category" : name);
+    setFormData((f) => ({ ...f, [name]: value }));
     setError("");
   };
 
+  // "DBMS assignment friday 5pm" in the title box fills in the date, repeat and category by itself.
+  const parsed = useMemo(() => {
+    const text = formData.title.trim();
+    if (text.length < 3) return null;
+    const r = smartParse(text);
+    const p = r?.payload;
+    if (!p?.title) return null;
+    const when = (r.found || []).some((f) => ["date", "time", "relative", "repeat", "part"].includes(f));
+    return { p, when, title: p.title };
+  }, [formData.title]);
+
+  useEffect(() => {
+    if (!parsed) {
+      setAutoFilled([]);
+      return;
+    }
+    const { p, when } = parsed;
+    const filled = [];
+    const free = (k) => !touched.current.has(k);
+    if (when && free("schedule") && p.schedule_type && p.schedule_type !== scheduleType) {
+      setScheduleType(p.schedule_type);
+    }
+    if (when) filled.push("schedule");
+    const next = {};
+    if (when && p.schedule_type === "once" && p.due_date && free("due_date")) {
+      next.due_date = utcToIstInput(p.due_date);
+      filled.push("due_date");
+    }
+    if (when && p.schedule_type !== "once" && p.time_of_day && free("time_of_day")) {
+      next.time_of_day = p.time_of_day;
+      filled.push("time_of_day");
+    }
+    if (when && p.schedule_type === "weekly" && free("weekdays") && p.weekdays?.length) {
+      setWeekdays(p.weekdays);
+      filled.push("weekdays");
+    }
+    if (CATEGORIES.includes(p.category) && free("category")) {
+      next.category = p.category;
+      filled.push("category");
+    }
+    if (Object.keys(next).length) setFormData((f) => ({ ...f, ...next }));
+    setAutoFilled(filled);
+    // scheduleType is read only to avoid a needless update; parsing reruns when the title changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [parsed]);
+
+  const { listening, toggle: toggleMic } = useSpeechRecognition({
+    lang: voiceLang(lang),
+    getBaseText: () => formData.title,
+    onText: (text) => setFormData((f) => ({ ...f, title: text.slice(0, 200) })),
+    onUnsupported: () => notify.error("Voice input is not supported in this browser. Try Chrome, or type your reminder instead."),
+    onError: () => notify.error("Couldn't use the microphone. Allow mic access in your browser settings and try again."),
+  });
+  const auto = (key) =>
+    autoFilled.includes(key) ? (
+      <span className="ml-1.5 inline-flex items-center gap-0.5 text-[11px] font-semibold text-blue-600">
+        <Sparkles size={11} /> from your text
+      </span>
+    ) : null;
+
   const toggleDay = (n) => {
+    touch("weekdays");
     setWeekdays((prev) => (prev.includes(n) ? prev.filter((d) => d !== n) : [...prev, n].sort()));
     setError("");
   };
@@ -110,9 +201,12 @@ export default function CreateTask() {
     setLoading(false);
   };
 
+  const addAnother = useRef(false);
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (loading) return;
+    const again = addAnother.current;
+    addAnother.current = false;
     setLoading(true);
     setError("");
 
@@ -121,8 +215,10 @@ export default function CreateTask() {
       return fail("Please specify your custom category.");
     }
 
+    // When the sentence held a date or time, save the clean title ("DBMS assignment"), not the whole sentence.
+    const title = (parsed?.when && parsed.title) || formData.title.trim();
     const payload = {
-      title: formData.title.trim(),
+      title: title.slice(0, 100),
       description: formData.description.trim() || null,
       category: formData.category === "Other" ? customCategory.trim() : formData.category,
       status: "pending",
@@ -155,6 +251,15 @@ export default function CreateTask() {
       const created =
         scheduleType === "once" ? "Reminder created." : scheduleType === "daily" ? "Daily reminder created." : "Weekly reminder created.";
       notify.success(navigator.onLine ? created : `${created} Saved on this device. It will sync when you're back online.`);
+      if (again) {
+        // Keep the schedule and category (lists of similar reminders), clear the rest.
+        touched.current = new Set();
+        setFormData((f) => ({ ...f, title: "", description: "" }));
+        setExtras({ priority: "normal", subtasks: [], alertOffsets: null });
+        setLoading(false);
+        titleRef.current?.focus();
+        return;
+      }
       navigate("/u");
     } catch (err) {
       console.error("Could not save reminder locally", err);
@@ -176,50 +281,48 @@ export default function CreateTask() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-            {/* Title */}
+            {/* Title: one line, read like the quick-add box */}
             <div>
               <label htmlFor="title" className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">
-                Title
+                What and when
               </label>
               <div className="relative group">
                 <Type className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-600 transition-colors" size={17} />
                 <input
                   id="title"
+                  ref={titleRef}
                   type="text"
                   name="title"
-                  maxLength="100"
-                  placeholder="What needs to be done?"
+                  maxLength="200"
+                  placeholder="e.g. DBMS assignment friday 5pm"
                   value={formData.title}
                   onChange={handleChange}
                   required
-                  className={fieldBase}
+                  autoFocus
+                  autoComplete="off"
+                  aria-describedby="title-hint"
+                  className={`${fieldBase} pr-12`}
                 />
+                <button
+                  type="button"
+                  onClick={toggleMic}
+                  aria-pressed={listening}
+                  aria-label={listening ? "Stop listening" : "Speak your reminder"}
+                  className={`absolute right-1.5 top-1/2 -translate-y-1/2 grid h-9 w-9 place-items-center rounded-lg transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${listening ? "bg-rose-500 text-white" : "text-slate-500 hover:bg-white hover:text-blue-600"}`}
+                >
+                  {listening ? <MicOff size={17} /> : <Mic size={17} />}
+                </button>
               </div>
-            </div>
-
-            {/* Description */}
-            <div>
-              <label htmlFor="description" className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">
-                Notes <span className="text-slate-500 font-normal">(optional)</span>
-              </label>
-              <div className="relative group">
-                <AlignLeft className="absolute left-3.5 top-3 text-slate-500 group-focus-within:text-blue-600 transition-colors" size={17} />
-                <textarea
-                  id="description"
-                  name="description"
-                  maxLength="500"
-                  placeholder="Add details or links"
-                  value={formData.description}
-                  onChange={handleChange}
-                  rows="3"
-                  className={`${fieldBase} resize-none`}
-                ></textarea>
-              </div>
+              <p id="title-hint" className="mt-1.5 ml-0.5 text-xs text-slate-500" aria-live="polite">
+                {parsed?.when
+                  ? t("Saved as “{title}”. Date and time are filled in below.", { title: parsed.title })
+                  : t("Write the date and time in the same line, or pick them below. Press Enter to save.")}
+              </p>
             </div>
 
             {/* Schedule type */}
             <fieldset>
-              <legend className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">When should it remind you?</legend>
+              <legend className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">When should it remind you?{auto("schedule")}</legend>
               <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100/80" role="radiogroup">
                 {SCHEDULES.map(({ id, label, icon: Icon }) => {
                   const active = scheduleType === id;
@@ -230,6 +333,7 @@ export default function CreateTask() {
                       role="radio"
                       aria-checked={active}
                       onClick={() => {
+                        touch("schedule");
                         setScheduleType(id);
                         setError("");
                       }}
@@ -249,7 +353,7 @@ export default function CreateTask() {
             {scheduleType === "once" && (
               <div>
                 <label htmlFor="due_date" className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">
-                  Date &amp; time (IST)
+                  Date &amp; time (IST){auto("due_date")}
                 </label>
                 <div className="relative group w-full">
                   <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-600 transition-colors pointer-events-none z-10" size={17} />
@@ -270,6 +374,7 @@ export default function CreateTask() {
                       key={preset.label}
                       type="button"
                       onClick={() => {
+                        touch("due_date");
                         setFormData((f) => ({ ...f, due_date: preset.value() }));
                         setError("");
                       }}
@@ -299,7 +404,7 @@ export default function CreateTask() {
                 )}
                 {scheduleType === "weekly" && (
                   <fieldset>
-                    <legend className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">Repeat on</legend>
+                    <legend className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">Repeat on{auto("weekdays")}</legend>
                     <div className="flex flex-wrap gap-2">
                       {WEEKDAYS.map(({ n, short, long }) => {
                         const on = weekdays.includes(n);
@@ -324,10 +429,28 @@ export default function CreateTask() {
                   </fieldset>
                 )}
 
+                <div className="scrollbar-hide -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5" role="group" aria-label="Quick times">
+                  {CLOCK_PRESETS.map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={formData.time_of_day === value}
+                      onClick={() => {
+                        touch("time_of_day");
+                        setFormData((f) => ({ ...f, time_of_day: value }));
+                      }}
+                      className={`shrink-0 rounded-full border px-3 py-1.5 text-[12.5px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-95 ${
+                        formData.time_of_day === value ? "border-blue-600 bg-blue-600 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-700"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="time_of_day" className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">
-                      Time (IST)
+                      Time (IST){auto("time_of_day")}
                     </label>
                     <div className="relative group">
                       <Clock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-600 transition-colors pointer-events-none" size={17} />
@@ -369,11 +492,32 @@ export default function CreateTask() {
               </div>
             )}
 
+            {/* Everything optional sits here, closed: most reminders need only the line above */}
+            <div className="rounded-xl border border-slate-200/80">
+              <button
+                type="button"
+                onClick={() => setMoreOpen((o) => !o)}
+                aria-expanded={moreOpen}
+                aria-controls="more-options"
+                className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-sm font-semibold text-slate-700 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl"
+              >
+                <span>
+                  More options
+                  <span className="ml-2 font-normal text-slate-500">
+                    {formData.category === "Other" ? customCategory || "Other" : formData.category}
+                    {extras.priority === "high" ? " · Important" : ""}
+                    {formData.description.trim() ? " · Note" : ""}
+                  </span>
+                </span>
+                <ChevronDown size={17} className={`shrink-0 text-slate-400 transition-transform ${moreOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+              {moreOpen && (
+                <div id="more-options" className="space-y-5 border-t border-slate-100 px-4 pb-4 pt-4">
             {/* Category */}
             <div className="space-y-3">
               <div>
                 <label htmlFor="category" className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">
-                  Category
+                  Category{auto("category")}
                 </label>
                 <div className="relative group">
                   <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-600 transition-colors pointer-events-none" size={17} />
@@ -415,16 +559,44 @@ export default function CreateTask() {
               )}
             </div>
 
-            <TaskExtrasFields value={extras} onChange={setExtras} />
+            {/* Description */}
+            <div>
+              <label htmlFor="description" className="block text-xs font-medium text-slate-500 mb-1.5 ml-0.5">
+                Notes <span className="text-slate-500 font-normal">(optional)</span>
+              </label>
+              <div className="relative group">
+                <AlignLeft className="absolute left-3.5 top-3 text-slate-500 group-focus-within:text-blue-600 transition-colors" size={17} />
+                <textarea
+                  id="description"
+                  name="description"
+                  maxLength="500"
+                  placeholder="Add details or links"
+                  value={formData.description}
+                  onChange={handleChange}
+                  rows="3"
+                  className={`${fieldBase} resize-none`}
+                ></textarea>
+              </div>
+            </div>
+
+                  <TaskExtrasFields value={extras} onChange={setExtras} />
+                </div>
+              )}
+            </div>
 
             {/* Action Bar */}
             <div className="pt-4 flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => navigate("/u")}
-                className="flex-1 md:flex-none px-5 py-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-medium rounded-xl text-sm transition-all active:scale-[0.98] flex items-center justify-center min-h-[44px]"
+                disabled={loading}
+                onClick={(e) => {
+                  // Not a submit button: Enter in the title box must stay "save and go back".
+                  addAnother.current = true;
+                  e.currentTarget.form?.requestSubmit();
+                }}
+                className="flex-1 md:flex-none px-4 py-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-medium rounded-xl text-sm transition-all active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-1.5 min-h-[44px]"
               >
-                Cancel
+                <Plus size={16} /> Save &amp; add another
               </button>
 
               <button

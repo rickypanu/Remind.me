@@ -96,6 +96,45 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
         duplicate_pipeline=_duplicates_by({"u": "$user_id", "f": "$friend_id"}),
     ),
     IndexSpec(collection="friendships", keys=(("friend_id", 1),), name="ix_friendships_friend"),
+    # --- delivery log (30 days) ---------------------------------------------------------------
+    IndexSpec(collection="deliveries", keys=(("created_at", 1),), name="ttl_deliveries", options={"expireAfterSeconds": 30 * 24 * 3600}),
+    IndexSpec(collection="deliveries", keys=(("user_id", 1), ("created_at", -1)), name="ix_deliveries_user"),
+    # --- client error reports (14 days) ------------------------------------------------------
+    IndexSpec(collection="client_errors", keys=(("created_at", 1),), name="ttl_client_errors", options={"expireAfterSeconds": 14 * 24 * 3600}),
+    # --- tasks created from a group post ------------------------------------------------------
+    IndexSpec(collection="tasks", keys=(("group_post_id", 1),), name="ix_tasks_group_post", options={"sparse": True}),
+    IndexSpec(collection="group_reports", keys=(("created_at", -1),), name="ix_group_reports_created"),
+    # --- organizations (college, company, NGO) ---------------------------------------------------
+    IndexSpec(collection="orgs", keys=(("code", 1),), name="uq_orgs_code", options={"unique": True}, duplicate_pipeline=_duplicates_by("$code")),
+    IndexSpec(
+        collection="org_members",
+        keys=(("org_id", 1), ("user_id", 1)),
+        name="uq_org_members_pair",
+        options={"unique": True},
+        duplicate_pipeline=_duplicates_by({"o": "$org_id", "u": "$user_id"}),
+    ),
+    IndexSpec(collection="org_members", keys=(("user_id", 1), ("requested_at", 1)), name="ix_org_members_user"),
+    IndexSpec(collection="org_members", keys=(("org_id", 1), ("status", 1), ("requested_at", 1)), name="ix_org_members_status"),
+    IndexSpec(collection="groups", keys=(("org_id", 1), ("created_at", 1)), name="ix_groups_org", options={"sparse": True}),
+    # --- groups (class sections, clubs) -------------------------------------------------------
+    IndexSpec(
+        collection="groups",
+        keys=(("code", 1),),
+        name="uq_groups_code",
+        options={"unique": True},
+        duplicate_pipeline=_duplicates_by("$code"),
+    ),
+    IndexSpec(
+        collection="group_members",
+        keys=(("group_id", 1), ("user_id", 1)),
+        name="uq_group_members_pair",
+        options={"unique": True},
+        duplicate_pipeline=_duplicates_by({"g": "$group_id", "u": "$user_id"}),
+    ),
+    IndexSpec(collection="group_members", keys=(("user_id", 1), ("joined_at", 1)), name="ix_group_members_user"),
+    IndexSpec(collection="group_posts", keys=(("group_id", 1), ("created_at", -1)), name="ix_group_posts_group"),
+    IndexSpec(collection="group_posts", keys=(("fanout", 1),), name="ix_group_posts_fanout", options={"sparse": True}),
+    IndexSpec(collection="group_posts", keys=(("author_id", 1), ("created_at", -1)), name="ix_group_posts_author"),
     # --- tasks -------------------------------------------------------------------------------
     # "my reminders", dashboard buckets
     IndexSpec(collection="tasks", keys=(("user_id", 1), ("due_date", 1)), name="ix_tasks_user_due"),

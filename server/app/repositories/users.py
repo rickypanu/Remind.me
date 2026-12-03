@@ -20,6 +20,13 @@ class UserRepository:
     async def get_by_email(self, email: str) -> dict | None:
         return await self._c.find_one({"email": email})
 
+    async def get_by_google_uid(self, uid: str) -> dict | None:
+        return await self._c.find_one({"google_uid": uid})
+
+    async def link_google(self, user_id: ObjectId, uid: str) -> bool:
+        result = await self._c.update_one({"_id": user_id}, {"$set": {"google_uid": uid}})
+        return bool(result.matched_count)
+
     async def email_exists(self, email: str) -> bool:
         return await self._c.find_one({"email": email}, {"_id": 1}) is not None
 

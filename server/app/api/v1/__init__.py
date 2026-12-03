@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from app.api.v1 import admin, auth, social, tasks, telegram, updates, users, webpush
+from app.api.v1 import admin, auth, client_errors, groups, orgs, push_actions, social, tasks, telegram, updates, users, webpush
 from schemas.auth import ErrorResponse
 
 _ERRORS = {
@@ -18,6 +18,10 @@ api_router.include_router(auth.router, prefix="/auth")
 api_router.include_router(users.router, prefix="/user")
 api_router.include_router(tasks.router, prefix="/tasks")
 api_router.include_router(social.router, prefix="/social")
+api_router.include_router(groups.router, prefix="/groups")
+api_router.include_router(orgs.router, prefix="/orgs")
+api_router.include_router(push_actions.router, prefix="/push-actions")
+api_router.include_router(client_errors.router, prefix="/client-errors")
 api_router.include_router(updates.router, prefix="/updates")
 api_router.include_router(telegram.router, prefix="/integrations/telegram")
 api_router.include_router(webpush.router, prefix="/integrations/webpush")

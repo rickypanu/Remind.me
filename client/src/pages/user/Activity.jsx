@@ -52,6 +52,7 @@ export default function Activity() {
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600"><Bell size={22} /></span>
           <h2 className="mt-3 text-base font-bold text-slate-900">{t("You are all caught up.")}</h2>
           <p className="mt-1 text-sm text-slate-500">{t("New alerts show up here.")}</p>
+          <Link to="/help/reminders" className="mt-3 inline-block text-sm font-bold text-blue-700 hover:underline">{t("Reminder did not ring?")}</Link>
         </div>
       ) : (
         <div className="space-y-6">

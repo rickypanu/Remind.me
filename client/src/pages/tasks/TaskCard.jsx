@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CheckCircle2, Circle, Trash2, Pencil, Clock, Loader2, Repeat, CloudOff, Flame, Timer, ListChecks } from '../../components/icons';
 import FocusTimerDialog from '../../components/FocusTimerDialog';
+import CalendarMenu from '../../components/CalendarMenu';
 import { getRelativeTime, formatDueIst } from '../../utils/date';
 import { feedback } from '../../feedback/feedback';
 import ConfirmDeleteDialog from '../../components/ConfirmDeleteDialog';
@@ -8,6 +9,8 @@ import EditReminderDialog from '../../components/EditReminderDialog';
 import { sameTask } from '../../utils/taskEquality';
 import { formatLeft } from '../dashboard/NextDeadline';
 import { useI18n } from '../../i18n/index.jsx';
+import SeenButton from '../../components/SeenButton';
+import RsvpButtons from '../../components/RsvpButtons';
 
 const getDynamicColor = (text) => {
   if (!text) return 'text-slate-600 bg-slate-100 border-slate-200';
@@ -235,6 +238,8 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
                 {task.description}
               </p>
             )}
+            <SeenButton task={task} />
+            <RsvpButtons task={task} />
             {steps.length > 0 && !isCompleted && onEdit && (
               <ul className="mt-2.5 space-y-1.5">
                 {steps.map((x) => (
@@ -268,6 +273,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
                 <Timer size={17} strokeWidth={2.5} />
               </button>
             )}
+            {!isCompleted && !isPrevious && <CalendarMenu task={task} className="hidden sm:block" />}
             {onEdit && !isCompleted && (
               <button
                 aria-label={`Edit task: ${task.title}`}

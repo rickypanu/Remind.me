@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bell, BellRing, BellOff, Loader2, Send, ChevronRight, Play, ShieldAlert, Smartphone } from "../../components/icons";
 import AppPage from "../../components/AppPage";
 import FeedbackSettings from "../../components/FeedbackSettings";
+import BackupSettings from "../../components/BackupSettings";
 import VoiceSettings from "../../components/VoiceSettings";
 import usePush from "../../utils/usePush";
+import { webpushApi } from "../../api/webpush";
+import { notify } from "../../utils/notify";
 import usePageMeta from "../../utils/usePageMeta";
 import { feedback } from "../../feedback/feedback";
 
@@ -19,6 +22,20 @@ export default function Notifications() {
     noindex: true,
   });
   const { pushStatus, toggle, permission, supported } = usePush(true);
+  const [testing, setTesting] = useState(false);
+  const sendTest = async () => {
+    setTesting(true);
+    try {
+      const r = await webpushApi.test();
+      const sent = [r.push === "sent" && "this browser / phone", r.telegram === "sent" && "Telegram"].filter(Boolean);
+      if (sent.length) notify.success(`Test alert sent to ${sent.join(" and ")}. Did it arrive?`);
+      else notify.error("No alert could be sent. Turn on browser alerts or connect Telegram first.");
+    } catch {
+      notify.error("Could not send a test right now. Check your connection.");
+    } finally {
+      setTesting(false);
+    }
+  };
 
   const on = pushStatus === "subscribed";
   const loading = pushStatus === "loading";
@@ -96,9 +113,25 @@ export default function Notifications() {
           </div>
         </section>
 
+        {/* Test + help */}
+        <section aria-label="Test your alerts" className="rounded-[24px] bg-white p-4 shadow-[0_1px_2px_rgba(20,22,31,.04),0_10px_30px_-12px_rgba(20,22,31,.12)]">
+          <button
+            type="button"
+            onClick={sendTest}
+            disabled={testing}
+            className="flex w-full min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-blue-600 text-sm font-bold text-white shadow-md shadow-blue-500/25 transition hover:bg-blue-700 active:scale-[0.98] disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            {testing ? <Loader2 size={16} className="animate-spin" /> : <BellRing size={16} strokeWidth={2.5} />} Send a test
+          </button>
+          <Link to="/help/reminders" className="mt-3 flex items-center justify-center gap-1 text-sm font-bold text-blue-700 hover:underline">
+            Reminder did not ring? Fix it here <ChevronRight size={15} />
+          </Link>
+        </section>
+
         {/* 3. How notifications talk */}
         <section aria-label="Notification tone">
           <VoiceSettings />
+          <div className="mt-6"><BackupSettings /></div>
         </section>
 
         {/* 4. Sound & vibration */}

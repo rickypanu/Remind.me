@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Download } from "../../components/icons";
+import { Download, CalendarDays } from "../../components/icons";
+import { downloadICS } from "../../utils/calendar";
 import AppPage from "../../components/AppPage";
 import usePageMeta from "../../utils/usePageMeta";
 import useMe from "../../hooks/useMe";
@@ -206,6 +207,17 @@ export default function Report() {
             <Download size={18} strokeWidth={2.5} aria-hidden="true" /> {t("Download PDF")}
           </button>
           <p className="no-print mt-2 text-center text-xs text-slate-500">{t("In the window that opens, choose “Save as PDF”.")}</p>
+          <button
+            type="button"
+            onClick={() => {
+              const now = Date.now();
+              const upcoming = tasks.filter((x) => x.status !== "completed" && (parseDueDate(x.due_date)?.getTime() || 0) >= now);
+              downloadICS(upcoming, "getremindme-upcoming");
+            }}
+            className="no-print mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-white text-[15px] font-bold text-blue-700 ring-1 ring-slate-200 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            <CalendarDays size={18} strokeWidth={2.5} aria-hidden="true" /> {t("Add all upcoming reminders to my calendar (.ics)")}
+          </button>
         </>
       )}
     </AppPage>

@@ -40,6 +40,15 @@ export function useSetVoice() {
   });
 }
 
+export function useSetPrefs() {
+  const patch = useProfilePatcher();
+  return useMutation({
+    mutationFn: (prefs) => userApi.setPrefs(prefs),
+    onMutate: (prefs) => patch(prefs), // the switch moves at once; reverted below if saving fails
+    onError: (_e, prefs) => patch(Object.fromEntries(Object.entries(prefs).map(([k, v]) => [k, !v]))),
+  });
+}
+
 export function useUploadAvatar() {
   const patch = useProfilePatcher();
   return useMutation({

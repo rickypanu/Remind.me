@@ -5,7 +5,7 @@
  */
 const FIELDS = [
   "id", "rev", "status", "title", "description", "category", "due_date", "needsSync",
-  "updated_at", "schedule_type", "schedule_label", "priority", "subtasks", "alert_offsets",
+  "updated_at", "schedule_type", "schedule_label", "priority", "subtasks", "alert_offsets", "seen_at", "rsvp", "group_kind",
 ];
 
 export function sameTask(a, b) {

@@ -43,3 +43,24 @@ export async function shareInvite(code, name) {
     }
   }
 }
+
+// ---- group invite links: https://<site>/groups/join/<CODE> ------------------------------------------------------
+const GROUP_KEY = "rm_pending_group";
+
+export function savePendingGroup(code) {
+  try {
+    localStorage.setItem(GROUP_KEY, String(code).toUpperCase().slice(0, 16));
+  } catch {
+    /* storage blocked: the person can still type the code on the Groups page */
+  }
+}
+
+export function takePendingGroup() {
+  try {
+    const code = localStorage.getItem(GROUP_KEY);
+    localStorage.removeItem(GROUP_KEY);
+    return code;
+  } catch {
+    return null;
+  }
+}

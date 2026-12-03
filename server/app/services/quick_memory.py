@@ -12,6 +12,7 @@ from bson import ObjectId
 
 from app.core.clock import now_ms
 from app.core.errors import BadRequest
+from app.repositories.insights import QuickMemoryRepository
 from utils.crypto import decrypt_text, encrypt_text
 
 FIELD = "quick_memory"
@@ -41,11 +42,11 @@ def check_memory(memory: Any) -> str:
 
 class QuickMemoryService:
     def __init__(self, db: Any, clock=now_ms) -> None:
-        self._users = db["users"]
+        self._repo = QuickMemoryRepository(db)
         self._clock = clock
 
     async def get(self, user_id: ObjectId) -> dict:
-        doc = await self._users.find_one({"_id": user_id}, {FIELD: 1, f"{FIELD}_at": 1})
+        doc = await self._repo.get(user_id)
         sealed = (doc or {}).get(FIELD)
         memory = None
         if sealed:
@@ -58,10 +59,8 @@ class QuickMemoryService:
     async def save(self, user_id: ObjectId, memory: Any):
         raw = check_memory(memory)
         at = self._clock()
-        await self._users.update_one(
-            {"_id": user_id}, {"$set": {FIELD: encrypt_text(user_id, FIELD, raw), f"{FIELD}_at": at}}
-        )
+        await self._repo.save(user_id, encrypt_text(user_id, FIELD, raw), at)
         return at
 
     async def forget(self, user_id: ObjectId) -> None:
-        await self._users.update_one({"_id": user_id}, {"$unset": {FIELD: "", f"{FIELD}_at": ""}})
+        await self._repo.forget(user_id)

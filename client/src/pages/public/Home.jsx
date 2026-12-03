@@ -5,6 +5,7 @@ import {
   ArrowRight, BellRing, ChevronDown, Download, Edit, Lock, Mail, Repeat, Send, Smartphone, Sparkles,
 } from "../../components/icons";
 import SiteLayout from "../../components/site/SiteLayout";
+import SocialProof from "../../components/site/SocialProof";
 import TryIt, { PushBanner } from "../../components/site/TryIt";
 import usePageMeta from "../../utils/usePageMeta";
 import useInstall, { promptInstall } from "../../utils/install";
@@ -160,6 +161,9 @@ export default function Home() {
           <TryIt />
         </div>
       </section>
+
+      {/* Real numbers and real quotes only; hidden until there is something true to show */}
+      <SocialProof />
 
       {/* Services */}
       <section id="services" className="rs-sec">

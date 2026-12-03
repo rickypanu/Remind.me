@@ -117,3 +117,11 @@ class AuthService:
         await sessions.end_all_sessions(self.db, str(user["_id"]))
         await PasswordResetRepository(self.db).delete_for_user(str(user["_id"]))
         return user["email"]
+
+
+    async def google(self, id_token: str, user_agent: str | None) -> dict[str, Any]:
+        """Sign in (or sign up) with a Firebase ID token from the Google pop-up."""
+        from app.services.google_auth import sign_in_with_google
+
+        user, issued = await sign_in_with_google(self.db, id_token, user_agent)
+        return _token_response(user, issued)

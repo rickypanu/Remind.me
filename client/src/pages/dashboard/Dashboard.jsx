@@ -11,8 +11,9 @@ import usePageMeta from "../../utils/usePageMeta";
 import useOfflineTasks from "../../offline/useOfflineTasks";
 import { createTask } from "../../offline/taskStore";
 import confetti from "../../utils/confetti";
-import { takePendingInvite } from "../../utils/invite";
-import { socialApi } from "../../api";
+import { takePendingInvite, takePendingGroup } from "../../utils/invite";
+import { syncNow } from "../../offline/sync";
+import { socialApi, groupsApi } from "../../api";
 import { PENDING_KEY } from "../../components/site/TryIt";
 import { syncLearning } from "../../utils/learning";
 import useMe, { userIdOf } from "../../hooks/useMe";
@@ -27,6 +28,8 @@ import EmptyState from "./EmptyState";
 import MagicAddForm from "./MagicAddForm";
 import TaskGroups from "./TaskGroups";
 import OverdueBanner from "./OverdueBanner";
+import GettingStarted from "./GettingStarted";
+import ScopeSwitcher, { inScope, readScope } from "./ScopeSwitcher";
 import TaskSkeleton from "./TaskSkeleton";
 import { useI18n } from "../../i18n/index.jsx";
 
@@ -94,8 +97,11 @@ export default function Dashboard() {
   const userId = me.isPending ? undefined : userIdOf(userInfo);
 
   // Reminders: read from IndexedDB, written to IndexedDB first, uploaded in the background
-  const { tasks, ready, toggleTask, editTask, removeTask } = useOfflineTasks(userId);
+  const { tasks: allTasks, ready, toggleTask, editTask, removeTask } = useOfflineTasks(userId);
   const isOffline = typeof navigator !== "undefined" && !navigator.onLine;
+  // All / Personal / one organization (the switcher appears once the person is in an organization)
+  const [scope, setScope] = useState(readScope);
+  const tasks = useMemo(() => (scope === "all" ? allTasks : allTasks.filter((x) => inScope(x, scope))), [allTasks, scope]);
   const { missed, today, upcoming, upcomingGroups, completed, doneTodayCount, progressPct } = useDashboardTasks(tasks);
 
   // A reminder typed into the public home-page demo is saved here once the person has signed in.
@@ -125,6 +131,20 @@ export default function Dashboard() {
     socialApi.join(code).then(
       (res) => notify.success(res.message),
       (error) => notify.error(error, "That invite code could not be used."),
+    );
+  }, [userId]);
+
+  // A group invite link (/groups/join/CODE) opened before signing in: join now.
+  useEffect(() => {
+    if (!userId) return;
+    const code = takePendingGroup();
+    if (!code) return;
+    groupsApi.join(code).then(
+      (g) => {
+        notify.success(`You joined ${g.name}.`);
+        syncNow({ force: true }).catch(() => {});
+      },
+      (error) => notify.error(error, "That group code could not be used."),
     );
   }, [userId]);
 
@@ -220,6 +240,10 @@ export default function Dashboard() {
             </p>
           )}
         </div>
+
+        {ready && <GettingStarted hasTasks={allTasks.some((x) => !x.deleted)} />}
+
+        <ScopeSwitcher scope={scope} onChange={setScope} />
 
         <MagicAddForm isOffline={isOffline} titles={titles} />
 

@@ -78,6 +78,57 @@ Update the site URL and contact details in `client/src/config/site.js`.
 ## Recurrence model
 `schedule_type` is `once`, `daily` or `weekly`. `time_of_day` is `HH:MM` in IST, `weekdays` is 0 (Mon) to 6 (Sun), and `ends_on` is optional. `due_date` always holds the next occurrence in UTC.
 
+## v41: what changed and what to set up
+
+**Google login (Firebase).** Firebase console → create a project → Authentication → Sign-in method → enable Google →
+Settings → Authorized domains → add your site's domain. Project settings → Your apps → add a Web app and copy its config.
+- Website (`client/.env`): `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`
+- Server (Render env): `FIREBASE_PROJECT_ID` (same project id)
+- Run `npm install` once in `client/` (adds the `firebase` package) and commit the updated `package-lock.json`.
+Without these the "Continue with Google" button is simply hidden.
+
+**New database indexes** (delivery log, client errors, group posts, reports) are created automatically when the server starts.
+
+**Backup e-mail and Sunday summary** use the existing Brevo settings (`BREVO_API_KEY`, sender). Users turn them on in Notifications.
+
+**Admin page** at `/admin` (accounts with `is_admin: true`): delivery success per channel, browser errors, reported groups.
+
+**Browser test.** `client/e2e/smoke.spec.js` (Playwright) — instructions at the top of the file.
+
+## v43: Organizations (college, company, NGO)
+
+- `/orgs`: create an organization (college, school, coaching, company, NGO, hostel, club) or ask to join one with its code
+  plus a short note ("ECE 2023, roll 23101"). **Nobody gets in automatically**: an owner or admin approves or rejects
+  each request (or "Approve all"). No college e-mail is needed.
+- Owners and admins make the organization's groups (sections, departments, teams). Approved members join them with one
+  tap; an outsider with a group code is told to ask to join the organization first.
+- Reminders sent by an organization's groups carry `org_id`; the dashboard shows **All / Personal / <organization>**.
+  Personal reminders are never visible to any organization.
+- Everything is free; no plan or billing exists.
+- New collections `orgs` and `org_members`; their indexes are created on server start.
+
+## v44: Phase 2 for organizations
+
+- **Seen:** a member's copy of a group reminder has a "Mark as seen" button (ticking it off counts too). The owner and
+  admins see "x/y seen" and "Who has seen it?" (done / seen / not seen yet / deleted).
+- **Date sheet at once:** in a group, "Many at once": paste one line per reminder, check the preview, send up to 30.
+- **Big groups in the background:** above 60 copies the post is answered at once and the job `group_fanout` (every
+  15 s) sends the rest. Each copy is idempotent (`client_id = grp-<post id>`), so a crash or a second server never
+  makes duplicates.
+- **Organization dashboard:** members, reminders sent, seen % and done % per group (7 days, 30 days, 6 months).
+- **Semester rollover:** archive one group or "New semester? Archive all groups". Archived groups keep their history;
+  nobody can post to or join them.
+
+## v45: Phase 3 (company, NGO, clubs)
+
+- **Only for chosen people:** a group reminder can go to picked members only (a task for one person or a few); the
+  sender keeps a copy to track it.
+- **Events with RSVP:** "It's an event": members answer Going / Maybe / Can't on their copy (answering counts as seen).
+  The sender sees going / maybe counts and "Who is coming?".
+- **Volunteer shifts with spots:** an event with a number of spots; "Going" is refused once they are full (atomic, so
+  two people can never take the last spot), and saying "Can't" frees the spot again.
+- Still everything free, no plans or billing.
+
 ## License
 This project is proprietary and developed by Ricky Panu.
 

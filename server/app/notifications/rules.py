@@ -45,8 +45,16 @@ def reminder_flag(channel: str, offset: int) -> str:
 
 NOTIFICATION_FLAGS = (
     *LEGACY_FLAGS,
-    *(reminder_flag(channel, offset) for channel in CHANNELS for offset in REMINDER_OFFSETS),
+    *(reminder_flag(channel, offset) for channel in (*CHANNELS, "mail") for offset in REMINDER_OFFSETS),
 )
+
+
+def email_backup_offset(task: dict) -> int | None:
+    """The one alert of a reminder that may fall back to e-mail: the 10-minute one, else the closest one."""
+    offsets = offsets_for(task)
+    if not offsets:
+        return None
+    return 10 if 10 in offsets else min(offsets)
 
 
 def reminder_window(now: datetime, offset: int):

@@ -12,6 +12,7 @@ from app.services.email import send_success_email
 from app.services.password_reset import request_reset
 from schemas.auth import (
     ForgotPasswordRequest,
+    GoogleLoginRequest,
     LogoutRequest,
     MessageResponse,
     RefreshRequest,
@@ -66,6 +67,12 @@ async def logout_all(_user: CurrentUser, user_id: UserId, auth: AuthSvc) -> Mess
     """End every session on every device: bumps token_version (kills all access tokens) and deletes all sessions."""
     await auth.logout_all(user_id)
     return MessageResponse(message="Logged out of all devices.")
+
+
+@router.post("/google", response_model=Token)
+@limiter.limit(Limits.login, key_func=ip_key)
+async def google_login(request: Request, payload: GoogleLoginRequest, auth: AuthSvc) -> dict:
+    return await auth.google(payload.id_token, request.headers.get("user-agent"))
 
 
 @router.post("/forgot-password", response_model=MessageResponse)

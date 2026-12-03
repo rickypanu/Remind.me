@@ -131,7 +131,15 @@ class ApiSurfaceTests(unittest.TestCase):
     def test_every_route_that_needs_a_user_gets_it_from_the_token(self):
         """No route takes ``user_id`` from the URL, the query string or the body (the IDOR of finding S1)."""
         public = {"signup", "login", "refresh", "logout", "forgot_password", "reset_password", "list_updates",
-                  "telegram_webhook", "broadcast", "root", "health_check"}
+                  "telegram_webhook", "broadcast", "root", "health_check",
+                  # a notification button carries a signed one-task token instead of a login (services/push_actions.py)
+                  "push_action",
+                  # Google sign-in: the Firebase ID token IS the credential (services/google_auth.py)
+                  "google_login",
+                  # rounded public numbers for the landing page
+                  "public_stats",
+                  # the website reports its own crashes, also before anyone has logged in
+                  "report_client_error"}
         for path in V1_FILES:
             for function, _m, route, _kw in route_decorators(path):
                 if isinstance(route, str) and "{user_id}" in route:

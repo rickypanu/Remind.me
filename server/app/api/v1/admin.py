@@ -6,7 +6,11 @@ from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, Request
 
-from app.api.deps import get_notifier
+from pydantic import BaseModel
+
+from app.api.deps import AdminUser, Db, get_notifier
+from app.services import insights
+from schemas.insights import AdminOverview, GroupDisabledOut, OkResponse
 from app.core.config import get_settings
 from app.core.errors import Forbidden
 from app.core.rate_limit import Limits, ip_key, limiter
@@ -43,3 +47,26 @@ async def broadcast(
     # title/body are plain text; send_plain escapes them (no HTML or links can be injected)
     bg.add_task(broadcast_to_all, notifier, data.title, data.body)
     return StatusResponse(status="broadcast started")
+
+
+
+# ---- health of the product: for the in-app admin page (is_admin users) -----------------------------
+@router.get("/overview", response_model=AdminOverview)
+async def overview(admin: AdminUser, db: Db, days: int = 7) -> dict:
+    return await insights.admin_overview(db, max(1, min(days, 30)))
+
+
+class DisableIn(BaseModel):
+    disabled: bool
+
+
+@router.post("/groups/{group_id}/disable", response_model=GroupDisabledOut)
+async def disable_group(group_id: str, payload: DisableIn, admin: AdminUser, db: Db) -> dict:
+    await insights.set_group_disabled(db, group_id, payload.disabled)
+    return {"ok": True, "disabled": payload.disabled}
+
+
+@router.post("/group-reports/{report_id}/dismiss", response_model=OkResponse)
+async def dismiss_report(report_id: str, admin: AdminUser, db: Db) -> dict:
+    await insights.dismiss_report(db, report_id)
+    return {"ok": True}

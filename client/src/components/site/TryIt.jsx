@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bell, Check, ClipboardList, Clock, Keyboard, Mic, Repeat, Send } from "../icons";
 import { describeScheduleLocal, formatDueIst, getIstNowInputValue, getRelativeTime, istInputToUtcIso } from "../../utils/date";
-import { parseQuick } from "../../utils/quickParse";
+import { smartParse } from "../../utils/smartAdd";
 
 const MODES = [
   { id: "type", label: "Type", icon: Keyboard },
@@ -80,7 +80,7 @@ export default function TryIt() {
       const past = payload.schedule_type === "once" && new Date(payload.due_date) <= new Date();
       return { payload, note: past ? "That time is in the past. Pick a later time." : "" };
     }
-    const parsed = text.trim() ? parseQuick(text) : null;
+    const parsed = text.trim() ? smartParse(text) : null;
     if (!parsed) return null;
     return {
       payload: parsed.payload,

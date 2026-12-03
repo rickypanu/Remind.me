@@ -15,6 +15,7 @@ import { useLogin } from "../../hooks/useAuthMutations";
 import { isLoggedIn } from "../../utils/auth";
 import FormField from "../../components/forms/FormField";
 import AuthShell from "./AuthShell";
+import GoogleButton from "../../components/GoogleButton";
 import usePageMeta from '../../utils/usePageMeta';
 import { routeMeta } from "../../seo/routes";
 import notify from '../../utils/notify';
@@ -194,6 +195,7 @@ export default function Login() {
           )}
         </button>
       </form>
+      <GoogleButton />
 
       <div className="flex justify-end mt-5">
         <Link to="/forgot-password" className="text-sm font-semibold text-blue-700 hover:text-blue-800 hover:underline transition-colors">

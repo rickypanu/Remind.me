@@ -14,7 +14,8 @@ import { isLoggedIn } from "./auth";
 const KEY = "rm-learn-v1";
 const ACRONYM_KEY = "rm-acronyms-v1";
 const MAX_ACRONYMS = 60;
-const MAX_FEATURES_PER_CATEGORY = 500; // about 50 KB in all, under the server's 96 KB limit
+// Word weights uploaded in all, whatever the number of categories: about 55 KB with 300 titles, under the server's 96 KB.
+const MAX_FEATURES_TOTAL = 3000;
 export const LEARNING_EVENT = "rm-learning-changed";
 
 const read = (key, fallback) => {
@@ -86,14 +87,16 @@ export async function forgetLearning() {
 // ---- account copy ----------------------------------------------------------------------------------------------
 
 /** The memory as uploaded: the biggest word weights only, so it stays small. */
-function snapshot() {
+export function snapshot() {
   const p = getPersonal();
   const counts = {};
   const totals = {};
-  for (const [cat, feats] of Object.entries(p.counts || {})) {
-    const top = Object.entries(feats).sort((a, b) => b[1] - a[1]).slice(0, MAX_FEATURES_PER_CATEGORY);
-    counts[cat] = Object.fromEntries(top.map(([f, w]) => [f, Math.round(w * 100) / 100]));
-    totals[cat] = Math.round(top.reduce((s, [, w]) => s + w, 0) * 100) / 100;
+  const all = [];
+  for (const [cat, feats] of Object.entries(p.counts || {})) for (const [f, w] of Object.entries(feats)) all.push([cat, f, w]);
+  all.sort((a, b) => b[2] - a[2]);
+  for (const [cat, f, w] of all.slice(0, MAX_FEATURES_TOTAL)) {
+    (counts[cat] ||= {})[f] = Math.round(w * 100) / 100;
+    totals[cat] = Math.round(((totals[cat] || 0) + w) * 100) / 100;
   }
   return { v: 1, titles: p.titles || {}, counts, totals, habits: loadHabits(), acronyms };
 }
@@ -123,6 +126,23 @@ export function mergeMemory(local, remote) {
 
 let uploadTimer;
 let pulled = false;
+
+/** Logout, or another account on this browser: forget this device's copy and read the next account's own. */
+function resetLocalLearning() {
+  clearTimeout(uploadTimer);
+  pulled = false;
+  setPersonal(emptyPersonal());
+  acronyms = [];
+  try {
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(ACRONYM_KEY);
+  } catch {
+    /* ignore */
+  }
+  saveHabits({});
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(LEARNING_EVENT));
+}
+if (typeof window !== "undefined") window.addEventListener("rm-account-data-wiped", resetLocalLearning);
 function scheduleUpload() {
   if (!pulled || !isLoggedIn()) return; // never overwrite the account copy before it has been read once
   clearTimeout(uploadTimer);

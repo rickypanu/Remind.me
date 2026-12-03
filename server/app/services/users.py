@@ -17,6 +17,8 @@ from app.repositories import (
     TaskRepository,
     UserRepository,
 )
+from app.repositories.groups import GroupRepository
+from app.repositories.orgs import OrgRepository
 from app.services.avatars import AvatarError, process_avatar
 from schemas.user import AVATAR_URL_RE
 
@@ -35,6 +37,11 @@ def profile_of(user: dict[str, Any]) -> dict[str, Any]:
         "is_admin": bool(user.get("is_admin", False)),
         "notify_tone": user.get("notify_tone") or "friendly",
         "notify_lang": user.get("notify_lang") or "en",
+        "email_backup": bool(user.get("email_backup", False)),
+        "weekly_summary": bool(user.get("weekly_summary", True)),
+        "onboarding_done": bool(user.get("onboarding_done", False)),
+        "telegram_linked": bool(user.get("telegram_chat_id")),
+        "google_linked": bool(user.get("google_uid")),
     }
 
 
@@ -47,7 +54,7 @@ class UserService:
     async def update_profile(self, user_id: ObjectId, changes: dict[str, Any]) -> dict[str, Any]:
         """``changes`` is ``UserUpdate.model_dump(exclude_unset=True)``: only the UserUpdate fields can be here."""
         fields = dict(changes)
-        for name in ("username", "notify_tone", "notify_lang"):
+        for name in ("username", "notify_tone", "notify_lang", "email_backup", "weekly_summary", "onboarding_done"):
             if fields.get(name) is None:
                 fields.pop(name, None)  # an explicit null means "no change", never "clear it"
         if not fields:
@@ -88,6 +95,8 @@ class UserService:
         await TaskRepository(self.db).delete_all_for_user(user_id)
         await CompletionRepository(self.db).delete_all_for_user(user_id)
         await SocialRepository(self.db).delete_all_for_user(user_id)
+        await GroupRepository(self.db).delete_all_for_user(user_id)
+        await OrgRepository(self.db).delete_all_for_user(user_id)
         await self.avatars.delete(str(user_id))
         await SessionRepository(self.db).delete_for_user(str(user_id))
         await PasswordResetRepository(self.db).delete_for_user(str(user_id))

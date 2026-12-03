@@ -1,4 +1,5 @@
 import React from "react";
+import { reportError } from "../utils/errorReporter";
 
 /** Catches a page that failed to load (for example offline with an uncached chunk) and offers a retry. */
 export default class RouteErrorBoundary extends React.Component {
@@ -10,6 +11,7 @@ export default class RouteErrorBoundary extends React.Component {
 
   componentDidCatch(error) {
     console.error("Route failed to render:", error);
+    reportError(error, "render");
   }
 
   render() {

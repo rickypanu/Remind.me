@@ -128,3 +128,10 @@ class ErrorResponse(BaseModel):
 
     detail: str
     code: str | None = None
+
+
+class GoogleLoginRequest(BaseModel):
+    """POST /auth/google: the Firebase ID token from the Google sign-in pop-up."""
+
+    model_config = ConfigDict(extra="forbid")
+    id_token: str = Field(min_length=100, max_length=4096)

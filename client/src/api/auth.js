@@ -11,6 +11,8 @@ export const authApi = {
       .then((r) => r.data);
   },
   signup: ({ username, email, password }) => api.post("/auth/signup", { username, email, password }).then((r) => r.data),
+  /** Firebase ID token from the Google pop-up -> a GetRemindMe session (same shape as login). */
+  google: (idToken) => api.post("/auth/google", { id_token: idToken }).then((r) => r.data),
   forgotPassword: (email) => api.post("/auth/forgot-password", { email }).then((r) => r.data),
   resetPassword: (payload) => api.post("/auth/reset-password", payload).then((r) => r.data),
 };

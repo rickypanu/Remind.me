@@ -28,12 +28,18 @@ const Register = lazyRoute(() => import("./pages/auth/Register"));
 const ForgotPassword = lazyRoute(() => import("./pages/auth/ForgotPassword"));
 const ResetPassword = lazyRoute(() => import("./pages/auth/ResetPassword"));
 const Dashboard = lazyRoute(() => import("./pages/dashboard/Dashboard"));
+const Admin = lazyRoute(() => import("./pages/user/Admin"));
+const Orgs = lazyRoute(() => import("./pages/user/Orgs"));
 const CreateTask = lazyRoute(() => import("./pages/user/CreateTask"));
 const Profile = lazyRoute(() => import("./pages/user/profile"));
 const TelegramSetup = lazyRoute(() => import("./pages/user/TelegramSetup"));
 const Notifications = lazyRoute(() => import("./pages/user/Notifications"));
 const Activity = lazyRoute(() => import("./pages/user/Activity"));
 const Report = lazyRoute(() => import("./pages/user/Report"));
+const Groups = lazyRoute(() => import("./pages/user/Groups"));
+const ImportReminders = lazyRoute(() => import("./pages/user/ImportReminders"));
+const ReminderHelp = lazyRoute(() => import("./pages/public/ReminderHelp"));
+const GroupJoinLink = lazyRoute(() => import("./pages/public/GroupJoinLink"));
 const UpdatesPage = lazyRoute(() => import("./pages/user/UpdatePage"));
 
 // The token is read every time a route renders (never cached in a variable),
@@ -82,6 +88,8 @@ function App() {
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/faqs" element={<FAQ />} />
                 <Route path="/about" element={<About />} />
+                <Route path="/help/reminders" element={<ReminderHelp />} />
+                <Route path="/groups/join/:code" element={<GroupJoinLink />} />
                 <Route path="/join/:code" element={<Join />} />
 
                 {/* Protected user routes */}
@@ -93,7 +101,11 @@ function App() {
                 <Route path="/notifications" element={guarded(<Notifications />)} />
                 <Route path="/activity" element={guarded(<Activity />)} />
                 <Route path="/report" element={guarded(<Report />)} />
+                <Route path="/groups" element={guarded(<Groups />)} />
+                <Route path="/import" element={guarded(<ImportReminders />)} />
                 <Route path="/updates" element={guarded(<UpdatesPage />)} />
+                <Route path="/admin" element={guarded(<Admin />)} />
+                <Route path="/orgs" element={guarded(<Orgs />)} />
 
                 {/* Anything else: friendly 404 page */}
                 <Route path="*" element={<NotFound />} />

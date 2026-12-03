@@ -18,7 +18,7 @@ export const FAQS = [
     category: 'Getting Started',
     question: 'Is this application free to use?',
     answer:
-      'Yes! Task tracking, Magic Add, Telegram alerts, browser notifications and syncing across devices are all completely free.',
+      'Yes, everything is free: reminders, quick add and voice, Telegram and browser alerts, backup e-mail, groups for your class, club, team or NGO, reports and syncing across devices. There is no paid plan and no limit on reminders or group members.',
   },
   {
     id: 3,

@@ -89,13 +89,13 @@ class Notifier:
             return Delivery.FAILED
         return Delivery.SKIPPED  # blocked bot / unknown chat / not configured: retrying cannot help
 
-    async def send_push(self, user: dict, title: str, body: str) -> Delivery:
+    async def send_push(self, user: dict, title: str, body: str, data: dict | None = None) -> Delivery:
         subscriptions = list(user.get("push_subscriptions") or [])
         if not subscriptions or not self.push.enabled:
             return Delivery.SKIPPED
 
         outcomes = await asyncio.gather(
-            *(self.push.send(s if isinstance(s, dict) else {}, title, body) for s in subscriptions)
+            *(self.push.send(s if isinstance(s, dict) else {}, title, body, **({"data": data} if data else {})) for s in subscriptions)
         )
         for subscription, outcome in zip(subscriptions, outcomes, strict=True):
             if outcome in (PushOutcome.GONE, PushOutcome.INVALID):

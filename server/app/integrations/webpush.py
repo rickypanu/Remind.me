@@ -131,7 +131,7 @@ class WebPushSender:
         self._private_key = settings.vapid_private_key.get_secret_value() if settings.vapid_private_key else None
         self._claims = settings.vapid_claims
 
-    async def send(self, subscription: dict, title: str, body: str) -> PushOutcome:
+    async def send(self, subscription: dict, title: str, body: str, data: dict | None = None) -> PushOutcome:
         if not self.enabled or not self._private_key or not self._claims:
             return PushOutcome.DISABLED
         try:
@@ -141,7 +141,10 @@ class WebPushSender:
         except (PushEndpointError, ValueError, AttributeError):
             return PushOutcome.INVALID
 
-        payload = json.dumps({"title": title[:200], "body": body[:500]})
+        message = {"title": title[:200], "body": body[:500]}
+        if data:
+            message.update({k: v for k, v in data.items() if k in ("task_id", "token", "tag", "url")})
+        payload = json.dumps(message)
         try:
             status = await asyncio.to_thread(self._send_blocking, checked.to_storage(), payload)
         except Exception as exc:  # noqa: BLE001 - classify, never let one device break a delivery batch
