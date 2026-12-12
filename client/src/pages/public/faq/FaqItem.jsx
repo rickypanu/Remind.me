@@ -10,7 +10,7 @@ export default function FaqItem({ faq, isOpen, onToggle, query, showCategory }) 
   const buttonId = `faq-button-${faq.id}`;
 
   return (
-    <div className="rs-faq-item" style={{ borderBottom: "1.5px solid var(--rs-line-strong)" }}>
+    <div className="rs-faq-item" data-open={isOpen ? "true" : undefined}>
       <h3 style={{ fontSize: "inherit", letterSpacing: "inherit", lineHeight: "inherit" }}>
         <button
           id={buttonId}
@@ -22,11 +22,11 @@ export default function FaqItem({ faq, isOpen, onToggle, query, showCategory }) 
         >
           <span style={{ minWidth: 0 }}>
             {showCategory && <small className="rs-cat">{faq.category}</small>}
-            <span style={{ display: "block", fontFamily: "var(--rs-display)", fontSize: 21, fontWeight: 650, letterSpacing: "-0.02em", lineHeight: 1.25 }}>
+            <span style={{ display: "block", fontFamily: "var(--rs-display)", fontSize: 19, fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1.25 }}>
               <Highlight text={faq.question} query={query} />
             </span>
           </span>
-          <ChevronDown size={22} style={{ flex: "none", transition: "transform .15s ease", transform: isOpen ? "rotate(180deg)" : "none" }} />
+          <span className="rs-faq-chev" aria-hidden="true"><ChevronDown size={18} style={{ transition: "transform .15s ease", transform: isOpen ? "rotate(180deg)" : "none" }} /></span>
         </button>
       </h3>
 

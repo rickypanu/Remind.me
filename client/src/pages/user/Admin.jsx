@@ -8,12 +8,12 @@ import { adminApi } from "../../api/admin";
 import { getErrorMessage } from "../../utils/errors";
 import { notify } from "../../utils/notify";
 
-const card = "rounded-[24px] bg-white p-5 shadow-[0_1px_2px_rgba(20,22,31,.04),0_10px_30px_-12px_rgba(20,22,31,.12)]";
+const card = "rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(20,22,31,.04),0_18px_40px_-24px_rgba(20,22,31,.18)]";
 const CHANNEL = { push: "Browser push", telegram: "Telegram", mail: "Backup e-mail" };
 const pct = (v) => (v == null ? "–" : `${Math.round(v)}%`);
 const when = (iso) => (iso ? new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "");
 
-/** Admin view: are reminders getting through, what is breaking in browsers, which groups were reported. English only. */
+/** Admin view: are reminders getting through, what is breaking in browsers, English only. */
 export default function Admin() {
   usePageMeta({ title: "Admin", noindex: true });
   const { data: me, isLoading } = useMe();
@@ -39,27 +39,18 @@ export default function Admin() {
   if (isLoading) return null;
   if (!me?.is_admin) return <Navigate to="/u" replace />;
 
-  const act = async (fn, msg) => {
-    try {
-      await fn();
-      notify.success(msg);
-      load();
-    } catch (err) {
-      notify.error(getErrorMessage(err));
-    }
-  };
-
-  const d = data?.deliveries;
+  const d = data?.deliveries || {};
+  const errors = data?.client_errors || [];
   return (
     <AppPage title="Admin">
       <div className="mb-4 flex flex-wrap items-center gap-2" data-no-translate>
         <label htmlFor="admin-days" className="text-sm font-semibold text-slate-600">Period</label>
-        <select id="admin-days" value={days} onChange={(e) => setDays(Number(e.target.value))} className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm">
+        <select id="admin-days" value={days} onChange={(e) => setDays(Number(e.target.value))} className="h-11 rounded-full border-0 bg-[color:var(--st-grey)] px-4 text-sm font-semibold">
           <option value={1}>Last day</option>
           <option value={7}>Last 7 days</option>
           <option value={30}>Last 30 days</option>
         </select>
-        <button type="button" onClick={load} disabled={busy} className="inline-flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-bold text-blue-700 hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+        <button type="button" onClick={load} disabled={busy} className="inline-flex h-11 items-center gap-2 rounded-full bg-gray-900 px-5 text-sm font-semibold text-white hover:bg-black disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
           {busy ? <Loader2 size={15} className="animate-spin" /> : <RefreshCw size={15} />} Refresh
         </button>
       </div>
@@ -68,11 +59,20 @@ export default function Admin() {
         <p className="text-slate-500" data-no-translate>{busy ? "Loading…" : "No data."}</p>
       ) : (
         <div className="space-y-5" data-no-translate>
+          <dl className="grid grid-cols-3 gap-3">
+            {[
+              ["Sent", d.sent ?? 0, "st-card-lime"],
+              ["Success", pct(d.success_pct), "st-card-lav"],
+              ["Users", data.users ?? 0, "st-card-ink"],
+            ].map(([k, v, tone]) => (
+              <div key={k} className={`st-card ${tone} flex flex-col-reverse !rounded-[1.4rem] !px-4 !py-3.5`}>
+                <dt className="st-sub mt-1 text-xs font-semibold">{k}</dt>
+                <dd className="text-[1.6rem] font-medium leading-none tracking-tight">{v}</dd>
+              </div>
+            ))}
+          </dl>
           <section className={card} aria-labelledby="adm-del">
-            <h2 id="adm-del" className="text-lg font-bold text-slate-900">Reminder delivery</h2>
-            <p className="mt-1 text-sm text-slate-500">
-              {d.sent} sent · success {pct(d.success_pct)} · {data.users} users · {data.groups} groups
-            </p>
+            <h2 id="adm-del" className="st-title text-xl text-slate-900">Delivery by channel</h2>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[520px] text-left text-sm">
                 <caption className="sr-only">Delivery by channel</caption>
@@ -104,35 +104,13 @@ export default function Admin() {
             </div>
           </section>
 
-          <section className={card} aria-labelledby="adm-rep">
-            <h2 id="adm-rep" className="text-lg font-bold text-slate-900">Reported groups ({data.group_reports.length})</h2>
-            {data.group_reports.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-500">No open reports.</p>
-            ) : (
-              <ul className="mt-3 divide-y divide-slate-100">
-                {data.group_reports.map((r) => (
-                  <li key={r.id} className="py-3">
-                    <p className="font-semibold text-slate-900">{r.group_name || r.group_id}</p>
-                    <p className="text-sm text-slate-600">{r.reason}</p>
-                    <p className="text-xs text-slate-400">{when(r.created_at)}</p>
-                    <div className="mt-2 flex gap-2">
-                      <button type="button" onClick={() => act(() => adminApi.setGroupDisabled(r.group_id, true), "Group paused.")} className="rounded-xl bg-rose-600 px-3 py-1.5 text-sm font-bold text-white hover:bg-rose-700">Pause group</button>
-                      <button type="button" onClick={() => act(() => adminApi.setGroupDisabled(r.group_id, false), "Group active again.")} className="rounded-xl px-3 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-100">Un-pause</button>
-                      <button type="button" onClick={() => act(() => adminApi.dismissReport(r.id), "Report dismissed.")} className="rounded-xl px-3 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-100">Dismiss</button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
           <section className={card} aria-labelledby="adm-err">
-            <h2 id="adm-err" className="text-lg font-bold text-slate-900">Browser errors (latest {data.client_errors.length})</h2>
-            {data.client_errors.length === 0 ? (
+            <h2 id="adm-err" className="st-title flex items-center gap-2 text-xl text-slate-900">Browser errors <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-[color:var(--st-lime)] px-2 text-sm font-semibold text-[#1c1c1e]">{errors.length}</span></h2>
+            {errors.length === 0 ? (
               <p className="mt-2 text-sm text-slate-500">None reported.</p>
             ) : (
               <ul className="mt-3 divide-y divide-slate-100">
-                {data.client_errors.map((e, i) => (
+                {errors.map((e, i) => (
                   <li key={i} className="py-2.5">
                     <p className="break-words font-mono text-[13px] text-slate-800">{e.message}</p>
                     <p className="text-xs text-slate-400">{e.path} · {e.release} · {when(e.created_at)}</p>

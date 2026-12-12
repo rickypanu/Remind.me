@@ -1541,4 +1541,27 @@ export default {
 "Send to {n} chosen": "{n} ਚੁਣਿਆਂ ਨੂੰ ਭੇਜੋ",
 "Will you come?": "ਕੀ ਤੁਸੀਂ ਆਓਗੇ?",
 "{spots} spots taken": "{spots} ਥਾਵਾਂ ਭਰੀਆਂ",
+
+// Studio redesign
+"Was due {t} ago": "{t} ਪਹਿਲਾਂ ਨਿਯਤ ਸੀ",
+"Next up · in {t}": "ਅਗਲਾ · {t} ਵਿੱਚ",
+"Show this reminder": "ਇਹ ਰਿਮਾਈਂਡਰ ਦਿਖਾਓ",
+"Next 7 days": "ਅਗਲੇ 7 ਦਿਨ",
+"All done today": "ਅੱਜ ਸਭ ਪੂਰਾ",
+"{done} of {total} done today": "ਅੱਜ {total} ਵਿੱਚੋਂ {done} ਪੂਰੇ",
+"High priority": "ਵੱਧ ਜ਼ਰੂਰੀ",
+"Never miss a deadline again": "ਹੁਣ ਕੋਈ ਡੈੱਡਲਾਈਨ ਨਹੀਂ ਖੁੰਝੇਗੀ",
+"Type it like you say it. GetRemindMe rings on your phone, your laptop and Telegram, even offline.": "ਜਿਵੇਂ ਬੋਲਦੇ ਹੋ ਉਵੇਂ ਲਿਖੋ। GetRemindMe ਤੁਹਾਡੇ ਫ਼ੋਨ, ਲੈਪਟਾਪ ਅਤੇ ਟੈਲੀਗ੍ਰਾਮ 'ਤੇ ਵੱਜਦਾ ਹੈ, ਔਫਲਾਈਨ ਵੀ।",
+"See how it works": "ਦੇਖੋ ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
+
+// Colour themes
+"Colour theme": "ਰੰਗ ਥੀਮ",
+"Each theme pairs a bright highlight with a card colour. Minimal black switches to the plain monochrome theme.": "ਹਰ ਥੀਮ ਵਿੱਚ ਇੱਕ ਚਮਕਦਾਰ ਹਾਈਲਾਈਟ ਅਤੇ ਇੱਕ ਕਾਰਡ ਰੰਗ ਹੁੰਦਾ ਹੈ। ਮਿਨੀਮਲ ਬਲੈਕ ਸਾਦੀ ਕਾਲੀ-ਚਿੱਟੀ ਥੀਮ ਚਾਲੂ ਕਰਦਾ ਹੈ।",
+
+// v50 page polish
+"This link is incomplete": "ਇਹ ਲਿੰਕ ਅਧੂਰਾ ਹੈ",
+"Open the link from your email again, or ask for a new one.": "ਆਪਣੀ ਈਮੇਲ ਤੋਂ ਲਿੰਕ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ, ਜਾਂ ਨਵਾਂ ਲਿੰਕ ਮੰਗੋ।",
+"Save new password": "ਨਵਾਂ ਪਾਸਵਰਡ ਸੇਵ ਕਰੋ",
+"Tap START in Telegram, then come back": "Telegram ਵਿੱਚ START ਦਬਾਓ, ਫਿਰ ਵਾਪਸ ਆਓ",
+"Opens the GetRemindMe bot": "GetRemindMe ਬੋਟ ਖੋਲ੍ਹਦਾ ਹੈ",
 };

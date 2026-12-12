@@ -78,12 +78,12 @@ function LookPicker({ name }) {
 export default function AppearanceSettings() {
   const { isDark, isMinimal, accent, selectAccent, toggleColorMode, toggleThemeStyle } = useTheme();
   const active = isMinimal ? "black" : accent;
-  const swatches = [...ACCENTS, { id: "black", label: "Black", swatch: "#171717" }];
+  const swatches = [...ACCENTS, { id: "black", label: "Minimal black", swatch: "#171717", swatch2: "#e5e5e5" }];
 
   return (
     <div>
       <h3 className="px-3 text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Appearance</h3>
-      <div className="bg-white border-[1.5px] border-slate-900 rounded-[24px] overflow-hidden shadow-[4px_4px_0_0_#14161f]">
+      <div className="bg-white rounded-[28px] overflow-hidden shadow-[0_1px_2px_rgba(20,20,22,.04),0_18px_40px_-24px_rgba(20,20,22,.18)]">
         <Row
           icon={isDark ? Moon : Sun}
           label="Dark mode"
@@ -100,11 +100,11 @@ export default function AppearanceSettings() {
         />
         <div className="p-4 bg-white">
           <div className="flex items-baseline justify-between">
-            <p className="font-medium text-gray-900">Accent colour</p>
+            <p className="font-medium text-gray-900">Colour theme</p>
             <p className="text-xs text-gray-500">{swatches.find((s) => s.id === active)?.label}</p>
           </div>
-          <div role="radiogroup" aria-label="Accent colour" className="mt-3 flex flex-wrap gap-3">
-            {swatches.map(({ id, label, swatch }) => {
+          <div role="radiogroup" aria-label="Colour theme" className="mt-3 flex flex-wrap gap-3">
+            {swatches.map(({ id, label, swatch, swatch2 }) => {
               const on = active === id;
               return (
                 <button
@@ -115,18 +115,18 @@ export default function AppearanceSettings() {
                   aria-label={label}
                   title={label}
                   onClick={() => selectAccent(id)}
-                  className={`relative flex h-10 w-10 items-center justify-center rounded-full transition active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+                  className={`relative flex h-12 w-12 items-center justify-center rounded-full transition active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                     on ? "ring-2 ring-offset-2" : "hover:scale-110"
                   }`}
-                  style={{ backgroundColor: swatch, "--tw-ring-color": swatch }}
+                  style={{ background: `linear-gradient(135deg, ${swatch2 || swatch} 0 50%, ${swatch} 50% 100%)`, "--tw-ring-color": swatch }}
                 >
-                  {on && <Check size={18} strokeWidth={3} className="text-[#ffffff]" />}
+                  {on && <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1c1c1e] text-white"><Check size={14} strokeWidth={3} /></span>}
                 </button>
               );
             })}
           </div>
           <p className="mt-3 text-xs leading-relaxed text-gray-500">
-            Black uses the Minimalism theme. Colours change buttons, links and highlights across the app.
+            Each theme pairs a bright highlight with a card colour. Minimal black switches to the plain monochrome theme.
           </p>
         </div>
         <LookPicker name="cards" />

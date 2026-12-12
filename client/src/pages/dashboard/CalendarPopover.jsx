@@ -17,15 +17,15 @@ export default function CalendarPopover({ value, label, counts, onChange }) {
   const pick = (key) => { onChange(key); setOpen(false); };
 
   return (
-    <div className="relative shrink-0 self-stretch">
+    <div className="relative shrink-0">
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-pressed={Boolean(value)}
         aria-label={value ? `Filtering reminders by ${label}. Change date` : "Filter reminders by date"}
         title="Pick a date"
-        className={`h-full min-w-[52px] px-3 rounded-2xl border flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-          value ? "bg-blue-600 border-blue-600 text-white hover:bg-blue-700" : "bg-slate-200/60 border-transparent text-slate-600 hover:text-slate-900"
+        className={`st-round h-[2.875rem] w-[2.875rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+          value ? "st-round-lime" : "bg-[color:var(--st-grey)] text-slate-700 hover:bg-[color:var(--st-grey-2)]"
         }`}
       >
         <Calendar size={19} strokeWidth={2.25} aria-hidden="true" />
@@ -54,10 +54,9 @@ export default function CalendarPopover({ value, label, counts, onChange }) {
                     type="button"
                     onClick={() => pick(key)}
                     aria-label={`${c} ${NAMES[ym.m]}${n ? `, ${n} reminder${n > 1 ? "s" : ""}` : ""}`}
-                    className="relative flex h-11 items-center justify-center focus:outline-none"
+                    className="relative flex h-12 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   >
-                    <span className={`flex h-9 w-9 items-center justify-center rounded-full text-sm tabular-nums ${on ? "bg-blue-600 font-bold text-white" : isToday ? "border-2 border-blue-600 font-bold text-slate-900" : n ? "font-bold text-slate-900 hover:bg-slate-100" : "text-slate-700 hover:bg-slate-100"}`}>{c}</span>
-                    {n > 0 && <span aria-hidden="true" className={`absolute bottom-0.5 h-1.5 w-1.5 rounded-full ${on ? "bg-white" : "bg-blue-600"}`} />}
+                    <span className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold tabular-nums transition-colors ${on ? "bg-[color:var(--st-lime)] text-slate-900" : isToday ? "bg-[color:var(--st-grey)] text-slate-900 shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--st-lime)]" : n ? "bg-[color:var(--st-ink)] text-white" : "bg-[color:var(--st-grey)] text-slate-700 hover:bg-[color:var(--st-grey-2)]"}`}>{c}</span>
                   </button>
                 );
               })}

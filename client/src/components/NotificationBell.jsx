@@ -62,11 +62,11 @@ export default function NotificationBell({ className = "" }) {
         onClick={toggle}
         aria-label={unread ? `${t("Notifications")} (${unread})` : t("Notifications")}
         aria-expanded={open}
-        className="relative flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-95"
+        className="st-round st-round-lav relative h-11 w-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
-        <Bell size={18} strokeWidth={2.5} />
+        <Bell size={20} strokeWidth={2} />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] font-bold leading-none text-white ring-2 ring-white" data-no-translate>
+          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#1c1c1e] px-1 text-[10px] font-bold leading-none text-white ring-2 ring-[color:var(--rm-page)]" data-no-translate>
             {unread > 9 ? "9+" : unread}
           </span>
         )}

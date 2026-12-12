@@ -585,7 +585,7 @@ export default function CreateTask() {
             </div>
 
             {/* Action Bar */}
-            <div className="pt-4 flex items-center gap-3">
+            <div className="pt-4 flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
                 disabled={loading}
@@ -594,7 +594,7 @@ export default function CreateTask() {
                   addAnother.current = true;
                   e.currentTarget.form?.requestSubmit();
                 }}
-                className="flex-1 md:flex-none px-4 py-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-medium rounded-xl text-sm transition-all active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-1.5 min-h-[44px]"
+                className="w-full sm:w-auto whitespace-nowrap px-5 py-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold rounded-full text-sm transition-all active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-1.5 min-h-[48px]"
               >
                 <Plus size={16} /> Save &amp; add another
               </button>
@@ -602,7 +602,7 @@ export default function CreateTask() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-[2] md:flex-auto py-2.5 px-5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl text-sm shadow-[0_1px_3px_rgba(37,99,235,0.3)] transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 min-h-[44px]"
+                className="w-full sm:flex-1 py-2.5 px-5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-full text-[15px] transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 min-h-[52px]"
               >
                 {loading ? (
                   <>

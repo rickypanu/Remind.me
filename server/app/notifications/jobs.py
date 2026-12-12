@@ -332,11 +332,3 @@ async def weekly_summary(n: Notifier) -> None:
 
     await n.run_bounded((one(uid, s) for uid, s in per.items()), "weekly-summary")
 
-
-async def group_fanout(n: Notifier) -> int:
-    """Finish sending big group reminders (and whole date sheets) to every member, in the background."""
-    from app.services.groups import GroupService
-    from app.services.tasks import build_task_service
-
-    groups = GroupService(n.db, build_task_service(n.db))
-    return await groups.resume_fanouts()

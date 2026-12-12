@@ -91,7 +91,7 @@ export default function TelegramSetup() {
           <p className="text-gray-500 mb-8">{errorMsg || 'Unable to authenticate session.'}</p>
           <button
             onClick={() => navigate('/login')}
-            className="w-full py-3.5 bg-gray-900 text-white font-semibold rounded-xl hover:bg-black transition-all active:scale-[0.98]"
+            className="w-full min-h-[52px] bg-gray-900 text-white font-semibold rounded-full hover:bg-black transition-all active:scale-[0.98]"
           >
             Go to Login
           </button>
@@ -104,7 +104,7 @@ export default function TelegramSetup() {
     <AppPage title="Telegram alerts" subtitle="Get reminders as Telegram messages." backTo="/notifications" backLabel="Notifications" width="narrow">
         {/* Intro */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-[#0088cc]/10 text-[#0088cc] rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-sm">
+          <div className="st-round st-round-lav w-16 h-16 mx-auto mb-5">
             <Send size={32} strokeWidth={2.2} className="ml-1" />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 tracking-tight mb-2">
@@ -116,7 +116,7 @@ export default function TelegramSetup() {
         </div>
 
         {/* 1. Connection Status & Actions (MOVED UP) */}
-        <div className="bg-white border border-gray-100 rounded-[2rem] p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-10">
+        <div className="bg-white rounded-[2rem] p-6 sm:p-8 shadow-[0_1px_2px_rgba(20,20,22,.04),0_18px_40px_-24px_rgba(20,20,22,.18)] mb-10">
           {isConnected ? (
             <div className="flex flex-col items-center text-center">
               <div className="w-14 h-14 bg-green-50 rounded-full flex items-center justify-center mb-4">
@@ -128,7 +128,7 @@ export default function TelegramSetup() {
               </p>
               
               {phoneNumber && (
-                <div className="bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 mb-6 w-full flex items-center justify-between">
+                <div className="bg-[color:var(--st-grey)] rounded-full px-5 py-3 mb-6 w-full flex items-center justify-between">
                   <span className="text-sm font-medium text-gray-500">Linked Phone</span>
                   <span className="text-sm font-semibold text-gray-900">{phoneNumber}</span>
                 </div>
@@ -136,7 +136,7 @@ export default function TelegramSetup() {
 
               <button
                 onClick={handleDisconnect}
-                className="w-full py-3.5 bg-red-50 hover:bg-red-100 text-red-600 font-semibold rounded-xl transition-colors active:scale-[0.98]"
+                className="w-full min-h-[52px] bg-red-50 hover:bg-red-100 text-red-600 font-semibold rounded-full transition-colors active:scale-[0.98]"
               >
                 Disconnect Account
               </button>
@@ -149,19 +149,19 @@ export default function TelegramSetup() {
               
               <ul className="space-y-5 mb-8">
                 <li className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 font-bold flex items-center justify-center shrink-0 border border-blue-100">1</div>
+                  <div className="w-8 h-8 rounded-full bg-[color:var(--st-lime)] text-[#1c1c1e] font-bold flex items-center justify-center shrink-0">1</div>
                   <div className="pt-1.5">
                     <p className="text-[15px] font-medium text-gray-700">Click the connect button below</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 font-bold flex items-center justify-center shrink-0 border border-blue-100">2</div>
+                  <div className="w-8 h-8 rounded-full bg-[color:var(--st-lime)] text-[#1c1c1e] font-bold flex items-center justify-center shrink-0">2</div>
                   <div className="pt-1.5">
                     <p className="text-[15px] font-medium text-gray-700">Tap <span className="font-bold text-gray-900">START</span> in the Telegram app</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 font-bold flex items-center justify-center shrink-0 border border-blue-100">3</div>
+                  <div className="w-8 h-8 rounded-full bg-[color:var(--st-lime)] text-[#1c1c1e] font-bold flex items-center justify-center shrink-0">3</div>
                   <div className="pt-1.5">
                     <p className="text-[15px] font-medium text-gray-700">Share your contact when prompted to finish linking</p>
                   </div>
@@ -171,19 +171,15 @@ export default function TelegramSetup() {
               <button
                 onClick={handleConnect}
                 disabled={isConnecting}
-                className="w-full py-4 bg-[#0088cc] hover:bg-[#0077b5] text-white text-[16px] font-semibold rounded-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-sm disabled:opacity-70 disabled:cursor-not-allowed"
+                className="st-next w-full !pl-6 text-left transition active:scale-[.99] disabled:opacity-70 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
-                {isConnecting ? (
-                  <>
-                    <Loader2 className="animate-spin" size={20} />
-                    <span>Waiting for Telegram...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send size={20} />
-                    <span>Connect Telegram</span>
-                  </>
-                )}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[16px] font-semibold">{isConnecting ? 'Waiting for Telegram...' : 'Connect Telegram'}</span>
+                  <span className="st-next-k block text-[12.5px]">{isConnecting ? 'Tap START in Telegram, then come back' : 'Opens the GetRemindMe bot'}</span>
+                </span>
+                <span className="st-round st-round-lime h-12 w-12">
+                  {isConnecting ? <Loader2 className="animate-spin" size={20} /> : <Send size={20} />}
+                </span>
               </button>
             </div>
           )}
@@ -195,15 +191,15 @@ export default function TelegramSetup() {
           <h3 className="text-[15px] font-semibold text-gray-500 uppercase tracking-wider">Preview</h3>
         </div>
         
-        <div className="bg-[#E5E5EA] rounded-[2rem] p-4 sm:p-6 mb-8 border border-gray-200/50 shadow-inner overflow-hidden relative">
+        <div className="bg-[color:var(--st-grey)] rounded-[2rem] p-4 sm:p-6 mb-8 overflow-hidden relative">
           {/* Subtle chat background pattern */}
-          <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
+          
           
           <div className="relative z-10 flex flex-col gap-3 max-w-[85%]">
             
             {/* Mock Message 1 */}
             <div className="bg-white p-3.5 rounded-2xl rounded-tl-sm shadow-sm border border-gray-100/50">
-              <div className="flex items-center gap-1.5 text-[#0088cc] font-semibold text-[13px] mb-1">
+              <div className="flex items-center gap-1.5 text-[color:var(--st-lav-deep)] font-semibold text-[13px] mb-1">
                 GetRemindMe Bot
               </div>
               <p className="text-[15px] text-gray-800 leading-snug">

@@ -131,10 +131,10 @@ export default function Report() {
         <p className="mt-6 text-sm text-slate-500">{t("Choose a valid period.")}</p>
       ) : (
         <>
-          <article className="report-sheet mt-6 rounded-[24px] bg-white p-5 shadow-[0_1px_2px_rgba(20,22,31,.04),0_10px_30px_-12px_rgba(20,22,31,.12)] sm:p-7">
+          <article className="report-sheet mt-6 rounded-[28px] bg-white p-5 shadow-[0_1px_2px_rgba(20,22,31,.04),0_18px_40px_-24px_rgba(20,22,31,.18)] sm:p-7">
             <div className="border-b border-slate-100 pb-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-700">GetRemindMe</p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{t("Progress report")}</h2>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">GetRemindMe</p>
+              <h2 className="st-title mt-1 text-[1.75rem] tracking-tight text-slate-900">{t("Progress report")}</h2>
               <p className="mt-1 text-sm text-slate-500" data-no-translate>
                 {name && `${name} · `}{from} → {to}
               </p>
@@ -142,14 +142,14 @@ export default function Report() {
 
             <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                [t("Reminders"), report.total],
-                [t("Done"), report.done],
-                [t("Missed"), report.missed],
-                [t("Completion"), `${report.rate}%`],
-              ].map(([k, v]) => (
-                <div key={k} className="rounded-2xl bg-slate-50 px-4 py-3">
-                  <dt className="text-xs font-semibold text-slate-500">{k}</dt>
-                  <dd className="mt-0.5 text-2xl font-bold text-slate-900" data-no-translate>{v}</dd>
+                [t("Reminders"), report.total, "st-card-done"],
+                [t("Done"), report.done, "st-card-lime"],
+                [t("Missed"), report.missed, "st-card-ink"],
+                [t("Completion"), `${report.rate}%`, "st-card-lav"],
+              ].map(([k, v, tone]) => (
+                <div key={k} className={`st-card ${tone} flex flex-col-reverse !rounded-[1.4rem] !px-4 !py-3.5`}>
+                  <dt className="st-sub mt-1 text-xs font-semibold">{k}</dt>
+                  <dd className="text-[1.75rem] font-medium leading-none tracking-tight" data-no-translate>{v}</dd>
                 </div>
               ))}
             </dl>
@@ -161,7 +161,7 @@ export default function Report() {
                   {report.cats.map((c) => (
                     <li key={c.name} className="flex items-center gap-3 text-sm">
                       <span className="w-40 shrink-0 truncate font-semibold text-slate-800" data-no-translate>{c.name}</span>
-                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100"><span className="block h-full rounded-full bg-blue-600" style={{ width: `${Math.round((c.done / c.total) * 100)}%` }} /></span>
+                      <span className="h-3.5 flex-1 overflow-hidden rounded-full bg-[color:var(--st-grey)]"><span className="st-stripes block h-full rounded-full bg-[color:var(--st-lime)]" style={{ width: `${Math.max(4, Math.round((c.done / c.total) * 100))}%` }} /></span>
                       <span className="w-14 shrink-0 text-right font-semibold text-slate-600" data-no-translate>{c.done}/{c.total}</span>
                     </li>
                   ))}

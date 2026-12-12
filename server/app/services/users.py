@@ -17,8 +17,6 @@ from app.repositories import (
     TaskRepository,
     UserRepository,
 )
-from app.repositories.groups import GroupRepository
-from app.repositories.orgs import OrgRepository
 from app.services.avatars import AvatarError, process_avatar
 from schemas.user import AVATAR_URL_RE
 
@@ -95,8 +93,6 @@ class UserService:
         await TaskRepository(self.db).delete_all_for_user(user_id)
         await CompletionRepository(self.db).delete_all_for_user(user_id)
         await SocialRepository(self.db).delete_all_for_user(user_id)
-        await GroupRepository(self.db).delete_all_for_user(user_id)
-        await OrgRepository(self.db).delete_all_for_user(user_id)
         await self.avatars.delete(str(user_id))
         await SessionRepository(self.db).delete_for_user(str(user_id))
         await PasswordResetRepository(self.db).delete_for_user(str(user_id))

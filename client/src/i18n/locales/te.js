@@ -1541,4 +1541,27 @@ export default {
 "Send to {n} chosen": "ఎంచుకున్న {n} మందికి పంపు",
 "Will you come?": "మీరు వస్తారా?",
 "{spots} spots taken": "{spots} స్థానాలు నిండాయి",
+
+// Studio redesign
+"Was due {t} ago": "{t} క్రితం గడువు",
+"Next up · in {t}": "తదుపరి · {t}లో",
+"Show this reminder": "ఈ రిమైండర్ చూపించు",
+"Next 7 days": "రాబోయే 7 రోజులు",
+"All done today": "ఈరోజు అన్నీ పూర్తి",
+"{done} of {total} done today": "ఈరోజు {total}లో {done} పూర్తి",
+"High priority": "ఎక్కువ ముఖ్యం",
+"Never miss a deadline again": "ఇక ఏ గడువూ మిస్ కాదు",
+"Type it like you say it. GetRemindMe rings on your phone, your laptop and Telegram, even offline.": "మాట్లాడినట్టే రాయండి. GetRemindMe మీ ఫోన్, ల్యాప్‌టాప్, టెలిగ్రామ్‌లో మోగుతుంది, ఆఫ్‌లైన్‌లో కూడా.",
+"See how it works": "ఇది ఎలా పనిచేస్తుందో చూడండి",
+
+// Colour themes
+"Colour theme": "రంగు థీమ్",
+"Each theme pairs a bright highlight with a card colour. Minimal black switches to the plain monochrome theme.": "ప్రతి థీమ్‌లో ఒక ప్రకాశవంతమైన హైలైట్ మరియు ఒక కార్డ్ రంగు ఉంటాయి. మినిమల్ బ్లాక్ సాదా నలుపు-తెలుపు థీమ్‌ను ఆన్ చేస్తుంది.",
+
+// v50 page polish
+"This link is incomplete": "ఈ లింక్ అసంపూర్ణంగా ఉంది",
+"Open the link from your email again, or ask for a new one.": "మీ ఇమెయిల్ నుండి లింక్‌ను మళ్లీ తెరవండి, లేదా కొత్త లింక్ అడగండి.",
+"Save new password": "కొత్త పాస్‌వర్డ్ సేవ్ చేయండి",
+"Tap START in Telegram, then come back": "Telegram లో START నొక్కి, తర్వాత తిరిగి రండి",
+"Opens the GetRemindMe bot": "GetRemindMe బాట్‌ను తెరుస్తుంది",
 };

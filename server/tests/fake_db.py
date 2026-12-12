@@ -291,8 +291,6 @@ class FakeDb:
     UNIQUE = {
         "tasks": [("user_id", "client_id")],
         "users": [("email",)],
-        "org_members": [("org_id", "user_id")],
-        "orgs": [("code",)],
     }
 
     def __getitem__(self, name: str) -> FakeCollection:

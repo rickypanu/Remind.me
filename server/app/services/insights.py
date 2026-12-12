@@ -9,8 +9,7 @@ from app.core.errors import NotFound
 from app.db.ids import to_object_id
 from app.notifications.delivery_log import delivery_stats
 from app.repositories import UserRepository
-from app.repositories.groups import GroupRepository
-from app.repositories.insights import ClientErrorRepository, CountsRepository, GroupReportRepository, TaskExtrasRepository
+from app.repositories.insights import ClientErrorRepository, CountsRepository, TaskExtrasRepository
 import time
 
 from app.repositories.insights import DeliveryRepository
@@ -36,32 +35,11 @@ async def load_user(db: Any, user_id: ObjectId) -> dict | None:
 
 async def admin_overview(db: Any, days: int) -> dict:
     counts = CountsRepository(db)
-    reports = await GroupReportRepository(db).open_reports()
     return {
         "deliveries": await delivery_stats(db, days),
         "users": await counts.count("users"),
-        "groups": await counts.count("groups"),
         "client_errors": await ClientErrorRepository(db).recent(30),
-        "group_reports": [
-            {"id": str(r["_id"]), "group_id": str(r["group_id"]), "group_name": r.get("group_name"), "reason": r.get("reason"), "created_at": r.get("created_at")}
-            for r in reports
-        ],
     }
-
-
-async def set_group_disabled(db: Any, group_id: str, disabled: bool) -> None:
-    gid = to_object_id(group_id)
-    if gid is None or not await GroupRepository(db).set_disabled(gid, disabled):
-        raise NotFound("Group not found.")
-    if disabled:
-        await GroupReportRepository(db).close_for_group(gid, "actioned")
-
-
-async def dismiss_report(db: Any, report_id: str) -> None:
-    rid = to_object_id(report_id)
-    if rid is None:
-        raise NotFound("Report not found.")
-    await GroupReportRepository(db).set_status(rid, "dismissed")
 
 
 _public_cache: dict = {"at": 0.0, "value": None}

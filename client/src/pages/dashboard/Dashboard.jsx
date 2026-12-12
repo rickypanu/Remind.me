@@ -11,9 +11,8 @@ import usePageMeta from "../../utils/usePageMeta";
 import useOfflineTasks from "../../offline/useOfflineTasks";
 import { createTask } from "../../offline/taskStore";
 import confetti from "../../utils/confetti";
-import { takePendingInvite, takePendingGroup } from "../../utils/invite";
-import { syncNow } from "../../offline/sync";
-import { socialApi, groupsApi } from "../../api";
+import { takePendingInvite } from "../../utils/invite";
+import { socialApi } from "../../api";
 import { PENDING_KEY } from "../../components/site/TryIt";
 import { syncLearning } from "../../utils/learning";
 import useMe, { userIdOf } from "../../hooks/useMe";
@@ -28,8 +27,9 @@ import EmptyState from "./EmptyState";
 import MagicAddForm from "./MagicAddForm";
 import TaskGroups from "./TaskGroups";
 import OverdueBanner from "./OverdueBanner";
+import NextUp from "./NextUp";
+import WeekStrip from "./WeekStrip";
 import GettingStarted from "./GettingStarted";
-import ScopeSwitcher, { inScope, readScope } from "./ScopeSwitcher";
 import TaskSkeleton from "./TaskSkeleton";
 import { useI18n } from "../../i18n/index.jsx";
 
@@ -97,11 +97,8 @@ export default function Dashboard() {
   const userId = me.isPending ? undefined : userIdOf(userInfo);
 
   // Reminders: read from IndexedDB, written to IndexedDB first, uploaded in the background
-  const { tasks: allTasks, ready, toggleTask, editTask, removeTask } = useOfflineTasks(userId);
+  const { tasks, ready, toggleTask, editTask, removeTask } = useOfflineTasks(userId);
   const isOffline = typeof navigator !== "undefined" && !navigator.onLine;
-  // All / Personal / one organization (the switcher appears once the person is in an organization)
-  const [scope, setScope] = useState(readScope);
-  const tasks = useMemo(() => (scope === "all" ? allTasks : allTasks.filter((x) => inScope(x, scope))), [allTasks, scope]);
   const { missed, today, upcoming, upcomingGroups, completed, doneTodayCount, progressPct } = useDashboardTasks(tasks);
 
   // A reminder typed into the public home-page demo is saved here once the person has signed in.
@@ -134,19 +131,6 @@ export default function Dashboard() {
     );
   }, [userId]);
 
-  // A group invite link (/groups/join/CODE) opened before signing in: join now.
-  useEffect(() => {
-    if (!userId) return;
-    const code = takePendingGroup();
-    if (!code) return;
-    groupsApi.join(code).then(
-      (g) => {
-        notify.success(`You joined ${g.name}.`);
-        syncNow({ force: true }).catch(() => {});
-      },
-      (error) => notify.error(error, "That group code could not be used."),
-    );
-  }, [userId]);
 
   const handleToggle = useCallback(
     async (task) => {
@@ -224,14 +208,14 @@ export default function Dashboard() {
       <Header />
 
       <main id="main" className="mx-auto max-w-3xl px-4 sm:px-6">
-        {/* Greeting: one line of context, nothing else */}
-        <div className="pt-7 pb-5">
-          <p className="text-sm font-medium text-slate-500 mb-1">
+        {/* Greeting: calm, light headline (Studio look) */}
+        <div className="pt-4 pb-5">
+          <p className="text-[13px] font-medium text-slate-500 mb-1.5">
             {new Date().toLocaleDateString(locale, { weekday: "long", month: "long", day: "numeric", timeZone: APP_TIMEZONE })}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight text-balance">
+          <h1 className="st-title text-[2rem] sm:text-[2.5rem] leading-[1.08] text-slate-900 tracking-tight text-balance">
             {t(greeting)},{" "}
-            <span data-no-translate className="text-blue-600 font-semibold">{userInfo?.username ? userInfo.username.split(" ")[0] : t("there")}</span>
+            <span data-no-translate>{userInfo?.username ? userInfo.username.split(" ")[0] : t("there")}</span>
           </h1>
           {ready && (
             <p className="mt-2 text-[15px] font-medium text-slate-500">
@@ -241,17 +225,39 @@ export default function Dashboard() {
           )}
         </div>
 
-        {ready && <GettingStarted hasTasks={allTasks.some((x) => !x.deleted)} />}
+        {ready && <NextUp tasks={tasks} />}
 
-        <ScopeSwitcher scope={scope} onChange={setScope} />
+        {ready && <GettingStarted hasTasks={tasks.some((x) => !x.deleted)} />}
 
         <MagicAddForm isOffline={isOffline} titles={titles} />
 
         <div id="overdue-anchor"><OverdueBanner tasks={byCat(missed)} cardProps={cardProps} /></div>
 
-        <div className="mb-6 flex items-stretch gap-2">
+        <div className="mb-4 flex items-center gap-2">
           <div className="min-w-0 flex-1">
-            <DashboardTabs tabs={tabs} active={selectedDate ? null : activeTab} onChange={changeTab} panelId="task-panel" />
+            <DashboardTabs
+              tabs={tabs}
+              active={selectedDate ? null : activeTab}
+              onChange={changeTab}
+              panelId="task-panel"
+              extra={
+                missed.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById("overdue-anchor")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    className="st-chip st-chip-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  >
+                    {t("Overdue")}
+                    <span className="st-count">{missed.length}</span>
+                  </button>
+                ) : doneTodayCount > 0 ? (
+                  <span className="st-chip st-chip-quiet">
+                    {t("Done")}
+                    <span className="st-count">{doneTodayCount}</span>
+                  </span>
+                ) : null
+              }
+            />
           </div>
           <CalendarPopover value={selectedDate} label={dateLabel} counts={counts} onChange={setSelectedDate} />
           <button
@@ -260,11 +266,27 @@ export default function Dashboard() {
             aria-pressed={searching}
             aria-label={t("Search reminders")}
             title={t("Search reminders")}
-            className={`min-w-[48px] self-stretch rounded-2xl border px-3 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${searching ? "bg-blue-600 border-blue-600 text-white" : "bg-slate-200/60 border-transparent text-slate-600 hover:text-slate-900"}`}
+            className={`st-round h-[2.875rem] w-[2.875rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${searching ? "st-round-ink" : "bg-[color:var(--st-grey)] text-slate-700 hover:bg-[color:var(--st-grey-2)]"}`}
           >
-            <Search size={19} strokeWidth={2.25} aria-hidden="true" />
+            <Search size={19} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
+
+        {ready && <WeekStrip counts={counts} value={selectedDate} onChange={setSelectedDate} />}
+
+        {ready && today.length + doneTodayCount > 0 && (
+          <div
+            className="st-progress mb-6"
+            role="progressbar"
+            aria-label={t("Today's progress")}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progressPct}
+          >
+            <span className="st-stripes" style={{ width: `${Math.max(progressPct, 4)}%` }} />
+            <b>{progressPct >= 100 ? t("All done today") : t("{done} of {total} done today", { done: doneTodayCount, total: today.length + doneTodayCount })}</b>
+          </div>
+        )}
 
         {searching && (
           <div className="mb-4">

@@ -1369,4 +1369,27 @@ export default {
 "Send to {n} chosen": "{n} chune hue logon ko bhejo",
 "Will you come?": "Aaoge?",
 "{spots} spots taken": "{spots} spots bhar gaye",
+
+// Studio redesign
+"Was due {t} ago": "{t} pehle due tha",
+"Next up · in {t}": "Agla · {t} mein",
+"Show this reminder": "Ye reminder dikhao",
+"Next 7 days": "Agle 7 din",
+"All done today": "Aaj sab done",
+"{done} of {total} done today": "Aaj {total} mein se {done} done",
+"High priority": "Zyada zaroori",
+"Never miss a deadline again": "Ab koi deadline miss nahi",
+"Type it like you say it. GetRemindMe rings on your phone, your laptop and Telegram, even offline.": "Jaise bolte ho waise likho. GetRemindMe tumhare phone, laptop aur Telegram pe bajta hai, offline bhi.",
+"See how it works": "Dekho kaise kaam karta hai",
+
+// Colour themes
+"Colour theme": "Colour theme",
+"Each theme pairs a bright highlight with a card colour. Minimal black switches to the plain monochrome theme.": "Har theme mein ek bright highlight aur ek card colour hota hai. Minimal black simple black-white theme chalu karta hai.",
+
+// v50 page polish
+"This link is incomplete": "Ye link adhoora hai",
+"Open the link from your email again, or ask for a new one.": "Email se link dobara kholo, ya naya link maango.",
+"Save new password": "Naya password save karo",
+"Tap START in Telegram, then come back": "Telegram me START dabao, phir wapas aao",
+"Opens the GetRemindMe bot": "GetRemindMe bot kholta hai",
 };

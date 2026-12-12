@@ -429,13 +429,13 @@ class RulesAndSchedulerTests(Base):
     def test_scheduler_registers_jobs_for_configured_channels_only(self):
         scheduler = start_scheduler(self.n)
         ids = sorted(j["id"] for j in scheduler.jobs)
-        self.assertEqual(ids, ["due_soon", "group_fanout", "roll_missed", "snoozed", "today_tele", "today_web", "tomorrow_tele", "tomorrow_web", "weekly_summary"])
+        self.assertEqual(ids, ["due_soon", "roll_missed", "snoozed", "today_tele", "today_web", "tomorrow_tele", "tomorrow_web", "weekly_summary"])
         self.assertTrue(scheduler.started)
         for job in scheduler.jobs:
             self.assertEqual((job["max_instances"], job["coalesce"]), (1, True))
         self.push.enabled = False
         ids = sorted(j["id"] for j in start_scheduler(self.n).jobs)
-        self.assertEqual(ids, ["due_soon", "group_fanout", "roll_missed", "snoozed", "today_tele", "tomorrow_tele", "weekly_summary"])
+        self.assertEqual(ids, ["due_soon", "roll_missed", "snoozed", "today_tele", "tomorrow_tele", "weekly_summary"])
         self.assertEqual(DIGEST_HOURS["tele"]["today"], "8,17,21,23")
 
     async def test_a_failing_job_is_logged_not_raised(self):

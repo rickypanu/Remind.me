@@ -8,6 +8,7 @@ const PATHS = {
   AlarmClock: "<circle cx=\"12\" cy=\"13\" r=\"7.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"12\" cy=\"13\" r=\"7.5\"/><path d=\"M12 9.5V13l2.5 1.5M4 6.5 7 4M20 6.5 17 4\"/>",
   ArrowLeft: "<path d=\"M20 12H5M11 5.5 4.5 12l6.5 6.5\"/>",
   ArrowRight: "<path d=\"M4 12h15M13 5.5l6.5 6.5-6.5 6.5\"/>",
+  ArrowUpRight: "<path d=\"M6.5 17.5 17.5 6.5M8.5 6.5h9v9\"/>",
   ArrowUp: "<path d=\"M12 20V5M5.5 11 12 4.5l6.5 6.5\"/>",
   ArrowUpDown: "<path d=\"M8 20V5M3.5 9.5 8 5l4.5 4.5M16 4v15M11.5 14.5 16 19l4.5-4.5\"/>",
   Bell: "<path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z\"/><path d=\"M10 21h4\"/>",
@@ -152,6 +153,7 @@ export const AlignLeft = make("AlignLeft");
 export const AlarmClock = make("AlarmClock");
 export const ArrowLeft = make("ArrowLeft");
 export const ArrowRight = make("ArrowRight");
+export const ArrowUpRight = make("ArrowUpRight");
 export const ArrowUp = make("ArrowUp");
 export const ArrowUpDown = make("ArrowUpDown");
 export const Bell = make("Bell");

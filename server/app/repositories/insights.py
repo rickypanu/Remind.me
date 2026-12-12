@@ -2,8 +2,7 @@
 
 ``deliveries``     every reminder alert attempt and its result (TTL 30 days), see app/notifications/delivery_log.py
 ``client_errors``  crashes the website reports about itself (TTL 14 days)
-``group_reports``  members reporting a group; admins act on them
-plus the few task / user fields these features own: ``group_post_id``, ``snooze_until``, ``quick_memory``.
+plus the few task / user fields these features own: ``snooze_until``, ``quick_memory``.
 """
 
 from datetime import datetime
@@ -38,91 +37,11 @@ class ClientErrorRepository:
         return [{k: r.get(k) for k in ("message", "path", "release", "created_at")} for r in rows]
 
 
-class GroupReportRepository:
-    def __init__(self, db: Any) -> None:
-        self._c = db["group_reports"]
-
-    async def upsert(self, group_id: ObjectId, reporter_id: ObjectId, fields: dict) -> None:
-        await self._c.update_one({"group_id": group_id, "reporter_id": reporter_id}, {"$set": fields}, upsert=True)
-
-    async def open_reports(self, limit: int = 50) -> list[dict]:
-        return await self._c.find({"status": "open"}).sort("created_at", -1).to_list(limit)
-
-    async def close_for_group(self, group_id: ObjectId, status: str) -> None:
-        await self._c.update_many({"group_id": group_id, "status": "open"}, {"$set": {"status": status}})
-
-    async def set_status(self, report_id: ObjectId, status: str) -> None:
-        await self._c.update_one({"_id": report_id}, {"$set": {"status": status}})
-
-    async def count(self, query: dict) -> int:
-        return await self._c.count_documents(query)
-
-
 class TaskExtrasRepository:
-    """Task fields owned by groups and push actions. Reminder TEXT is never read or written here."""
+    """Task fields owned by push actions (snooze). Reminder TEXT is never read or written here."""
 
     def __init__(self, db: Any) -> None:
         self._c = db["tasks"]
-
-    async def set_group_post(
-        self, task_id: ObjectId, post_id: ObjectId, *, group_id: ObjectId | None = None, org_id: ObjectId | None = None,
-        now: datetime | None = None, kind: str | None = None,
-    ) -> None:
-        """Marks a member's copy of a group reminder: which post, group and organization it came from.
-        ``updated_at`` moves too, so delta sync sends the tagged copy to the member's devices."""
-        fields: dict = {"group_post_id": post_id}
-        if group_id is not None:
-            fields["group_id"] = group_id
-        if org_id is not None:
-            fields["org_id"] = org_id
-        if now is not None:
-            fields["updated_at"] = now
-        if kind == "event":
-            fields["group_kind"] = "event"
-        await self._c.update_one({"_id": task_id}, {"$set": fields})
-
-    async def get_copy(self, user_id: ObjectId, task_id: ObjectId) -> dict | None:
-        return await self._c.find_one(
-            {"_id": task_id, "user_id": user_id, "group_post_id": {"$exists": True}, "deleted": {"$ne": True}},
-            {"_id": 1, "group_post_id": 1, "group_kind": 1, "rsvp": 1, "seen_at": 1},
-        )
-
-    async def set_rsvp(self, user_id: ObjectId, task_id: ObjectId, answer: str, now: datetime) -> None:
-        await self._c.update_one({"_id": task_id, "user_id": user_id}, {"$set": {"rsvp": answer, "updated_at": now}})
-        await self._c.update_one({"_id": task_id, "user_id": user_id, "seen_at": {"$exists": False}}, {"$set": {"seen_at": now}})
-
-    async def count_rsvp(self, post_id: ObjectId, answer: str) -> int:
-        return await self._c.count_documents({"group_post_id": post_id, "rsvp": answer, "deleted": {"$ne": True}})
-
-    async def mark_seen(self, user_id: ObjectId, task_id: ObjectId, now: datetime) -> bool:
-        """The member saw a group reminder (tapped "Seen"). Only their own copy of a group post, once."""
-        result = await self._c.update_one(
-            {"_id": task_id, "user_id": user_id, "group_post_id": {"$exists": True}, "seen_at": {"$exists": False}, "deleted": {"$ne": True}},
-            {"$set": {"seen_at": now, "updated_at": now}},
-        )
-        return bool(getattr(result, "modified_count", 0))
-
-    async def count_group_seen(self, post_id: ObjectId) -> int:
-        """Seen = tapped Seen, or already ticked it off (done means they saw it)."""
-        return await self._c.count_documents(
-            {"group_post_id": post_id, "deleted": {"$ne": True}, "$or": [{"seen_at": {"$exists": True}}, {"status": "completed"}]}
-        )
-
-    async def count_copies(self, post_id: ObjectId) -> int:
-        return await self._c.count_documents({"group_post_id": post_id})
-
-    async def copies_of(self, post_id: ObjectId, limit: int) -> list[dict]:
-        return await self._c.find(
-            {"group_post_id": post_id}, {"_id": 1, "user_id": 1, "status": 1, "seen_at": 1, "deleted": 1, "rsvp": 1}
-        ).to_list(limit)
-
-    async def count_group_done(self, post_id: ObjectId) -> int:
-        return await self._c.count_documents({"group_post_id": post_id, "status": "completed", "deleted": {"$ne": True}})
-
-    async def open_group_copies(self, post_id: ObjectId, limit: int) -> list[dict]:
-        return await self._c.find(
-            {"group_post_id": post_id, "status": {"$ne": "completed"}, "deleted": {"$ne": True}}, {"_id": 1, "user_id": 1}
-        ).to_list(limit)
 
     async def set_snooze(self, user_id: ObjectId, task_id: ObjectId, until: datetime) -> bool:
         result = await self._c.update_one(

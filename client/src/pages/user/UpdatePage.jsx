@@ -57,7 +57,7 @@ function Entry({ update, isPreview = false, isLatest = false, canDelete = false,
         aria-hidden="true"
         className={`hidden sm:block absolute left-[112px] top-[11px] -translate-x-[calc(50%-20px)] h-2.5 w-2.5 rounded-full ${
           isLatest || isPreview
-            ? "bg-indigo-600 ring-4 ring-indigo-600/15"
+            ? "bg-[color:var(--st-lime)] ring-4 ring-[color:var(--st-lime-soft)] border-2 border-[#1c1c1e]"
             : "bg-white border-2 border-slate-300"
         }`}
       />
@@ -65,7 +65,7 @@ function Entry({ update, isPreview = false, isLatest = false, canDelete = false,
       {/* Content */}
       <div className="sm:pl-10 sm:border-l sm:border-slate-200/80 pb-14 relative">
         <div className="flex items-start justify-between gap-4">
-          <h3 className="text-[22px] sm:text-2xl font-semibold tracking-[-0.02em] leading-snug text-slate-900 break-words">
+          <h3 className="st-title text-[22px] sm:text-2xl tracking-[-0.02em] leading-snug text-slate-900 break-words">
             {update.title || "Untitled update"}
           </h3>
           {canDelete && (
@@ -184,7 +184,7 @@ export default function UpdatesPage() {
           describedBy="delete-update-desc"
           initialFocusRef={keepRef}
         >
-          <div className="rm-modal-in bg-white rounded-2xl p-7 max-w-sm w-full shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)] ring-1 ring-slate-900/5">
+          <div className="rm-modal-in bg-white rounded-[2rem] p-7 max-w-sm w-full shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)] ring-1 ring-slate-900/5">
             <h3 id="delete-update-title" className="text-lg font-semibold tracking-tight">Delete this update?</h3>
             <p id="delete-update-desc" className="mt-2 text-sm leading-relaxed text-slate-500">
               <span className="font-medium text-slate-800">{deleteModalTarget.title}</span> will be
@@ -196,7 +196,7 @@ export default function UpdatesPage() {
                 type="button"
                 onClick={() => setDeleteModalTarget(null)}
                 disabled={isDeleting}
-                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 rounded-full text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors disabled:opacity-50"
               >
                 Keep it
               </button>
@@ -204,7 +204,7 @@ export default function UpdatesPage() {
                 type="button"
                 onClick={executeDelete}
                 disabled={isDeleting}
-                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+                className="flex-1 px-4 py-3 rounded-full text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 {isDeleting ? <Loader2 size={16} className="animate-spin" /> : "Delete update"}
               </button>
@@ -216,7 +216,7 @@ export default function UpdatesPage() {
         {error && (
           <div
             role="alert"
-            className="mb-8 flex items-start gap-3 rounded-xl bg-red-50 text-red-700 px-4 py-3 text-sm font-medium ring-1 ring-red-100"
+            className="mb-8 flex items-start gap-3 rounded-[1.4rem] bg-red-50 text-red-700 px-4 py-3 text-sm font-medium ring-1 ring-red-100"
           >
             <AlertCircle size={18} className="shrink-0 mt-px" />
             <span>{error}</span>
@@ -225,7 +225,7 @@ export default function UpdatesPage() {
 
         {/* Admin composer */}
         {currentUser?.is_admin && (
-          <section className="mb-16 rounded-3xl bg-white ring-1 ring-slate-900/[0.06] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_24px_48px_-24px_rgba(15,23,42,0.14)]">
+          <section className="mb-16 rounded-[2rem] bg-white shadow-[0_1px_2px_rgba(20,20,22,.04),0_18px_40px_-24px_rgba(20,20,22,.18)]">
             {!isPreviewMode ? (
               <form onSubmit={handleReviewClick} className="animate-in fade-in">
                 <div className="px-7 sm:px-9 pt-8 pb-4">
@@ -341,7 +341,7 @@ export default function UpdatesPage() {
             ))}
           </div>
         ) : (
-          <div className="rounded-3xl border border-dashed border-slate-300 px-8 py-16 text-center">
+          <div className="st-stripes rounded-[2rem] bg-[color:var(--st-grey)] px-8 py-16 text-center">
             <div className="mx-auto mb-4 h-11 w-11 rounded-full bg-white ring-1 ring-slate-200 flex items-center justify-center text-slate-500">
               <Megaphone size={20} />
             </div>

@@ -1,0 +1,516 @@
+/*
+ * "Studio" design layer (v47). Loaded LAST, so it re-skins the whole site at once.
+ *
+ * Look: white and soft-grey surfaces, near-black ink, lime and lavender accents, pill shapes everywhere,
+ * big rounded colour cards with round icon buttons, diagonal stripes on progress, a floating dark bottom nav.
+ *
+ * How: the pages use Tailwind colour utilities (bg-blue-600, text-slate-500 ...). Instead of editing hundreds of
+ * class names, the Tailwind palette variables are re-mapped here:
+ *   blue / indigo / sky / violet  ->  ink (600+) and lavender (50-500)
+ *   emerald / green               ->  lime
+ *   slate / gray / zinc           ->  neutral greys
+ * Dark mode, the Minimalism theme and the accent colours chosen in Profile keep working: their selectors are more
+ * specific than :root, so they still win when switched on.
+ */
+
+:root {
+  /* ---- type: one geometric sans for everything ---- */
+  --font-sans: "Urbanist", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Arabic", Roboto, Arial, sans-serif;
+  --font-display: "Urbanist", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: var(--font-sans);
+
+  /* ---- brand colours ---- */
+  --st-ink: #1c1c1e;
+  --st-ink-2: #2a2a2d;
+  --st-lime: #cadb7c;
+  --st-lime-deep: #b6ca5c;
+  --st-lime-soft: #f2f6dd;
+  --st-lav: #a79fd6;
+  --st-lav-deep: #8a80c4;
+  --st-lav-soft: #ecebf8;
+  --st-card-b: #7167b4; /* deep version of the card colour: white text on it passes 4.5:1 */
+  --st-grey: #efefee;
+  --st-grey-2: #e5e5e3;
+
+  /* ---- shape: pills and big soft cards ---- */
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.875rem;
+
+  --shadow-sm: 0 1px 2px rgb(20 20 22 / .05);
+  --shadow-md: 0 2px 6px rgb(20 20 22 / .05), 0 8px 20px -8px rgb(20 20 22 / .10);
+  --shadow-lg: 0 4px 10px rgb(20 20 22 / .05), 0 18px 36px -12px rgb(20 20 22 / .14);
+  --shadow-xl: 0 8px 18px rgb(20 20 22 / .06), 0 28px 56px -16px rgb(20 20 22 / .18);
+
+  /* ---- neutrals ---- */
+  --color-slate-50: #f7f7f6;
+  --color-slate-100: #efefee;
+  --color-slate-200: #e4e4e2;
+  --color-slate-300: #d0d0ce;
+  --color-slate-400: #a2a2a0;
+  --color-slate-500: #707070;
+  --color-slate-600: #545455;
+  --color-slate-700: #3a3a3c;
+  --color-slate-800: #28282a;
+  --color-slate-900: #1c1c1e;
+  --color-slate-950: #111112;
+  --color-gray-50: #f7f7f6;
+  --color-gray-100: #efefee;
+  --color-gray-200: #e4e4e2;
+  --color-gray-300: #d0d0ce;
+  --color-gray-400: #a2a2a0;
+  --color-gray-500: #707070;
+  --color-gray-600: #545455;
+  --color-gray-700: #3a3a3c;
+  --color-gray-800: #28282a;
+  --color-gray-900: #1c1c1e;
+  --color-gray-950: #111112;
+  --color-zinc-50: #f7f7f6;
+  --color-zinc-100: #efefee;
+  --color-zinc-200: #e4e4e2;
+  --color-zinc-300: #d0d0ce;
+  --color-zinc-400: #a2a2a0;
+  --color-zinc-500: #707070;
+  --color-zinc-600: #545455;
+  --color-zinc-700: #3a3a3c;
+  --color-zinc-800: #28282a;
+  --color-zinc-900: #1c1c1e;
+
+  /* ---- "brand blue" becomes palette tints + ink buttons (tints follow the chosen colour theme) ---- */
+  --color-blue-50: color-mix(in oklab, var(--st-lav-soft) 55%, #fff);
+  --color-blue-100: var(--st-lav-soft);
+  --color-blue-200: color-mix(in oklab, var(--st-lav) 45%, #fff);
+  --color-blue-300: color-mix(in oklab, var(--st-lav) 75%, #fff);
+  --color-blue-400: var(--st-lav);
+  --color-blue-500: var(--st-lav-deep);
+  --color-blue-600: #1c1c1e;
+  --color-blue-700: #000000;
+  --color-blue-800: #000000;
+  --color-blue-900: #1c1c1e;
+  --color-blue-950: #111112;
+  --color-indigo-50: color-mix(in oklab, var(--st-lav-soft) 55%, #fff);
+  --color-indigo-100: var(--st-lav-soft);
+  --color-indigo-200: color-mix(in oklab, var(--st-lav) 45%, #fff);
+  --color-indigo-300: color-mix(in oklab, var(--st-lav) 75%, #fff);
+  --color-indigo-400: var(--st-lav);
+  --color-indigo-500: var(--st-lav-deep);
+  --color-indigo-600: #1c1c1e;
+  --color-indigo-700: #000000;
+  --color-indigo-800: #000000;
+  --color-indigo-900: #1c1c1e;
+  --color-sky-50: color-mix(in oklab, var(--st-lav-soft) 55%, #fff);
+  --color-sky-100: var(--st-lav-soft);
+  --color-sky-200: color-mix(in oklab, var(--st-lav) 45%, #fff);
+  --color-sky-300: color-mix(in oklab, var(--st-lav) 75%, #fff);
+  --color-sky-400: var(--st-lav);
+  --color-sky-500: var(--st-lav-deep);
+  --color-sky-600: #1c1c1e;
+  --color-sky-700: #000000;
+  --color-sky-800: #000000;
+  --color-sky-900: #1c1c1e;
+  --color-violet-50: color-mix(in oklab, var(--st-lav-soft) 55%, #fff);
+  --color-violet-100: var(--st-lav-soft);
+  --color-violet-200: color-mix(in oklab, var(--st-lav) 45%, #fff);
+  --color-violet-500: var(--st-lav-deep);
+  --color-violet-600: var(--st-card-b);
+  --color-violet-700: color-mix(in oklab, var(--st-card-b) 80%, #000);
+
+  /* ---- success green becomes lime (text shades stay dark enough to read) ---- */
+  --color-emerald-50: #f4f8e2;
+  --color-emerald-100: #ebf2c9;
+  --color-emerald-200: #dde9a8;
+  --color-emerald-300: #cadb7c;
+  --color-emerald-400: #b6ca5c;
+  --color-emerald-500: #9fb53d;
+  --color-emerald-600: #6c8a12;
+  --color-emerald-700: #536b0c;
+  --color-emerald-800: #3f520a;
+  --color-green-50: #f4f8e2;
+  --color-green-100: #ebf2c9;
+  --color-green-200: #dde9a8;
+  --color-green-500: #9fb53d;
+  --color-green-600: #6c8a12;
+  --color-green-700: #536b0c;
+}
+
+/* Page surfaces (light): a barely-grey page so white cards and grey pills both read. */
+html:not(.dark):not([data-theme="minimal"]) {
+  --page-bg: #f6f6f4;
+  --rm-page: #f6f6f4;
+  --rm-soft: #efefee;
+  --rm-soft-2: #e5e5e3;
+  --rm-hero-top: #f6f6f4;
+  --rm-ink: #1c1c1e;
+  --rm-accent: #1c1c1e;
+  --rm-icon-bg: #ecebf8;
+  --rm-cta-1: #f2f6dd;
+  --rm-cta-2: #efefee;
+  --rm-cta-3: #f6f6f4;
+  --rm-toast-bg: #1c1c1e;
+}
+html.dark:not([data-theme="minimal"]) { --rm-accent: var(--st-lime); }
+
+/* ---- type ---- */
+html, body { font-family: var(--font-sans); }
+body { letter-spacing: -0.003em; }
+h1, h2 { letter-spacing: -0.03em; }
+/* Big headings are light and calm (as in "Manage your task"), small ones stay firm. */
+h1.text-3xl, h1.text-4xl, h1[class*="text-[2"], .st-title { font-weight: 500 !important; }
+
+/* ---- shape: pills are back (design.css had squared them) ---- */
+[class*="rounded-full"][class*="px-"],
+[class*="rounded-full"][class*="px-"][class*="py-0.5"],
+[class*="rounded-full"][class*="px-"][class*="py-1 "] { border-radius: 9999px; }
+[class*="rounded-full"][class*="p-1"][class*="grid"], [class*="rounded-full"][class*="p-1"][class*="inline-flex"] { border-radius: 9999px; }
+.rounded-\[2rem\], .rounded-\[24px\], .rounded-\[28px\] { border-radius: 1.75rem; }
+.rm-toast { border-radius: 9999px !important; }
+/* Text inputs: soft grey fields with no hard border (light classic only). */
+html:not(.dark):not([data-theme="minimal"]) input[type="text"].border,
+html:not(.dark):not([data-theme="minimal"]) input[type="email"].border,
+html:not(.dark):not([data-theme="minimal"]) input[type="password"].border,
+html:not(.dark):not([data-theme="minimal"]) input[type="search"].border,
+html:not(.dark):not([data-theme="minimal"]) textarea.border,
+html:not(.dark):not([data-theme="minimal"]) select.border { background-color: #fff; border-color: var(--st-grey-2); }
+
+/* Cards: hairline-free white with a whisper of shadow. */
+html:not(.dark):not([data-theme="minimal"]) .bg-white.border { border-color: #ebebe9; }
+
+/* Focus ring in lavender everywhere. */
+:focus-visible { outline: 2px solid var(--st-lav-deep); outline-offset: 2px; }
+::selection { background: color-mix(in oklab, var(--st-lime) 60%, transparent); }
+
+/* =====================================================================
+   Studio components (used by the redesigned React components)
+   ===================================================================== */
+
+/* Diagonal stripes: drawn over a fill (progress bars, chart bars, card bands). */
+.st-stripes {
+  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / .28) 0 2px, transparent 2px 9px);
+}
+.st-stripes-dark {
+  background-image: repeating-linear-gradient(-45deg, rgb(0 0 0 / .08) 0 2px, transparent 2px 9px);
+}
+
+/* Fine grain for dark surfaces (the onboarding / hero look). */
+.st-grain { position: relative; isolation: isolate; }
+.st-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  border-radius: inherit;
+}
+
+/* Round icon buttons */
+.st-round { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; flex-shrink: 0; transition: transform .15s ease, background-color .15s ease, color .15s ease; }
+.st-round:active { transform: scale(.92); }
+.st-round-ink { background: var(--st-ink); color: #fff; }
+.st-round-ink:hover { background: #000; }
+.st-round-lav { background: var(--st-lav-soft); color: var(--st-ink); }
+.st-round-lav:hover { background: color-mix(in oklab, var(--st-lav-soft) 80%, var(--st-lav)); }
+.st-round-white { background: #fff; color: var(--st-ink); }
+.st-round-lime { background: var(--st-lime); color: var(--st-ink); }
+.st-round-lime:hover { background: var(--st-lime-deep); }
+
+/* Status chips: "Today  (3)" pills with a round count */
+.st-chip {
+  display: inline-flex; align-items: center; gap: .625rem; flex-shrink: 0;
+  height: 2.875rem; padding: 0 .3125rem 0 1.125rem; border-radius: 9999px;
+  background: var(--st-grey); color: var(--st-ink); font-size: .875rem; font-weight: 600;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.st-chip:hover { background: var(--st-grey-2); }
+.st-chip .st-count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; height: 2.25rem; padding: 0 .5rem;
+  border-radius: 9999px; background: #fff; font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.st-chip[aria-selected="true"], .st-chip[aria-pressed="true"] { background: var(--st-lime-soft); box-shadow: inset 0 0 0 1.5px var(--st-lime); }
+.st-chip[aria-selected="true"] .st-count, .st-chip[aria-pressed="true"] .st-count { background: var(--st-lime); }
+.st-chip-quiet { color: #8d8d8b; }
+.st-chip-danger .st-count { background: #ffe1e3; color: #be123c; }
+
+/* Colour task cards */
+.st-card { position: relative; border-radius: 1.75rem; padding: 1.125rem 1.125rem 1rem 1.25rem; transition: transform .2s ease, box-shadow .2s ease; }
+.st-card-lav { background: var(--st-card-b); color: #fff; }
+.st-card-lime { background: var(--st-lime); color: var(--st-ink); }
+.st-card-ink { background: var(--st-ink); color: #fff; }
+.st-card-grey { background: #fff; color: var(--st-ink); box-shadow: inset 0 0 0 1px #ebebe9; }
+.st-card-done { background: var(--st-grey); color: #77777a; }
+.st-card .st-sub { opacity: .9; }
+.st-card-lime .st-sub, .st-card-grey .st-sub { opacity: .7; }
+/* Outlined pill tags on a card ("High priority", category, repeat) */
+.st-tag {
+  display: inline-flex; align-items: center; gap: .3rem; height: 1.875rem; padding: 0 .8rem; border-radius: 9999px;
+  font-size: .75rem; font-weight: 600; white-space: nowrap; box-shadow: inset 0 0 0 1.25px currentColor;
+}
+.st-card-lav .st-tag, .st-card-ink .st-tag { color: rgb(255 255 255 / .92); }
+.st-card-lime .st-tag, .st-card-grey .st-tag, .st-card-done .st-tag { color: rgb(28 28 30 / .72); }
+.st-tag-solid { box-shadow: none; background: #fff; color: #be123c !important; }
+/* The small action strip at the bottom right of a card */
+.st-actions { display: inline-flex; align-items: center; gap: .125rem; padding: .1875rem; border-radius: 9999px; }
+.st-card-lav .st-actions, .st-card-ink .st-actions { background: rgb(255 255 255 / .14); }
+.st-card-lime .st-actions, .st-card-grey .st-actions, .st-card-done .st-actions { background: rgb(28 28 30 / .06); }
+.st-actions button, .st-actions a { width: 2.25rem; height: 2.25rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; color: inherit; }
+.st-actions button:hover, .st-actions a:hover { background: rgb(255 255 255 / .22); }
+.st-card-lime .st-actions button:hover, .st-card-grey .st-actions button:hover { background: rgb(28 28 30 / .08); }
+/* Inside the action strip, inherited menus (CalendarMenu) get the same round button look */
+html .st-card .st-actions .st-cal > button { width: 2.25rem; height: 2.25rem; padding: 0; border-radius: 9999px; color: inherit; background: transparent; }
+
+/* Hero "Next up" pill (dark) */
+.st-next-icon { background: rgb(255 255 255 / .1); color: var(--st-lime); }
+.st-next-k { color: rgb(255 255 255 / .68); }
+.st-next { display: flex; align-items: center; gap: .875rem; padding: .5rem .5rem .5rem .5rem; border-radius: 9999px; background: var(--st-ink); color: #fff; }
+
+/* Striped progress (grey track, lime striped fill) */
+.st-progress { position: relative; height: 2.75rem; border-radius: 9999px; background: var(--st-grey); overflow: hidden; }
+.st-progress > span { position: absolute; inset: 0 auto 0 0; border-radius: 9999px; background-color: var(--st-lime); transition: width .6s ease; }
+.st-progress > b { position: relative; z-index: 1; display: flex; height: 100%; align-items: center; padding: 0 1.125rem; font-size: .8125rem; font-weight: 600; color: var(--st-ink); }
+
+/* Week day circles (S M T W T F S row) */
+.st-day { display: flex; flex-direction: column; align-items: center; gap: .375rem; }
+.st-day > i { font-style: normal; font-size: .75rem; font-weight: 600; color: #8d8d8b; }
+.st-day > span {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px;
+  background: var(--st-grey); font-size: .9375rem; font-weight: 600; color: var(--st-ink); font-variant-numeric: tabular-nums;
+}
+.st-day[data-has="true"] > span::after { content: ""; position: absolute; bottom: .3rem; width: .3rem; height: .3rem; border-radius: 9999px; background: var(--st-lav-deep); }
+.st-day[data-today="true"] > span { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--st-lime); }
+.st-day[aria-pressed="true"] > span { background: var(--st-lime); }
+.st-day[aria-pressed="true"] > span::after { background: var(--st-ink); }
+
+/* Floating dark bottom nav */
+.st-nav {
+  position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 45;
+  display: flex; align-items: center; gap: .375rem; padding: .375rem; border-radius: 9999px; background: var(--st-ink);
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / .45);
+}
+.st-nav a {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border-radius: 9999px;
+  color: #cfcfcf; background: #2c2c2f; transition: background-color .15s ease, color .15s ease, transform .15s ease;
+}
+.st-nav a:hover { color: #fff; }
+.st-nav a:active { transform: scale(.94); }
+.st-nav a[aria-current="page"] { background: #fff; color: var(--st-ink); }
+.st-nav a[aria-current="page"]::before { content: ""; position: absolute; top: -.125rem; right: .25rem; width: .5rem; height: .5rem; border-radius: 9999px; background: var(--st-lime); box-shadow: 0 0 0 2px var(--st-ink); }
+.st-nav .st-nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Space so the last item on a page never hides under the nav */
+body.st-has-nav { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+@media print { .st-nav { display: none; } body.st-has-nav { padding-bottom: 0; } }
+
+/* Dark mode versions of the custom pieces */
+html.dark .st-chip { background: #23262e; color: #e9e9ea; }
+html.dark .st-chip .st-count { background: #31343d; color: #fff; }
+html.dark .st-chip[aria-selected="true"], html.dark .st-chip[aria-pressed="true"] { background: color-mix(in oklab, var(--st-lime) 18%, #16181d); box-shadow: inset 0 0 0 1.5px var(--st-lime); }
+html.dark .st-chip[aria-selected="true"] .st-count, html.dark .st-chip[aria-pressed="true"] .st-count { background: var(--st-lime); color: var(--st-ink); }
+html.dark .st-card-grey { background: #1b1e25; color: #ececee; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07); }
+html.dark .st-card-done { background: #1b1e25; color: #8a8d96; }
+html.dark .st-card-grey .st-tag, html.dark .st-card-done .st-tag { color: rgb(255 255 255 / .7); }
+html.dark .st-progress, html.dark .st-day > span { background: #23262e; color: #ececee; }
+html.dark .st-progress > b { color: #ececee; }
+html.dark .st-day[aria-pressed="true"] > span { background: var(--st-lime); color: var(--st-ink); }
+html.dark .st-day[data-today="true"] > span { box-shadow: 0 0 0 2px #0f1117, 0 0 0 4px var(--st-lime); }
+html.dark .st-round-lav { background: color-mix(in oklab, var(--st-lav) 22%, #16181d); color: #f1f1f2; }
+html.dark .st-nav { background: #050506; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 12px 30px -10px rgb(0 0 0 / .6); }
+
+/* White cards: their round buttons and the solid "Overdue" tag need a fill to stand out. */
+.st-card-grey .st-round-white, .st-card-done .st-round-white { background: var(--st-grey); }
+.st-card-grey .st-tag-solid, .st-card-done .st-tag-solid { background: #ffe4e6; }
+html.dark .st-card-grey .st-round-white, html.dark .st-card-done .st-round-white { background: #2a2e37; color: #ececee; }
+
+/* Dark mode: Tailwind "white" is remapped to the card colour there, so the custom pieces use literal colours. */
+html.dark { --st-grey: #23262e; --st-grey-2: #2c3039; }
+html.dark .st-next { background: #1b1e25; color: #f4f4f5; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06); }
+html.dark .st-round-ink { background: #f1f1f2; color: #111113; }
+html.dark .st-round-ink:hover { background: #fff; }
+html.dark .st-progress > b { color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .55); }
+html.dark .st-card-lime .st-actions button, html.dark .st-card-lime { color: #1c1c1e; }
+html.dark .st-card-ink { background: #22252d; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+
+/* =====================================================================
+   Public site (.rs): same palette and shapes
+   ===================================================================== */
+html:not(.dark) .rs {
+  --rs-paper: #f6f6f4;
+  --rs-paper-2: #efefee;
+  --rs-card: #ffffff;
+  --rs-ink: #1c1c1e;
+  --rs-ink-2: #4a4a4d;
+  --rs-ink-3: #6b6b6e;
+  --rs-line: rgba(28, 28, 30, 0.10);
+  --rs-line-strong: rgba(28, 28, 30, 0.14);
+  --rs-blue: #1c1c1e;
+  --rs-blue-deep: #000;
+  --rs-blue-soft: var(--st-lav-soft);
+  --rs-gold: var(--st-lime);
+  --rs-gold-deep: var(--st-lime-deep);
+  --rs-gold-soft: var(--st-lime-soft);
+  --rs-night: #1c1c1e;
+  --rs-night-2: #26262a;
+  --rs-radius: 28px;
+}
+.rs { --rs-display: var(--font-display); --rs-body: var(--font-sans); }
+.rs h1, .rs h2 { font-weight: 500 !important; letter-spacing: -0.035em; }
+.rs h3 { font-weight: 600; }
+
+/* Buttons: pills. Primary = lime with ink text, secondary = ink. */
+.rs .rs-btn { border-radius: 9999px; border: 0; min-height: 52px; padding: 0 26px; }
+.rs .rs-btn--small { min-height: 42px; padding: 0 18px; }
+.rs .rs-btn--gold, .rs .rs-btn--gold:hover { background: var(--st-lime); color: var(--st-ink); transform: none; box-shadow: none; }
+.rs .rs-btn--gold:hover { background: var(--st-lime-deep); }
+.rs .rs-btn--ink { background: var(--st-ink); color: #fff; }
+.rs .rs-btn--ink:hover { background: #000; color: #fff; }
+.rs .rs-btn--line { box-shadow: inset 0 0 0 1.5px var(--rs-line-strong); }
+.rs .rs-btn:active { transform: scale(.97); }
+.rs .rs-mark-hl { background: none; color: var(--st-lime); }
+.rs :focus-visible { outline-color: var(--st-lav-deep); border-radius: 9999px; }
+
+/* Cards and panels: big soft radius, no hard borders. */
+.rs .rs-try, .rs .rs-service, .rs .rs-step, .rs .rs-card { border-radius: 28px; border-color: transparent; box-shadow: 0 1px 2px rgb(20 20 22 / .04), 0 18px 40px -24px rgb(20 20 22 / .18); }
+
+/* Hero: a dark, grainy rounded panel (the onboarding look), white type, lime accents. */
+.rs .rs-hero {
+  position: relative; isolation: isolate; margin: 12px; border: 0; border-radius: 36px; overflow: hidden;
+  background: radial-gradient(70% 60% at 85% 10%, color-mix(in oklab, var(--st-lav) 24%, transparent), transparent 60%), #1c1c1e;
+  --rs-ink: #ffffff; --rs-ink-2: rgb(255 255 255 / .72); --rs-ink-3: rgb(255 255 255 / .6);
+  --rs-line: rgb(255 255 255 / .12); --rs-line-strong: rgb(255 255 255 / .18); --rs-card: rgb(255 255 255 / .07);
+  color: #fff;
+}
+.rs .rs-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.rs .rs-hero h1 { color: #fff; }
+.rs .rs-hero .rs-badge { background: rgb(255 255 255 / .08); border-color: transparent; color: #fff; }
+.rs .rs-hero .rs-btn--ink { background: rgb(255 255 255 / .1); color: #fff; }
+.rs .rs-hero .rs-btn--ink:hover { background: rgb(255 255 255 / .16); }
+.rs .rs-hero .rs-hero-note a { color: #fff; }
+.rs .rs-hero .rs-facts li { color: rgb(255 255 255 / .8); }
+@media (min-width: 980px) { .rs .rs-hero { margin: 16px 20px; } }
+/* Night sections follow the same ink */
+.rs .rs-sec--night { background: #1c1c1e; }
+.rs .rs-sec--night .rs-btn--gold { background: var(--st-lime); color: var(--st-ink); }
+.rs .rs-hero .rs-facts svg { color: var(--st-lime); }
+/* The example phone inside the dark hero keeps light-card colours (white text would vanish on it) */
+.rs .rs-hero .rs-phone-screen { --rs-ink: #1c1c1e; --rs-ink-2: #4a4a4d; --rs-ink-3: #6b6b6e; --rs-line: rgba(28,28,30,.1); --rs-line-strong: rgba(28,28,30,.14); --rs-card: #fff; color: #1c1c1e; border-radius: 32px; }
+.rs .rs-hero .rs-phone-cap { color: rgb(255 255 255 / .62); }
+/* Logo: the original brand look in every colour theme: indigo (#4f46e5) tile, white RM mark, "Me" in the same indigo.
+   (The Studio palette remaps Tailwind blue, so the brand colours are written out here.) */
+html:not([data-theme="minimal"]) { --brand: #4f46e5; --brand-on: #ffffff; }
+html.dark:not([data-theme="minimal"]) { --brand: #6366f1; }
+html:not([data-theme="minimal"]) .rm-mark { background: var(--brand) !important; }
+html:not([data-theme="minimal"]) .rm-mark::after { background: #fff !important; }
+html:not([data-theme="minimal"]) .rm-wordmark-accent, html:not([data-theme="minimal"]) .rs-logo-word i { color: var(--brand) !important; }
+html .st-on-dark .rm-wordmark-accent { color: #a5b4fc !important; }
+html .st-on-dark .text-slate-800 { color: #fff !important; }
+
+
+/* =====================================================================
+   Colour themes (Profile > Appearance). Each pairs a bright highlight (chips, progress, arrows, main CTA)
+   with a card colour. The ids are the old accent ids, so saved choices carry over.
+   ===================================================================== */
+/* "blue" = Lime & Lavender: the :root defaults above */
+html[data-accent="indigo"] { /* Peach & Plum */
+  --st-lime: #f6b48f; --st-lime-deep: #ee9a6c; --st-lime-soft: #fdeee5;
+  --st-lav: #c49bbb; --st-lav-deep: #a8739e; --st-lav-soft: #f5ecf3; --st-card-b: #8a4b7c;
+}
+html[data-accent="violet"] { /* Mint & Ocean */
+  --st-lime: #9fe2c4; --st-lime-deep: #7fd2ae; --st-lime-soft: #e5f7ef;
+  --st-lav: #8fbfd6; --st-lav-deep: #5f9dbb; --st-lav-soft: #e6f1f7; --st-card-b: #2f6a87;
+}
+html[data-accent="pink"] { /* Butter & Coral */
+  --st-lime: #ffd36e; --st-lime-deep: #f5c04a; --st-lime-soft: #fff4d6;
+  --st-lav: #f2a39b; --st-lav-deep: #e07a70; --st-lav-soft: #fdecea; --st-card-b: #b8423a;
+}
+html[data-accent="orange"] { /* Sand & Forest */
+  --st-lime: #e8d6a0; --st-lime-deep: #dcc584; --st-lime-soft: #f7f1e0;
+  --st-lav: #9cbfa6; --st-lav-deep: #6f9d7e; --st-lav-soft: #e8f1eb; --st-card-b: #3e6b50;
+}
+html[data-accent="green"] { /* Sky & Navy */
+  --st-lime: #a9d9f2; --st-lime-deep: #86c6e8; --st-lime-soft: #e8f4fb;
+  --st-lav: #9fb3dd; --st-lav-deep: #6e86c2; --st-lav-soft: #e9eef8; --st-card-b: #2e4a7d;
+}
+html[data-accent="teal"] { /* Blush & Graphite */
+  --st-lime: #f7c6cf; --st-lime-deep: #f0a9b6; --st-lime-soft: #fdeef1;
+  --st-lav: #b8b8bc; --st-lav-deep: #8e8e93; --st-lav-soft: #ededee; --st-card-b: #3a3a3c;
+}
+
+/* The old accent rules in theme.css re-coloured Tailwind blue per accent; the colour themes replace them. */
+html[data-theme="classic"][data-accent]:not(.dark),
+html[data-theme="classic"][data-accent].dark {
+  --color-blue-50: color-mix(in oklab, var(--st-lav-soft) 55%, #fff);
+  --color-blue-100: var(--st-lav-soft);
+  --color-blue-200: color-mix(in oklab, var(--st-lav) 45%, #fff);
+  --color-blue-300: color-mix(in oklab, var(--st-lav) 75%, #fff);
+  --color-blue-400: var(--st-lav);
+  --color-blue-500: var(--st-lav-deep);
+  --color-blue-600: #1c1c1e;
+  --color-blue-700: #000000;
+  --color-blue-800: #000000;
+  --color-blue-900: #1c1c1e;
+  --color-indigo-50: color-mix(in oklab, var(--st-lav-soft) 55%, #fff);
+  --color-indigo-100: var(--st-lav-soft);
+  --color-indigo-200: color-mix(in oklab, var(--st-lav) 45%, #fff);
+  --color-indigo-300: color-mix(in oklab, var(--st-lav) 75%, #fff);
+  --color-indigo-400: var(--st-lav);
+  --color-indigo-500: var(--st-lav-deep);
+  --color-indigo-600: #1c1c1e;
+  --color-indigo-700: #000000;
+  --color-indigo-800: #000000;
+  --color-indigo-900: #1c1c1e;
+  --color-sky-50: color-mix(in oklab, var(--st-lav-soft) 55%, #fff);
+  --color-sky-100: var(--st-lav-soft);
+  --color-sky-200: color-mix(in oklab, var(--st-lav) 45%, #fff);
+  --color-sky-300: color-mix(in oklab, var(--st-lav) 75%, #fff);
+  --color-sky-400: var(--st-lav);
+  --color-sky-500: var(--st-lav-deep);
+  --color-sky-600: #1c1c1e;
+  --color-sky-700: #000000;
+  --color-sky-800: #000000;
+  --color-sky-900: #1c1c1e;
+}
+/* Dark mode: the main buttons take the highlight colour with dark text (theme.css forced plain blue there). */
+html.dark .bg-blue-600, html.dark .hover\:bg-blue-600:hover, html.dark .bg-indigo-600,
+html.dark .group:hover .group-hover\:bg-blue-600 { background-color: var(--st-lime) !important; color: #1c1c1e !important; }
+html.dark .bg-blue-700, html.dark .hover\:bg-blue-700:hover, html.dark .bg-indigo-700,
+html.dark .group:hover .group-hover\:bg-blue-700 { background-color: var(--st-lime-deep) !important; color: #1c1c1e !important; }
+
+/* The older "hard outline + offset shadow" panels become soft Studio cards everywhere. */
+html:not([data-theme="minimal"]) .border-\[1\.5px\].border-slate-900 { border-color: transparent; }
+html:not([data-theme="minimal"]) .shadow-\[4px_4px_0_0_\#14161f\],
+html:not([data-theme="minimal"]) .shadow-\[3px_3px_0_0_\#14161f\],
+html:not([data-theme="minimal"]) .shadow-\[6px_6px_0_0_\#14161f\] { box-shadow: 0 1px 2px rgb(20 20 22 / .04), 0 18px 40px -24px rgb(20 20 22 / .18); }
+html.dark:not([data-theme="minimal"]) .shadow-\[4px_4px_0_0_\#14161f\],
+html.dark:not([data-theme="minimal"]) .shadow-\[3px_3px_0_0_\#14161f\],
+html.dark:not([data-theme="minimal"]) .shadow-\[6px_6px_0_0_\#14161f\] { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07); }
+.report-sheet, .report-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---- v50: public inner pages (About, FAQ, Terms, Help) ---- */
+.rs .rs-page-head{background:none;border-bottom:0;padding:44px 0 8px}
+.rs .rs-page-head .rs-wrap{position:relative;background:var(--st-grey);border-radius:2rem;padding:clamp(28px,5vw,52px)}
+.rs .rs-page-head h1{font-weight:500;letter-spacing:-.02em}
+.rs .rs-card{border:0;border-radius:1.6rem;background:var(--st-grey);padding:26px}
+.rs .rs-card-ic{border:0;border-radius:9999px;background:var(--st-lime);color:#1c1c1e}
+.rs .rs-rowlink{border:0;border-radius:9999px;background:var(--st-grey);padding:16px 22px}
+.rs .rs-rowlink:hover{background:var(--st-lime-soft)}
+html.dark .rs .rs-rowlink:hover{background:var(--st-grey-2)}
+.rs .rs-faq{border-top:0;display:grid;gap:10px}
+.rs .rs-faq details{border-bottom:0;background:var(--st-grey);border-radius:1.5rem;padding:0 22px}
+.rs .rs-faq summary{font-weight:500;font-size:19px;padding:18px 0}
+.rs .rs-faq summary svg{width:34px;height:34px;padding:8px;border-radius:9999px;background:#fff;color:#1c1c1e;box-sizing:border-box}
+.rs .rs-faq details[open]{background:var(--st-lime-soft)}
+html.dark .rs .rs-faq details[open]{background:var(--st-grey-2)}
+html.dark .rs .rs-faq summary svg{background:var(--st-grey-2);color:#fff}
+.rs .rs-faq-cat{border:0;background:var(--st-grey);padding:9px 16px}
+.rs .rs-faq-cat[aria-pressed="true"]{background:var(--rs-ink);color:var(--rs-paper)}
+.rs .rs-faq-item{background:var(--st-grey);border-radius:1.5rem;padding:0 22px}
+.rs .rs-faq-item[data-open]{background:var(--st-lime-soft)}
+html.dark .rs .rs-faq-item[data-open]{background:var(--st-grey-2)}
+.rs .rs-faq-qbtn{padding:18px 0}
+.rs .rs-faq-chev{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9999px;background:#fff;color:#1c1c1e}
+html.dark .rs .rs-faq-chev{background:var(--st-grey-2);color:#fff}

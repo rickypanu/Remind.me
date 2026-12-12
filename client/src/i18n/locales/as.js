@@ -1541,4 +1541,27 @@ export default {
 "Send to {n} chosen": "{n} জন বাছনি কৰা লোকলৈ পঠাওক",
 "Will you come?": "আপুনি আহিব নেকি?",
 "{spots} spots taken": "{spots} ঠাই পূৰ হ'ল",
+
+// Studio redesign
+"Was due {t} ago": "{t} আগতে নিৰ্ধাৰিত আছিল",
+"Next up · in {t}": "পৰৱৰ্তী · {t}ত",
+"Show this reminder": "এই ৰিমাইণ্ডাৰ দেখুৱাওক",
+"Next 7 days": "পৰৱৰ্তী ৭ দিন",
+"All done today": "আজি সকলো সম্পূৰ্ণ",
+"{done} of {total} done today": "আজি {total}টাৰ ভিতৰত {done}টা সম্পূৰ্ণ",
+"High priority": "অধিক জৰুৰী",
+"Never miss a deadline again": "আৰু কোনো ডেডলাইন নাহেৰুৱাব",
+"Type it like you say it. GetRemindMe rings on your phone, your laptop and Telegram, even offline.": "যেনেকৈ কয় তেনেকৈ লিখক। GetRemindMe আপোনাৰ ফোন, লেপটপ আৰু টেলিগ্ৰামত বাজে, অফলাইনতো।",
+"See how it works": "কেনেকৈ কাম কৰে চাওক",
+
+// Colour themes
+"Colour theme": "ৰঙৰ থিম",
+"Each theme pairs a bright highlight with a card colour. Minimal black switches to the plain monochrome theme.": "প্ৰতিটো থিমত এটা উজ্জ্বল হাইলাইট আৰু এটা কাৰ্ডৰ ৰং থাকে। মিনিমেল ব্লেকে সাধাৰণ ক'লা-বগা থিম অন কৰে।",
+
+// v50 page polish
+"This link is incomplete": "এই লিংকটো অসম্পূৰ্ণ",
+"Open the link from your email again, or ask for a new one.": "আপোনাৰ ইমেইলৰ পৰা লিংকটো পুনৰ খোলক, বা নতুন লিংক বিচাৰক।",
+"Save new password": "নতুন পাছৱৰ্ড ছেভ কৰক",
+"Tap START in Telegram, then come back": "Telegram-ত START টিপক, তাৰ পিছত উভতি আহক",
+"Opens the GetRemindMe bot": "GetRemindMe বট খোলে",
 };

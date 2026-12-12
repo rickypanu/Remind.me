@@ -87,47 +87,33 @@ Settings → Authorized domains → add your site's domain. Project settings →
 - Run `npm install` once in `client/` (adds the `firebase` package) and commit the updated `package-lock.json`.
 Without these the "Continue with Google" button is simply hidden.
 
-**New database indexes** (delivery log, client errors, group posts, reports) are created automatically when the server starts.
+**New database indexes** (delivery log, client errors) are created automatically when the server starts.
 
 **Backup e-mail and Sunday summary** use the existing Brevo settings (`BREVO_API_KEY`, sender). Users turn them on in Notifications.
 
-**Admin page** at `/admin` (accounts with `is_admin: true`): delivery success per channel, browser errors, reported groups.
+**Admin page** at `/admin` (accounts with `is_admin: true`): delivery success per channel and browser errors.
 
 **Browser test.** `client/e2e/smoke.spec.js` (Playwright) — instructions at the top of the file.
 
-## v43: Organizations (college, company, NGO)
+## v46: Groups and Organizations removed
 
-- `/orgs`: create an organization (college, school, coaching, company, NGO, hostel, club) or ask to join one with its code
-  plus a short note ("ECE 2023, roll 23101"). **Nobody gets in automatically**: an owner or admin approves or rejects
-  each request (or "Approve all"). No college e-mail is needed.
-- Owners and admins make the organization's groups (sections, departments, teams). Approved members join them with one
-  tap; an outsider with a group code is told to ask to join the organization first.
-- Reminders sent by an organization's groups carry `org_id`; the dashboard shows **All / Personal / <organization>**.
-  Personal reminders are never visible to any organization.
-- Everything is free; no plan or billing exists.
-- New collections `orgs` and `org_members`; their indexes are created on server start.
+Groups, CR posting, Organizations, Seen, events/RSVP, date-sheet sending and the dashboard switcher are gone (nobody
+used them). Reminders people already got from a group stay in their list as ordinary reminders.
+Optional database tidy-up (dry run first): `python -m scripts.remove_groups`, then `python -m scripts.remove_groups --apply`.
 
-## v44: Phase 2 for organizations
+## v47: "Studio" redesign
 
-- **Seen:** a member's copy of a group reminder has a "Mark as seen" button (ticking it off counts too). The owner and
-  admins see "x/y seen" and "Who has seen it?" (done / seen / not seen yet / deleted).
-- **Date sheet at once:** in a group, "Many at once": paste one line per reminder, check the preview, send up to 30.
-- **Big groups in the background:** above 60 copies the post is answered at once and the job `group_fanout` (every
-  15 s) sends the rest. Each copy is idempotent (`client_id = grp-<post id>`), so a crash or a second server never
-  makes duplicates.
-- **Organization dashboard:** members, reminders sent, seen % and done % per group (7 days, 30 days, 6 months).
-- **Semester rollover:** archive one group or "New semester? Archive all groups". Archived groups keep their history;
-  nobody can post to or join them.
+New look across the whole website: white and soft-grey surfaces, ink, lime and lavender, pill chips with round counts,
+big colour task cards with round buttons, striped progress, a week-day strip, a dark "Next up" pill and a floating dark
+bottom navigation. Font: Urbanist (Google Fonts). The colours live in `client/src/studio.css` (loaded last; it re-maps
+the Tailwind palette, so dark mode keeps working).
 
-## v45: Phase 3 (company, NGO, clubs)
+**Colour themes (v48):** Profile > Appearance > Colour theme. Each pairs a bright highlight (chips, progress, arrows, main
+button in dark mode) with a card colour: Lime & Lavender (default), Peach & Plum, Mint & Ocean, Butter & Coral,
+Sand & Forest, Sky & Navy, Blush & Graphite, plus Minimal black. White text on every card colour passes 4.5:1.
+They reuse the old accent ids, so a colour someone picked before maps to one of these.
 
-- **Only for chosen people:** a group reminder can go to picked members only (a task for one person or a few); the
-  sender keeps a copy to track it.
-- **Events with RSVP:** "It's an event": members answer Going / Maybe / Can't on their copy (answering counts as seen).
-  The sender sees going / maybe counts and "Who is coming?".
-- **Volunteer shifts with spots:** an event with a number of spots; "Going" is refused once they are full (atomic, so
-  two people can never take the last spot), and saying "Can't" frees the spot again.
-- Still everything free, no plans or billing.
+**Page polish (v50):** Forgot/Reset password now use the shared two-panel auth layout; Telegram setup, Report and Admin use the Studio colour cards and pill buttons; FAQ, About, Terms and Help use soft grey cards and round accordion buttons. Report colours are kept when saved as PDF. The logo keeps its original indigo (#4f46e5) tile and "Me" colour in every colour theme (v51).
 
 ## License
 This project is proprietary and developed by Ricky Panu.

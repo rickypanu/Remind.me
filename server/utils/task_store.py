@@ -46,12 +46,9 @@ def shape_response(task: dict) -> dict:
     except (TypeError, ValueError):
         task["subtasks"] = []
     task.setdefault("alert_offsets", None)
-    for k in ("group_id", "org_id", "group_post_id"):
-        task[k] = str(task[k]) if task.get(k) else None
-    task.setdefault("seen_at", None)
-    task.setdefault("group_kind", None)
-    task.setdefault("rsvp", None)
-    task.pop("snooze_until", None)
+    # Left over on reminders that came from the removed groups feature: not part of the API any more.
+    for k in ("group_id", "org_id", "group_post_id", "seen_at", "group_kind", "rsvp", "snooze_until"):
+        task.pop(k, None)
     # Internal bookkeeping flags are not part of the API.
     for k in [k for k in task if k.startswith("notified_") or k == "last_notified_at"]:
         task.pop(k, None)

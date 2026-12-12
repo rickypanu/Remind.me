@@ -12,20 +12,20 @@ export const COLOR_MODE_KEY = "remindme-color-mode";
 export const THEME_STYLE_KEY = "remindme-theme-style";
 export const ACCENT_KEY = "remindme-accent";
 
-/** Accent colours offered in Profile. "black" is not an accent: it switches on the Minimalism theme. */
+/** Colour themes offered in Profile (a highlight + a card colour; see studio.css). "black" is not one: it switches on the Minimalism theme. */
 export const ACCENTS = [
-  { id: "blue", label: "Teal", swatch: "#0f7f78" },
-  { id: "indigo", label: "Indigo", swatch: "#4f46e5" },
-  { id: "violet", label: "Violet", swatch: "#7c3aed" },
-  { id: "pink", label: "Pink", swatch: "#db2777" },
-  { id: "orange", label: "Orange", swatch: "#ea580c" },
-  { id: "green", label: "Green", swatch: "#059669" },
-  { id: "teal", label: "Teal", swatch: "#0d9488" },
+  { id: "blue", label: "Lime & Lavender", swatch: "#7167b4", swatch2: "#cadb7c" },
+  { id: "indigo", label: "Peach & Plum", swatch: "#8a4b7c", swatch2: "#f6b48f" },
+  { id: "violet", label: "Mint & Ocean", swatch: "#2f6a87", swatch2: "#9fe2c4" },
+  { id: "pink", label: "Butter & Coral", swatch: "#b8423a", swatch2: "#ffd36e" },
+  { id: "orange", label: "Sand & Forest", swatch: "#3e6b50", swatch2: "#e8d6a0" },
+  { id: "green", label: "Sky & Navy", swatch: "#2e4a7d", swatch2: "#a9d9f2" },
+  { id: "teal", label: "Blush & Graphite", swatch: "#3a3a3c", swatch2: "#f7c6cf" },
 ];
 const ACCENT_IDS = ACCENTS.map((a) => a.id);
 
 const META_COLORS = {
-  "classic-light": "#f6f7fb",
+  "classic-light": "#f6f6f4",
   "classic-dark": "#0f1117",
   "minimal-light": "#fafafa",
   "minimal-dark": "#0a0a0a",

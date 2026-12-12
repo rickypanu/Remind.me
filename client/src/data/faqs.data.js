@@ -18,7 +18,7 @@ export const FAQS = [
     category: 'Getting Started',
     question: 'Is this application free to use?',
     answer:
-      'Yes, everything is free: reminders, quick add and voice, Telegram and browser alerts, backup e-mail, groups for your class, club, team or NGO, reports and syncing across devices. There is no paid plan and no limit on reminders or group members.',
+      'Yes, everything is free: reminders, quick add and voice, Telegram and browser alerts, backup e-mail, reports and syncing across devices. There is no paid plan and no limit on reminders.',
   },
   {
     id: 3,

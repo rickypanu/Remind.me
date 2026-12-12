@@ -43,7 +43,7 @@ test.describe("signed in", () => {
   });
 
   test("main pages open", async ({ page }) => {
-    for (const path of ["/notifications", "/groups", "/activity", "/report", "/profile"]) {
+    for (const path of ["/notifications", "/activity", "/report", "/profile"]) {
       await page.goto(`${URL}${path}`);
       await expect(page.locator("main, #main").first()).toBeVisible();
     }

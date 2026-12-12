@@ -1541,4 +1541,27 @@ export default {
 "Send to {n} chosen": "தேர்ந்தெடுத்த {n} பேருக்கு அனுப்பு",
 "Will you come?": "நீங்கள் வருவீர்களா?",
 "{spots} spots taken": "{spots} இடங்கள் நிரம்பின",
+
+// Studio redesign
+"Was due {t} ago": "{t} முன்பு காலக்கெடு",
+"Next up · in {t}": "அடுத்தது · {t}-ல்",
+"Show this reminder": "இந்த நினைவூட்டலைக் காட்டு",
+"Next 7 days": "அடுத்த 7 நாட்கள்",
+"All done today": "இன்று எல்லாம் முடிந்தது",
+"{done} of {total} done today": "இன்று {total}-ல் {done} முடிந்தது",
+"High priority": "அதிக முக்கியம்",
+"Never miss a deadline again": "இனி எந்த காலக்கெடுவையும் தவறவிடாதீர்கள்",
+"Type it like you say it. GetRemindMe rings on your phone, your laptop and Telegram, even offline.": "பேசுவது போலவே எழுதுங்கள். GetRemindMe உங்கள் போன், லேப்டாப், டெலிகிராமில் ஒலிக்கும், ஆஃப்லைனிலும்.",
+"See how it works": "எப்படி வேலை செய்கிறது என்று பாருங்கள்",
+
+// Colour themes
+"Colour theme": "வண்ணத் தீம்",
+"Each theme pairs a bright highlight with a card colour. Minimal black switches to the plain monochrome theme.": "ஒவ்வொரு தீமும் ஒரு பளிச்சிடும் ஹைலைட் நிறத்தையும் ஒரு கார்டு நிறத்தையும் இணைக்கிறது. மினிமல் பிளாக் எளிய கருப்பு-வெள்ளை தீமை இயக்கும்.",
+
+// v50 page polish
+"This link is incomplete": "இந்த இணைப்பு முழுமையற்றது",
+"Open the link from your email again, or ask for a new one.": "உங்கள் மின்னஞ்சலில் இருந்து இணைப்பை மீண்டும் திறக்கவும், அல்லது புதிய இணைப்பைக் கேட்கவும்.",
+"Save new password": "புதிய கடவுச்சொல்லைச் சேமிக்கவும்",
+"Tap START in Telegram, then come back": "Telegram-இல் START அழுத்தி, பிறகு திரும்பி வாருங்கள்",
+"Opens the GetRemindMe bot": "GetRemindMe பாட்டைத் திறக்கும்",
 };

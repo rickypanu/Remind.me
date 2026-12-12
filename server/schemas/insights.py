@@ -39,25 +39,10 @@ class ClientErrorOut(BaseModel):
     created_at: datetime | None = None
 
 
-class GroupReportOut(BaseModel):
-    id: str
-    group_id: str
-    group_name: str | None = None
-    reason: str | None = None
-    created_at: datetime | None = None
-
-
 class AdminOverview(BaseModel):
     deliveries: DeliveryStats
     users: int
-    groups: int
     client_errors: list[ClientErrorOut]
-    group_reports: list[GroupReportOut]
-
-
-class GroupDisabledOut(BaseModel):
-    ok: bool = True
-    disabled: bool
 
 
 class QuickMemoryOut(BaseModel):

@@ -1555,4 +1555,27 @@ export default {
 "Send to {n} chosen": "{n} चुने हुए लोगों को भेजें",
 "Will you come?": "क्या आप आएँगे?",
 "{spots} spots taken": "{spots} जगहें भरीं",
+
+// Studio redesign
+"Was due {t} ago": "{t} पहले देय था",
+"Next up · in {t}": "अगला · {t} में",
+"Show this reminder": "यह रिमाइंडर दिखाएँ",
+"Next 7 days": "अगले 7 दिन",
+"All done today": "आज सब पूरा",
+"{done} of {total} done today": "आज {total} में से {done} पूरे",
+"High priority": "ज़्यादा ज़रूरी",
+"Never miss a deadline again": "फिर कभी डेडलाइन न चूकें",
+"Type it like you say it. GetRemindMe rings on your phone, your laptop and Telegram, even offline.": "जैसे बोलते हैं वैसे लिखें। GetRemindMe आपके फ़ोन, लैपटॉप और टेलीग्राम पर बजता है, ऑफ़लाइन भी।",
+"See how it works": "देखें यह कैसे काम करता है",
+
+// Colour themes
+"Colour theme": "रंग थीम",
+"Each theme pairs a bright highlight with a card colour. Minimal black switches to the plain monochrome theme.": "हर थीम में एक चमकीला हाइलाइट और एक कार्ड रंग होता है। मिनिमल ब्लैक सादी काली-सफ़ेद थीम चालू करता है।",
+
+// v50 page polish
+"This link is incomplete": "यह लिंक अधूरा है",
+"Open the link from your email again, or ask for a new one.": "अपने ईमेल से लिंक फिर से खोलें, या नया लिंक मांगें।",
+"Save new password": "नया पासवर्ड सेव करें",
+"Tap START in Telegram, then come back": "Telegram में START दबाएँ, फिर वापस आएँ",
+"Opens the GetRemindMe bot": "GetRemindMe बॉट खोलता है",
 };

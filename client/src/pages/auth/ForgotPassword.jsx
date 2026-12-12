@@ -3,8 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Mail, Loader2, AlertCircle, ArrowLeft, KeyRound, MailCheck } from '../../components/icons';
 import { useForgotPassword } from '../../hooks/useAuthMutations';
 import FormField from '../../components/forms/FormField';
-import ThemeToggle from '../../components/ThemeToggle';
-import Logo from '../../components/Logo';
+import AuthShell from './AuthShell';
 import usePageMeta from '../../utils/usePageMeta';
 import notify from '../../utils/notify';
 import { getErrorMessage } from '../../utils/errors';
@@ -69,18 +68,7 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="rm-display relative flex items-center justify-center min-h-screen px-4 pt-24 pb-10 bg-gradient-to-b from-[color:var(--rm-hero-top)] to-[color:var(--rm-page)] overflow-hidden">
-
-      <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 py-4">
-        <Logo />
-        <ThemeToggle />
-      </div>
-
-      {/* Soft background glows */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-sky-200/50 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-emerald-100/60 blur-3xl" />
-
-      <div className="rm-rise relative w-full max-w-md p-6 sm:p-9 bg-white rounded-[2rem] border border-sky-100 shadow-[0_30px_80px_-30px_rgba(37,99,235,0.35)]">
+    <AuthShell>
         <button
           type="button"
           onClick={() => navigate('/login')}
@@ -139,7 +127,7 @@ export default function ForgotPassword() {
         ) : (
           <>
             <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 text-white shadow-md shadow-indigo-500/25 mb-4">
+              <div className="st-round st-round-lav w-14 h-14 mb-4">
                 <KeyRound size={24} strokeWidth={2.5} />
               </div>
               <h1 className="text-3xl font-extrabold text-[color:var(--rm-ink)] tracking-tight">Reset password</h1>
@@ -176,7 +164,7 @@ export default function ForgotPassword() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 px-4 mt-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all active:scale-[0.98] disabled:opacity-70 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
+                className="w-full py-4 px-4 mt-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full transition-all active:scale-[0.98] disabled:opacity-70 disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
               >
                 {loading ? (
                   <>
@@ -189,7 +177,6 @@ export default function ForgotPassword() {
             </form>
           </>
         )}
-      </div>
-    </div>
+    </AuthShell>
   );
 }

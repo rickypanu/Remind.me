@@ -30,11 +30,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..800&family=Instrument+Sans:wght@400..700&display=swap"
     />
 
     <!-- PWA & Mobile Display Settings -->
-    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="theme-color" content="#f6f6f4" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -61,7 +61,7 @@
           if (mode === "dark") root.classList.add("dark");
           root.setAttribute("data-theme", style);
           root.setAttribute("data-accent", accent);
-          var colors = { "classic-light": "#f6f7fb", "classic-dark": "#0f1117", "minimal-light": "#fafafa", "minimal-dark": "#0a0a0a" };
+          var colors = { "classic-light": "#f6f6f4", "classic-dark": "#0f1117", "minimal-light": "#fafafa", "minimal-dark": "#0a0a0a" };
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", colors[style + "-" + mode]);
         } catch (e) {}

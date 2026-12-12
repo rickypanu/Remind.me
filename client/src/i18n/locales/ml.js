@@ -1541,4 +1541,27 @@ export default {
 "Send to {n} chosen": "തിരഞ്ഞെടുത്ത {n} പേർക്ക് അയയ്ക്കുക",
 "Will you come?": "നിങ്ങൾ വരുമോ?",
 "{spots} spots taken": "{spots} സ്ഥാനങ്ങൾ നിറഞ്ഞു",
+
+// Studio redesign
+"Was due {t} ago": "{t} മുമ്പ് സമയപരിധി",
+"Next up · in {t}": "അടുത്തത് · {t}-ൽ",
+"Show this reminder": "ഈ റിമൈൻഡർ കാണിക്കുക",
+"Next 7 days": "അടുത്ത 7 ദിവസം",
+"All done today": "ഇന്ന് എല്ലാം പൂർത്തിയായി",
+"{done} of {total} done today": "ഇന്ന് {total}-ൽ {done} പൂർത്തിയായി",
+"High priority": "കൂടുതൽ പ്രധാനം",
+"Never miss a deadline again": "ഇനി ഒരു സമയപരിധിയും നഷ്ടമാകില്ല",
+"Type it like you say it. GetRemindMe rings on your phone, your laptop and Telegram, even offline.": "പറയുന്നതുപോലെ എഴുതുക. GetRemindMe നിങ്ങളുടെ ഫോൺ, ലാപ്‌ടോപ്പ്, ടെലിഗ്രാം എന്നിവയിൽ മുഴങ്ങും, ഓഫ്‌ലൈനിലും.",
+"See how it works": "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് കാണുക",
+
+// Colour themes
+"Colour theme": "നിറ തീം",
+"Each theme pairs a bright highlight with a card colour. Minimal black switches to the plain monochrome theme.": "ഓരോ തീമിലും ഒരു തിളക്കമുള്ള ഹൈലൈറ്റും ഒരു കാർഡ് നിറവുമുണ്ട്. മിനിമൽ ബ്ലാക്ക് ലളിതമായ കറുപ്പ്-വെളുപ്പ് തീം ഓണാക്കും.",
+
+// v50 page polish
+"This link is incomplete": "ഈ ലിങ്ക് അപൂർണ്ണമാണ്",
+"Open the link from your email again, or ask for a new one.": "നിങ്ങളുടെ ഇമെയിലിൽ നിന്ന് ലിങ്ക് വീണ്ടും തുറക്കുക, അല്ലെങ്കിൽ പുതിയ ലിങ്ക് ചോദിക്കുക.",
+"Save new password": "പുതിയ പാസ്‌വേഡ് സേവ് ചെയ്യുക",
+"Tap START in Telegram, then come back": "Telegram-ൽ START അമർത്തി, പിന്നെ തിരികെ വരൂ",
+"Opens the GetRemindMe bot": "GetRemindMe ബോട്ട് തുറക്കുന്നു",
 };

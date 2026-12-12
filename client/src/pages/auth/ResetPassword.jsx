@@ -3,8 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Lock, Loader2, AlertCircle, Eye, EyeOff, CheckCircle2 } from '../../components/icons';
 import { useResetPassword } from '../../hooks/useAuthMutations';
 import FormField from '../../components/forms/FormField';
-import ThemeToggle from '../../components/ThemeToggle';
-import Logo from '../../components/Logo';
+import AuthShell from './AuthShell';
 import usePageMeta from '../../utils/usePageMeta';
 import notify from '../../utils/notify';
 import { getErrorMessage } from '../../utils/errors';
@@ -75,31 +74,25 @@ export default function ResetPassword() {
 
   if (!token) {
     return (
-      <div className="relative flex flex-col items-center justify-center gap-4 min-h-screen px-6 text-center bg-[color:var(--rm-page)]">
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 py-4">
-          <Logo />
-          <ThemeToggle />
+      <AuthShell>
+        <div className="text-center" role="alert">
+          <span className="st-round mx-auto mb-4 h-14 w-14 bg-rose-50 text-rose-600"><AlertCircle size={26} /></span>
+          <h1 className="st-title text-[1.75rem] text-gray-900 tracking-tight">This link is incomplete</h1>
+          <p className="mt-2 text-[15px] text-slate-600">Open the link from your email again, or ask for a new one.</p>
+          <Link to="/forgot-password" className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-blue-600 px-6 text-[15px] font-semibold text-white hover:bg-blue-700">
+            Request a new link
+          </Link>
         </div>
-        <p role="alert" className="max-w-sm font-medium text-red-600">
-          This reset link is missing its token. Please open the link from your email again, or request a new one.
-        </p>
-        <Link to="/forgot-password" className="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700">
-          Request a new link
-        </Link>
-      </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="relative flex items-center justify-center min-h-screen px-4 pt-24 pb-8 bg-[color:var(--rm-page)]">
-      <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 py-4">
-        <Logo />
-        <ThemeToggle />
-      </div>
-      <div className="w-full max-w-md p-6 sm:p-8 bg-white shadow-xl rounded-2xl border border-gray-100">
+    <AuthShell>
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight mb-2">
-            Set New Password
+          <span className="st-round st-round-lav mx-auto mb-4 h-14 w-14"><Lock size={24} /></span>
+          <h1 className="st-title text-[1.75rem] text-gray-900 tracking-tight mb-2">
+            Set a new password
           </h1>
           <p className="text-sm text-gray-500 font-medium">
             Please enter your new password below.
@@ -168,13 +161,12 @@ export default function ResetPassword() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 mt-8 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-sm hover:shadow-md transition-all disabled:opacity-70 flex items-center justify-center"
+              className="w-full min-h-[52px] px-4 mt-8 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-full transition-all disabled:opacity-70 flex items-center justify-center"
             >
-              {loading ? <Loader2 className="animate-spin" size={22} /> : 'Update Password'}
+              {loading ? <Loader2 className="animate-spin" size={22} /> : 'Save new password'}
             </button>
           </form>
         )}
-      </div>
-    </div>
+    </AuthShell>
   );
 }

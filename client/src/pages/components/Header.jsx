@@ -11,6 +11,7 @@ import Logo from '../../components/Logo';
 import ThemeToggle from '../../components/ThemeToggle';
 import NotificationBell from '../../components/NotificationBell';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
+import BottomNav from '../../components/BottomNav';
 import { useI18n } from '../../i18n';
 
 // Links shown in the menu. Only pages that exist and are useful for that visitor.
@@ -124,15 +125,32 @@ const Header = () => {
   return (
     <>
     <header
-      className="sticky top-0 z-50 bg-[color:var(--rm-page)]/90 backdrop-blur-xl border-b border-sky-100 antialiased"
+      className={`sticky top-0 z-50 bg-[color:var(--rm-page)]/85 backdrop-blur-xl antialiased ${isLoggedIn ? '' : 'border-b border-slate-200/70'}`}
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
       <div
-        className={`flex items-center justify-between gap-3 h-16 mx-auto w-full ${
+        className={`flex items-center justify-between gap-3 ${isLoggedIn ? 'h-[4.5rem]' : 'h-16'} mx-auto w-full ${
           isLoggedIn ? 'max-w-3xl px-4 sm:px-6' : 'max-w-7xl px-4 sm:px-6 md:px-12 lg:px-20'
         }`}
       >
-        <Logo to={isLoggedIn ? '/u' : '/'} />
+        {isLoggedIn ? (
+          <div className="flex min-w-0 items-center gap-3">
+            <Link
+              to="/profile"
+              aria-label={t('Your profile')}
+              className="flex shrink-0 items-center justify-center rounded-full active:scale-95 transition-transform outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            >
+              {avatarUrl ? (
+                <img src={getAvatarSrc()} alt="" width="44" height="44" className="h-11 w-11 rounded-full object-cover grayscale-[.15]" />
+              ) : (
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500"><CircleUser size={24} strokeWidth={1.75} /></span>
+              )}
+            </Link>
+            <span className="hidden md:block"><Logo to="/u" /></span>
+          </div>
+        ) : (
+          <Logo to="/" />
+        )}
 
         {/* Desktop navigation */}
         <nav aria-label="Main" className="hidden md:flex items-center gap-1 min-w-0">
@@ -164,35 +182,15 @@ const Header = () => {
             </>
           ) : (
             <>
-              <NotificationBell />
               <Link
                 to="/create-task"
-                className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white w-10 h-10 lg:w-auto lg:px-4 rounded-full text-sm font-semibold shadow-md shadow-blue-500/20 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                className="st-round st-round-ink h-11 w-11 lg:w-auto lg:gap-2 lg:px-5 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                 aria-label={t('New reminder')}
               >
-                <Plus size={18} strokeWidth={2.5} />
+                <Plus size={20} strokeWidth={2.25} />
                 <span className="hidden lg:block">{t('New reminder')}</span>
               </Link>
-              <div className="h-6 w-px bg-slate-200 mx-0.5" aria-hidden="true"></div>
-              <Link
-                to="/profile"
-                aria-label={t('Your profile')}
-                className="flex items-center justify-center rounded-full text-slate-500 hover:text-slate-700 active:scale-95 transition-all outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 flex-shrink-0"
-              >
-                {avatarUrl ? (
-                  <img
-                    src={getAvatarSrc()}
-                    alt=""
-                    width="36"
-                    height="36"
-                    className="h-9 w-9 rounded-full object-cover ring-2 ring-white shadow-sm hover:ring-blue-200 transition-all"
-                  />
-                ) : (
-                  <div className="h-9 w-9 rounded-full bg-blue-50 flex items-center justify-center text-blue-500 ring-1 ring-blue-100 hover:bg-blue-100 transition-all">
-                    <CircleUser size={22} strokeWidth={2} />
-                  </div>
-                )}
-              </Link>
+              <NotificationBell />
             </>
           )}
         </div>
@@ -204,22 +202,11 @@ const Header = () => {
               <Link
                 to="/create-task"
                 aria-label={t('Add reminder')}
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white shadow-md shadow-blue-500/25 hover:bg-blue-700 active:scale-90 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                className="st-round st-round-ink h-11 w-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
-                <Plus size={22} strokeWidth={2.75} />
+                <Plus size={21} strokeWidth={2.25} />
               </Link>
               <NotificationBell />
-              <Link
-                to="/profile"
-                aria-label={t('Your profile')}
-                className="flex items-center justify-center rounded-full active:scale-95 transition-all outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-              >
-                {avatarUrl ? (
-                  <img src={getAvatarSrc()} alt="" width="40" height="40" className="h-10 w-10 rounded-full object-cover ring-2 ring-white shadow-sm" />
-                ) : (
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-500 ring-1 ring-blue-100"><CircleUser size={24} strokeWidth={2} /></span>
-                )}
-              </Link>
             </>
           ) : (
             <>
@@ -312,6 +299,7 @@ const Header = () => {
         </div>
       )}
     </header>
+    {isLoggedIn && <BottomNav />}
     {/* Backdrop lives OUTSIDE the header (the header's blur would otherwise trap position:fixed) */}
     {menuOpen && (
       <button

@@ -28,7 +28,7 @@ export default function PageHeader({ title, subtitle, backTo, backLabel = "Back"
       {title && (
       <div className="mt-4 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">{title}</h1>
+          <h1 className="st-title text-[1.875rem] sm:text-[2.25rem] leading-tight tracking-tight text-slate-900 text-balance">{title}</h1>
           {subtitle && <p className="mt-1.5 max-w-xl text-sm sm:text-[15px] leading-relaxed text-slate-500">{subtitle}</p>}
         </div>
         {actions && <div className="shrink-0">{actions}</div>}

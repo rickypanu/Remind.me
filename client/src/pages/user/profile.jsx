@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { Bell, LogOut, Trash2, User as UserIcon, AlertTriangle, Loader2, CalendarDays, Info, HelpCircle, Camera, Edit2, Check, X, Newspaper, Shield, Download, Smartphone, ChevronDown, Share, CheckCircle2, Gift, Megaphone, Upload, Briefcase } from "../../components/icons";
+import { Bell, LogOut, Trash2, User as UserIcon, AlertTriangle, Loader2, CalendarDays, Info, HelpCircle, Camera, Edit2, Check, X, Newspaper, Shield, Download, Smartphone, ChevronDown, Share, CheckCircle2, Gift, Upload } from "../../components/icons";
 import { logoutFromServer } from "../../api";
 import useMe from "../../hooks/useMe";
 import useTaskStats from "../../hooks/useTaskStats";
@@ -323,12 +323,13 @@ export default function Profile() {
 
   return (
     <AppPage title="Profile" backTo="/u" backLabel="Dashboard" width="narrow" centerHeader>
-        {/* Identity card: ultramarine band, avatar with a ring, name, then the streak numbers */}
-        <section className="mb-8 overflow-hidden rounded-[28px] border-[1.5px] border-slate-900 bg-white shadow-[6px_6px_0_0_#14161f]">
-          <div className="relative h-28 bg-blue-600">
-            <span aria-hidden="true" className="absolute -right-6 -top-10 h-36 w-36 rounded-full bg-[#f4b400]" />
-            <span aria-hidden="true" className="absolute right-24 top-14 h-10 w-10 rounded-full border-[3px] border-white/70" />
-            <span aria-hidden="true" className="absolute left-8 top-6 h-3 w-16 rounded-full bg-white/30" />
+        {/* Identity card (Studio look): dark grainy band with theme-coloured shapes, avatar, name, colour stat cards */}
+        <section className="mb-8 overflow-hidden rounded-[2rem] bg-white shadow-[0_1px_2px_rgba(20,20,22,.04),0_24px_48px_-28px_rgba(20,20,22,.22)]">
+          <div className="st-grain relative m-2 h-32 overflow-hidden rounded-[1.6rem] bg-[#1c1c1e]">
+            <span aria-hidden="true" className="absolute -right-8 -top-12 h-40 w-40 rounded-full bg-[color:var(--st-lime)]" />
+            <span aria-hidden="true" className="absolute right-28 top-16 h-11 w-11 rounded-full border-[3px] border-[color:var(--st-lav)]" />
+            <span aria-hidden="true" className="absolute left-7 top-7 h-3 w-16 rounded-full bg-white/20" />
+            <span aria-hidden="true" className="absolute left-7 top-12 h-3 w-10 rounded-full st-stripes bg-white/10" />
           </div>
           <div className="px-5 pb-6 sm:px-8">
             <div className="-mt-14 flex flex-col items-center text-center sm:flex-row sm:items-end sm:gap-5 sm:text-left">
@@ -337,9 +338,9 @@ export default function Profile() {
                 onClick={() => !isUploadingImage && setShowAvatarModal(true)}
                 disabled={isUploadingImage}
                 aria-label="Change profile picture"
-                className={`group relative h-28 w-28 shrink-0 cursor-pointer overflow-hidden rounded-full bg-blue-50 text-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                  reward ? "ring-4 ring-[#f4b400]" : "ring-4 ring-white"
-                } border-[1.5px] border-slate-900`}
+                className={`group relative h-28 w-28 shrink-0 cursor-pointer overflow-hidden rounded-full bg-[color:var(--st-grey)] text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                  reward ? "ring-[6px] ring-[color:var(--st-lime)]" : "ring-[6px] ring-white"
+                }`}
               >
                 {avatarUrl ? (
                   <img src={resolveAvatarSrc(avatarUrl)} alt="Profile Avatar" className="h-full w-full object-cover" />
@@ -369,19 +370,19 @@ export default function Profile() {
                         onChange={(e) => setEditNameValue(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleUpdateName()}
                         aria-label="Your name"
-                        className="max-w-[200px] rounded-xl border border-blue-200 bg-gray-50 px-3 py-1.5 text-lg font-semibold text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        className="max-w-[220px] rounded-full border border-slate-200 bg-white px-4 py-2 text-lg font-medium text-gray-900 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                         autoFocus
                       />
-                      <button type="button" onClick={handleUpdateName} disabled={isUpdatingName} aria-label="Save name" className="rounded-xl bg-blue-600 p-2 text-white shadow-sm hover:bg-blue-700">
+                      <button type="button" onClick={handleUpdateName} disabled={isUpdatingName} aria-label="Save name" className="st-round st-round-ink h-10 w-10">
                         {isUpdatingName ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} strokeWidth={2.5} />}
                       </button>
-                      <button type="button" aria-label="Cancel" onClick={() => { setIsEditingName(false); setEditNameValue(userInfo?.username || "Student"); }} className="rounded-xl bg-gray-100 p-2 text-gray-600 hover:bg-gray-200">
+                      <button type="button" aria-label="Cancel" onClick={() => { setIsEditingName(false); setEditNameValue(userInfo?.username || "Student"); }} className="st-round h-10 w-10 bg-[color:var(--st-grey)] text-slate-600 hover:bg-[color:var(--st-grey-2)]">
                         <X size={16} strokeWidth={2.5} />
                       </button>
                     </div>
                   ) : (
                     <button type="button" className="group flex items-center gap-2 focus:outline-none" onClick={startEditingName} aria-label="Edit your name">
-                      <h2 className="truncate text-3xl font-extrabold tracking-tight text-gray-900">{userInfo?.username || "User"}</h2>
+                      <h2 className="st-title truncate text-[2rem] leading-tight tracking-tight text-gray-900">{userInfo?.username || "User"}</h2>
                       <Edit2 size={15} className="text-gray-500 transition-colors group-hover:text-blue-600" />
                     </button>
                   )}
@@ -389,13 +390,13 @@ export default function Profile() {
                 <p className="mt-1 truncate text-sm font-medium text-gray-500">{userInfo?.email}</p>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                   {userInfo?.created_at && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-600">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--st-grey)] px-3.5 py-1.5 text-xs font-semibold text-slate-600">
                       <CalendarDays size={13} strokeWidth={2} />
                       Joined {new Date(userInfo.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" })}
                     </span>
                   )}
                   {reward && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4b400] px-3 py-1 text-xs font-extrabold text-[#14161f]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--st-lime)] px-3.5 py-1.5 text-xs font-bold text-[#1c1c1e]">
                       <Gift size={13} strokeWidth={2.4} /> Connector
                     </span>
                   )}
@@ -408,9 +409,13 @@ export default function Profile() {
               <button
                 type="button"
                 onClick={handleShareStreak}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border-[1.5px] border-slate-900 bg-[#f4b400] py-3.5 text-[15px] font-extrabold text-[#14161f] shadow-[3px_3px_0_0_#14161f] transition active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                className="st-next mt-3 w-full !pl-6 text-left transition active:scale-[.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
-                <Share size={18} strokeWidth={2.4} /> Share my streak
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-semibold">Share my streak</span>
+                  <span className="st-next-k block text-[12.5px]">Keep each other going</span>
+                </span>
+                <span className="st-round st-round-lime h-12 w-12"><Share size={19} strokeWidth={2} /></span>
               </button>
             </div>
           </div>
@@ -423,11 +428,9 @@ export default function Profile() {
             <h3 className="px-3 text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">General</h3>
             <div className="bg-white border-[1.5px] border-slate-900 rounded-[24px] overflow-hidden shadow-[4px_4px_0_0_#14161f]">
               <MenuItem icon={Bell} label="Notifications" subLabel="Browser alerts, Telegram, sound and vibration" to="/notifications" />
-              <MenuItem icon={Briefcase} label="Organizations" subLabel="Your college, company or NGO: join with a code, an admin approves" to="/orgs" />
-              <MenuItem icon={Megaphone} label="Groups" subLabel="Your class or club: one reminder from the CR reaches everyone" to="/groups" />
               <MenuItem icon={Upload} label="Import reminders" subLabel="Paste a date sheet or timetable, or pick a CSV" to="/import" />
               <MenuItem icon={Download} label="Report (PDF)" subLabel="Last day, week, month, year or your own dates" to="/report" />
-              {userInfo?.is_admin && <MenuItem icon={Shield} label="Admin" subLabel="Delivery, errors and reported groups" to="/admin" />}
+              {userInfo?.is_admin && <MenuItem icon={Shield} label="Admin" subLabel="Delivery and browser errors" to="/admin" />}
               <MenuItem icon={HelpCircle} label="Reminder did not ring?" subLabel="Fix it for Android, iPhone, laptop or Telegram" to="/help/reminders" />
               <MenuItem icon={Newspaper} label="Updates" to="/updates" badge={unreadUpdatesCount} />
               <MenuItem icon={HelpCircle} label="FAQs" to="/faqs" />
