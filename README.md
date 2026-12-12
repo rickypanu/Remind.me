@@ -115,6 +115,8 @@ They reuse the old accent ids, so a colour someone picked before maps to one of 
 
 **Page polish (v50):** Forgot/Reset password now use the shared two-panel auth layout; Telegram setup, Report and Admin use the Studio colour cards and pill buttons; FAQ, About, Terms and Help use soft grey cards and round accordion buttons. Report colours are kept when saved as PDF. The logo keeps its original indigo (#4f46e5) tile and "Me" colour in every colour theme (v51).
 
+**Compact UI (v53):** tighter spacing and smaller type on phones; three "at a glance" cards on the dashboard (today, next 7 days, overdue/done) that open those lists; the bottom nav is docked near the bottom edge with labels; the page colour fills the whole screen; success green and empty-state colours follow the chosen colour theme; Profile has a compact identity card in the theme colour, six stat cards, a completion-rate bar and quick-action tiles.
+
 ## License
 This project is proprietary and developed by Ricky Panu.
 

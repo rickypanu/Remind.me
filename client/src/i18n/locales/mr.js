@@ -1564,4 +1564,15 @@ export default {
 "Save new password": "नवीन पासवर्ड सेव्ह करा",
 "Tap START in Telegram, then come back": "Telegram मध्ये START दाबा, मग परत या",
 "Opens the GetRemindMe bot": "GetRemindMe बॉट उघडतो",
+
+// v53 compact UI
+"This week": "या आठवड्यात",
+"Completion rate": "पूर्ण करण्याचा दर",
+"Quick actions": "झटपट कामे",
+"Import": "इम्पोर्ट",
+"Date sheet or CSV": "डेट शीट किंवा CSV",
+"Push, Telegram, sound": "पुश, Telegram, आवाज",
+"Week, month, year": "आठवडा, महिना, वर्ष",
+"Did not ring?": "वाजले नाही?",
+"Fix your phone": "तुमचा फोन दुरुस्त करा",
 };

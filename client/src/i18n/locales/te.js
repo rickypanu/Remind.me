@@ -1564,4 +1564,15 @@ export default {
 "Save new password": "కొత్త పాస్‌వర్డ్ సేవ్ చేయండి",
 "Tap START in Telegram, then come back": "Telegram లో START నొక్కి, తర్వాత తిరిగి రండి",
 "Opens the GetRemindMe bot": "GetRemindMe బాట్‌ను తెరుస్తుంది",
+
+// v53 compact UI
+"This week": "ఈ వారం",
+"Completion rate": "పూర్తి చేసిన రేటు",
+"Quick actions": "త్వరిత చర్యలు",
+"Import": "ఇంపోర్ట్",
+"Date sheet or CSV": "డేట్ షీట్ లేదా CSV",
+"Push, Telegram, sound": "పుష్, Telegram, శబ్దం",
+"Week, month, year": "వారం, నెల, సంవత్సరం",
+"Did not ring?": "మోగలేదా?",
+"Fix your phone": "మీ ఫోన్‌ను సరిచేయండి",
 };

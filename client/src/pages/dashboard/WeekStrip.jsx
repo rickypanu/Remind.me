@@ -25,7 +25,7 @@ export default function WeekStrip({ counts, value, onChange }) {
   }, [locale]);
 
   return (
-    <div className="mb-5 grid grid-cols-7 gap-1" role="group" aria-label={t("Next 7 days")}>
+    <div className="mb-3 grid grid-cols-7 gap-1" role="group" aria-label={t("Next 7 days")}>
       {days.map((d, i) => {
         const n = counts[d.key] || 0;
         const on = value === d.key;

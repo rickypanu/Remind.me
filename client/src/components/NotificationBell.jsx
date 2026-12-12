@@ -62,7 +62,7 @@ export default function NotificationBell({ className = "" }) {
         onClick={toggle}
         aria-label={unread ? `${t("Notifications")} (${unread})` : t("Notifications")}
         aria-expanded={open}
-        className="st-round st-round-lav relative h-11 w-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="st-round st-round-lav relative h-10 w-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         <Bell size={20} strokeWidth={2} />
         {unread > 0 && (

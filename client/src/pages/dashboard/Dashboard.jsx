@@ -29,6 +29,7 @@ import TaskGroups from "./TaskGroups";
 import OverdueBanner from "./OverdueBanner";
 import NextUp from "./NextUp";
 import WeekStrip from "./WeekStrip";
+import GlanceCards from "./GlanceCards";
 import GettingStarted from "./GettingStarted";
 import TaskSkeleton from "./TaskSkeleton";
 import { useI18n } from "../../i18n/index.jsx";
@@ -41,12 +42,12 @@ const EMPTY_STATES = {
 /** Nothing left for today: a bell that wiggles, a few floating dots and one clear next step. */
 function TodayEmpty({ done, t }) {
   return (
-    <section className="tp-empty relative overflow-hidden rounded-[26px] bg-white px-6 py-10 text-center shadow-[0_1px_2px_rgba(20,22,31,.04),0_10px_30px_-12px_rgba(20,22,31,.12)]">
+    <section className="tp-empty relative overflow-hidden rounded-[1.5rem] bg-white px-5 py-7 text-center shadow-[0_1px_2px_rgba(20,22,31,.04),0_10px_30px_-12px_rgba(20,22,31,.12)]">
       <span aria-hidden="true" className="tp-dot tp-dot--a" />
       <span aria-hidden="true" className="tp-dot tp-dot--b" />
       <span aria-hidden="true" className="tp-dot tp-dot--c" />
       <span aria-hidden="true" className="tp-dot tp-dot--d" />
-      <svg viewBox="0 0 64 64" width="68" height="68" aria-hidden="true" className="tp-bell mx-auto">
+      <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true" className="tp-bell mx-auto">
         <path d="M32 8c-9 0-15 7-15 16v9l-5 8h40l-5-8v-9c0-9-6-16-15-16Z" className="fill-blue-600" />
         <path d="M25 47a7 7 0 0 0 14 0Z" className="fill-blue-400" />
         <circle cx="32" cy="8" r="3" className="fill-blue-600" />
@@ -99,7 +100,7 @@ export default function Dashboard() {
   // Reminders: read from IndexedDB, written to IndexedDB first, uploaded in the background
   const { tasks, ready, toggleTask, editTask, removeTask } = useOfflineTasks(userId);
   const isOffline = typeof navigator !== "undefined" && !navigator.onLine;
-  const { missed, today, upcoming, upcomingGroups, completed, doneTodayCount, progressPct } = useDashboardTasks(tasks);
+  const { missed, today, upcoming, upcomingGroups, completed, doneTodayCount } = useDashboardTasks(tasks);
 
   // A reminder typed into the public home-page demo is saved here once the person has signed in.
   useEffect(() => {
@@ -198,32 +199,49 @@ export default function Dashboard() {
   const dateLabel = useMemo(() => (selectedDate ? formatIstDayLabel(selectedDate) : ""), [selectedDate]);
   const dateMatches = useMemo(() => (selectedDate ? byCat(filterByIstDate(tasks, selectedDate)) : []), [tasks, selectedDate, byCat]);
   const dateGroups = useMemo(() => [{ key: "picked", label: dateLabel, tasks: dateMatches }], [dateLabel, dateMatches]);
+  const jump = useCallback((id) => {
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, []);
   const changeTab = useCallback((id) => {
     setSelectedDate(null); // choosing Today / Upcoming leaves the date filter
     setActiveTab(id);
   }, []);
 
   return (
-    <div className="min-h-screen bg-[color:var(--rm-page)] pb-28 text-slate-900 antialiased relative overflow-x-clip">
+    <div className="min-h-screen bg-[color:var(--rm-page)] pb-6 text-slate-900 antialiased relative overflow-x-clip">
       <Header />
 
       <main id="main" className="mx-auto max-w-3xl px-4 sm:px-6">
         {/* Greeting: calm, light headline (Studio look) */}
-        <div className="pt-4 pb-5">
-          <p className="text-[13px] font-medium text-slate-500 mb-1.5">
+        <div className="pt-1 pb-3">
+          <p className="text-[12.5px] font-medium text-slate-500 mb-0.5">
             {new Date().toLocaleDateString(locale, { weekday: "long", month: "long", day: "numeric", timeZone: APP_TIMEZONE })}
           </p>
-          <h1 className="st-title text-[2rem] sm:text-[2.5rem] leading-[1.08] text-slate-900 tracking-tight text-balance">
+          <h1 className="st-title text-[1.625rem] sm:text-[2.125rem] leading-[1.12] text-slate-900 tracking-tight text-balance">
             {t(greeting)},{" "}
             <span data-no-translate>{userInfo?.username ? userInfo.username.split(" ")[0] : t("there")}</span>
           </h1>
           {ready && (
-            <p className="mt-2 text-[15px] font-medium text-slate-500">
+            <p className="mt-1 text-[13.5px] font-medium text-slate-500">
               {today.length > 0 ? t("{n} to do today", { n: today.length }) : doneTodayCount > 0 ? t("All done for today") : t("Nothing due today")}
               {missed.length > 0 && <span className="text-rose-600"> · {t("{n} overdue", { n: missed.length })}</span>}
             </p>
           )}
         </div>
+
+        {ready && tasks.some((x) => !x.deleted) && (
+          <GlanceCards
+            today={today.length}
+            doneToday={doneTodayCount}
+            upcoming={upcoming}
+            missed={missed.length}
+            completed={completed.length}
+            onToday={() => { changeTab("today"); jump("task-panel"); }}
+            onUpcoming={() => { changeTab("upcoming"); jump("task-panel"); }}
+            onOverdue={() => jump("overdue-anchor")}
+            onDone={() => jump("archive-anchor")}
+          />
+        )}
 
         {ready && <NextUp tasks={tasks} />}
 
@@ -231,32 +249,15 @@ export default function Dashboard() {
 
         <MagicAddForm isOffline={isOffline} titles={titles} />
 
-        <div id="overdue-anchor"><OverdueBanner tasks={byCat(missed)} cardProps={cardProps} /></div>
+        <div id="overdue-anchor" className="scroll-mt-20"><OverdueBanner tasks={byCat(missed)} cardProps={cardProps} /></div>
 
-        <div className="mb-4 flex items-center gap-2">
+        <div className="mb-3 flex items-center gap-1.5">
           <div className="min-w-0 flex-1">
             <DashboardTabs
               tabs={tabs}
               active={selectedDate ? null : activeTab}
               onChange={changeTab}
               panelId="task-panel"
-              extra={
-                missed.length > 0 ? (
-                  <button
-                    type="button"
-                    onClick={() => document.getElementById("overdue-anchor")?.scrollIntoView({ behavior: "smooth", block: "start" })}
-                    className="st-chip st-chip-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                  >
-                    {t("Overdue")}
-                    <span className="st-count">{missed.length}</span>
-                  </button>
-                ) : doneTodayCount > 0 ? (
-                  <span className="st-chip st-chip-quiet">
-                    {t("Done")}
-                    <span className="st-count">{doneTodayCount}</span>
-                  </span>
-                ) : null
-              }
             />
           </div>
           <CalendarPopover value={selectedDate} label={dateLabel} counts={counts} onChange={setSelectedDate} />
@@ -266,27 +267,14 @@ export default function Dashboard() {
             aria-pressed={searching}
             aria-label={t("Search reminders")}
             title={t("Search reminders")}
-            className={`st-round h-[2.875rem] w-[2.875rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${searching ? "st-round-ink" : "bg-[color:var(--st-grey)] text-slate-700 hover:bg-[color:var(--st-grey-2)]"}`}
+            className={`st-round h-10 w-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${searching ? "st-round-ink" : "bg-[color:var(--st-grey)] text-slate-700 hover:bg-[color:var(--st-grey-2)]"}`}
           >
-            <Search size={19} strokeWidth={2} aria-hidden="true" />
+            <Search size={18} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
 
         {ready && <WeekStrip counts={counts} value={selectedDate} onChange={setSelectedDate} />}
 
-        {ready && today.length + doneTodayCount > 0 && (
-          <div
-            className="st-progress mb-6"
-            role="progressbar"
-            aria-label={t("Today's progress")}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progressPct}
-          >
-            <span className="st-stripes" style={{ width: `${Math.max(progressPct, 4)}%` }} />
-            <b>{progressPct >= 100 ? t("All done today") : t("{done} of {total} done today", { done: doneTodayCount, total: today.length + doneTodayCount })}</b>
-          </div>
-        )}
 
         {searching && (
           <div className="mb-4">
@@ -328,19 +316,20 @@ export default function Dashboard() {
         )}
 
         <div
+          className="scroll-mt-20"
           id="task-panel"
           role="tabpanel"
           {...(selectedDate ? { "aria-label": t("Reminders for {date}", { date: dateLabel }) } : { "aria-labelledby": `tab-${activeTab}` })}
           tabIndex={-1}
         >
           {!ready ? (
-            <div className="grid gap-3 mb-8" aria-busy="true" aria-label={t("Loading tasks")}>
+            <div className="grid gap-2.5 mb-5" aria-busy="true" aria-label={t("Loading tasks")}>
               <TaskSkeleton />
               <TaskSkeleton />
               <TaskSkeleton />
             </div>
           ) : searching && needle ? (
-            <div className="mb-8">
+            <div className="mb-5">
               {searchHits.length === 0 ? (
                 <EmptyState Icon={Search} title={t("No matches")} body={t("Try a different word.")} cta={t("Add a reminder")} />
               ) : (
@@ -348,7 +337,7 @@ export default function Dashboard() {
               )}
             </div>
           ) : selectedDate ? (
-            <div className="mb-8">
+            <div className="mb-5">
               {dateMatches.length === 0 ? (
                 <EmptyState Icon={CalendarDays} title={t("Nothing on {date}", { date: dateLabel })} body={t("No reminders are set for that day.")} cta={t("Add a reminder")} />
               ) : (
@@ -356,11 +345,11 @@ export default function Dashboard() {
               )}
             </div>
           ) : activeTab === "upcoming" && filteredUpcomingGroups.length > 0 ? (
-            <div className="mb-8">
+            <div className="mb-5">
               <TaskGroups groups={filteredUpcomingGroups} cardProps={cardProps} />
             </div>
           ) : (
-            <div className="grid gap-3 mb-8">
+            <div className="grid gap-2.5 mb-5">
               {displayedTasks.length === 0 && activeTab === "today" && !catFilter ? (
                 <TodayEmpty done={doneTodayCount > 0} t={t} />
               ) : displayedTasks.length === 0 ? (
@@ -372,7 +361,7 @@ export default function Dashboard() {
           )}
         </div>
 
-        <CompletedArchive tasks={completed} cardProps={cardProps} />
+        <div id="archive-anchor" className="scroll-mt-20"><CompletedArchive tasks={completed} cardProps={cardProps} /></div>
       </main>
     </div>
   );

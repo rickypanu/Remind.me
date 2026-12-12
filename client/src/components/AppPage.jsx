@@ -30,25 +30,25 @@ export default function AppPage({
       <Header />
       <main id="main" className="flex-1 w-full">
         <div
-          className={`mx-auto w-full ${WIDTHS[width] || WIDTHS.default} px-4 sm:px-6 pt-6 sm:pt-8 pb-24`}
+          className={`mx-auto w-full ${WIDTHS[width] || WIDTHS.default} px-4 sm:px-6 pt-3 sm:pt-6 pb-10`}
         >
           {title && centerHeader ? (
-            <div className="mb-8">
+            <div className="mb-4 sm:mb-6">
               {backTo && (
                 <Link
                   to={backTo}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors mb-4"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors mb-2"
                 >
                   <ArrowLeft size={16} />
                   {backLabel || "Back"}
                 </Link>
               )}
-              <div className="text-center">
-                <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">
+              <div>
+                <h1 className="st-title text-[1.625rem] sm:text-[2rem] leading-tight tracking-tight text-slate-900">
                   {title}
                 </h1>
                 {subtitle && (
-                  <p className="mt-1 text-slate-500 font-medium">{subtitle}</p>
+                  <p className="mt-1 text-sm text-slate-500 font-medium">{subtitle}</p>
                 )}
               </div>
             </div>

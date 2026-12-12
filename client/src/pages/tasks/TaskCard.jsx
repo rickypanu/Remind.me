@@ -147,7 +147,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
           <div className="min-w-0 flex-1 pt-1">
             <h3
               data-no-translate
-              className={`text-[19px] sm:text-[21px] font-medium leading-snug tracking-tight break-words ${isCompleted ? 'line-through decoration-1 opacity-70' : ''}`}
+              className={`text-[17px] sm:text-[19px] font-medium leading-snug tracking-tight break-words ${isCompleted ? 'line-through decoration-1 opacity-70' : ''}`}
             >
               {task.title}
             </h3>
@@ -166,7 +166,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
               onClick={handleStatusChange}
               disabled={isUpdating}
               title={isCompleted ? 'Mark as not done' : 'Mark as done'}
-              className="st-round st-round-white h-11 w-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="st-round st-round-white h-10 w-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               {isUpdating && !isCompleted ? (
                 <Loader2 className="animate-spin text-slate-500" size={20} strokeWidth={2.25} />
@@ -182,7 +182,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
                 aria-label={`Edit task: ${task.title}`}
                 title="Edit"
                 onClick={() => setShowEdit(true)}
-                className="st-round st-round-white h-11 w-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="st-round st-round-white h-10 w-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
                 <ArrowUpRight size={20} strokeWidth={1.9} />
               </button>
@@ -191,7 +191,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
         </div>
 
         {steps.length > 0 && !isCompleted && onEdit && (
-          <ul className="mt-3 space-y-1.5">
+          <ul className="mt-2.5 space-y-1.5">
             {steps.map((x) => (
               <li key={x.id}>
                 <label className="flex cursor-pointer items-center gap-2 text-[13.5px] font-medium">
@@ -204,7 +204,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
         )}
 
         {/* Tags: outlined pills */}
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           {isOverdue && <span className="st-tag st-tag-solid">{t('Overdue')}</span>}
           {isHighPriority && (
             <span className="st-tag"><Flame size={12} strokeWidth={2.25} aria-hidden="true" /> {t('High priority')}</span>
@@ -227,7 +227,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
         </div>
 
         {/* Time on the left, small actions on the right */}
-        <div className="mt-3 flex items-center justify-between gap-3">
+        <div className="mt-2.5 flex items-center justify-between gap-3">
           <p className="st-sub flex min-w-0 items-center gap-1.5 text-[13px] font-medium">
             {task.due_date && relativeTimeString && (
               <>

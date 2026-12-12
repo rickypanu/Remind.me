@@ -1564,4 +1564,15 @@ export default {
 "Save new password": "புதிய கடவுச்சொல்லைச் சேமிக்கவும்",
 "Tap START in Telegram, then come back": "Telegram-இல் START அழுத்தி, பிறகு திரும்பி வாருங்கள்",
 "Opens the GetRemindMe bot": "GetRemindMe பாட்டைத் திறக்கும்",
+
+// v53 compact UI
+"This week": "இந்த வாரம்",
+"Completion rate": "முடித்த விகிதம்",
+"Quick actions": "விரைவுச் செயல்கள்",
+"Import": "இறக்குமதி",
+"Date sheet or CSV": "தேதி அட்டவணை அல்லது CSV",
+"Push, Telegram, sound": "புஷ், Telegram, ஒலி",
+"Week, month, year": "வாரம், மாதம், ஆண்டு",
+"Did not ring?": "ஒலிக்கவில்லையா?",
+"Fix your phone": "உங்கள் போனைச் சரிசெய்யவும்",
 };

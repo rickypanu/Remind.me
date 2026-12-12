@@ -1392,4 +1392,15 @@ export default {
 "Save new password": "Naya password save karo",
 "Tap START in Telegram, then come back": "Telegram me START dabao, phir wapas aao",
 "Opens the GetRemindMe bot": "GetRemindMe bot kholta hai",
+
+// v53 compact UI
+"This week": "Is hafte",
+"Completion rate": "Complete rate",
+"Quick actions": "Quick actions",
+"Import": "Import",
+"Date sheet or CSV": "Date sheet ya CSV",
+"Push, Telegram, sound": "Push, Telegram, sound",
+"Week, month, year": "Hafta, mahina, saal",
+"Did not ring?": "Baja nahi?",
+"Fix your phone": "Apna phone theek karo",
 };

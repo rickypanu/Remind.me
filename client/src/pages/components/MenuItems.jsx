@@ -15,21 +15,21 @@ export default function MenuItems({
 }) {
   const content = (
     <div
-      className={`flex items-center justify-between p-4 w-full text-left transition-colors ${
+      className={`flex items-center justify-between px-4 py-3 w-full text-left transition-colors ${
         disabled ? "opacity-60 bg-gray-50" : "bg-white hover:bg-gray-50 active:bg-gray-100"
       }`}
     >
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <div
-          className={`p-2.5 rounded-xl ${
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
             danger ? "bg-red-50 text-red-600" : "bg-indigo-50 text-indigo-600"
           }`}
         >
-          <Icon size={20} />
+          <Icon size={17} />
         </div>
         <div className="flex flex-col">
           <div className="flex items-center gap-2">
-            <span className={`font-medium ${danger ? "text-red-600" : "text-gray-900"}`}>
+            <span className={`text-[14.5px] font-medium ${danger ? "text-red-600" : "text-gray-900"}`}>
               {label}
             </span>
             {/* The Badge UI */}

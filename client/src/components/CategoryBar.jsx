@@ -12,7 +12,7 @@ export default function CategoryBar({ categories, value, onChange }) {
         type="button"
         aria-pressed={on}
         onClick={() => onChange(id)}
-        className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-95 ${
+        className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-95 ${
           on ? "border-blue-600 bg-blue-600 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-blue-300"
         }`}
       >
@@ -22,7 +22,7 @@ export default function CategoryBar({ categories, value, onChange }) {
     );
   };
   return (
-    <div className="mb-4 flex items-center gap-2">
+    <div className="mb-3 flex items-center gap-2">
       <div className="scrollbar-hide -mx-1 flex min-w-0 flex-1 gap-2 overflow-x-auto px-1 py-0.5">
         {chip(null, "All", total)}
         {categories.map((c) => chip(c.name, c.name, c.count))}

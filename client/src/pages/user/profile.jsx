@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Bell, LogOut, Trash2, User as UserIcon, AlertTriangle, Loader2, CalendarDays, Info, HelpCircle, Camera, Edit2, Check, X, Newspaper, Shield, Download, Smartphone, ChevronDown, Share, CheckCircle2, Gift, Upload } from "../../components/icons";
 import { logoutFromServer } from "../../api";
-import useMe from "../../hooks/useMe";
+import useMe, { userIdOf } from "../../hooks/useMe";
+import useOfflineTasks from "../../offline/useOfflineTasks";
+import useDashboardTasks from "../../hooks/useDashboardTasks";
+import { parseDueDate } from "../../utils/date";
 import useTaskStats from "../../hooks/useTaskStats";
 import { useSocial } from "../../hooks/useSocial";
 import StatsStrip from "../../components/profile/StatsStrip";
@@ -182,6 +185,25 @@ export default function Profile() {
   const loading = me.isPending;
   const unreadUpdatesCount = useUnreadUpdates();
   const stats = useTaskStats().data;
+  const { tasks, ready: tasksReady } = useOfflineTasks(loading ? undefined : userIdOf(userInfo));
+  const groups = useDashboardTasks(tasks);
+  const counts = React.useMemo(() => {
+    if (!tasksReady) return null;
+    const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const done = groups.completed.length;
+    const week = groups.completed.filter((x) => {
+      const d = parseDueDate(x.completed_at || x.due_date);
+      return d && d.getTime() >= weekAgo && d.getTime() <= Date.now() + 864e5;
+    }).length;
+    const closed = done + groups.missed.length;
+    return {
+      done,
+      week,
+      pending: groups.today.length + groups.upcoming.length,
+      overdue: groups.missed.length,
+      rate: closed ? Math.round((done / closed) * 100) : null,
+    };
+  }, [tasksReady, groups]);
   const reward = !!useSocial().data?.reward_unlocked;
   const renameUser = useRenameUser();
   const setAvatarUrlOnServer = useSetAvatarUrl();
@@ -323,115 +345,121 @@ export default function Profile() {
 
   return (
     <AppPage title="Profile" backTo="/u" backLabel="Dashboard" width="narrow" centerHeader>
-        {/* Identity card (Studio look): dark grainy band with theme-coloured shapes, avatar, name, colour stat cards */}
-        <section className="mb-8 overflow-hidden rounded-[2rem] bg-white shadow-[0_1px_2px_rgba(20,20,22,.04),0_24px_48px_-28px_rgba(20,20,22,.22)]">
-          <div className="st-grain relative m-2 h-32 overflow-hidden rounded-[1.6rem] bg-[#1c1c1e]">
-            <span aria-hidden="true" className="absolute -right-8 -top-12 h-40 w-40 rounded-full bg-[color:var(--st-lime)]" />
-            <span aria-hidden="true" className="absolute right-28 top-16 h-11 w-11 rounded-full border-[3px] border-[color:var(--st-lav)]" />
-            <span aria-hidden="true" className="absolute left-7 top-7 h-3 w-16 rounded-full bg-white/20" />
-            <span aria-hidden="true" className="absolute left-7 top-12 h-3 w-10 rounded-full st-stripes bg-white/10" />
-          </div>
-          <div className="px-5 pb-6 sm:px-8">
-            <div className="-mt-14 flex flex-col items-center text-center sm:flex-row sm:items-end sm:gap-5 sm:text-left">
-              <button
-                type="button"
-                onClick={() => !isUploadingImage && setShowAvatarModal(true)}
-                disabled={isUploadingImage}
-                aria-label="Change profile picture"
-                className={`group relative h-28 w-28 shrink-0 cursor-pointer overflow-hidden rounded-full bg-[color:var(--st-grey)] text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                  reward ? "ring-[6px] ring-[color:var(--st-lime)]" : "ring-[6px] ring-white"
-                }`}
-              >
-                {avatarUrl ? (
-                  <img src={resolveAvatarSrc(avatarUrl)} alt="Profile Avatar" className="h-full w-full object-cover" />
-                ) : (
-                  <span className="flex h-full w-full items-center justify-center"><UserIcon size={40} strokeWidth={2} /></span>
-                )}
-                <span className="absolute inset-0 flex flex-col items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <Camera className="mb-0.5 text-white" size={18} strokeWidth={2} />
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-white">Edit</span>
+        {/* Identity card: theme card colour with grain, avatar beside the name, share as a small round button */}
+        <section className="st-grain relative mb-3 overflow-hidden rounded-[1.75rem] bg-[color:var(--st-card-b)] p-4 text-white sm:p-5">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-14 h-40 w-40 rounded-full bg-[color:var(--st-lime)] opacity-90" />
+          <span aria-hidden="true" className="pointer-events-none absolute right-16 top-16 h-8 w-8 rounded-full border-[3px] border-white/35" />
+          <div className="relative flex items-center gap-3.5">
+            <button
+              type="button"
+              onClick={() => !isUploadingImage && setShowAvatarModal(true)}
+              disabled={isUploadingImage}
+              aria-label="Change profile picture"
+              className={`group relative h-[4.5rem] w-[4.5rem] shrink-0 cursor-pointer overflow-hidden rounded-full bg-white/15 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                reward ? "ring-[3px] ring-[color:var(--st-lime)]" : "ring-[3px] ring-white/80"
+              }`}
+            >
+              {avatarUrl ? (
+                <img src={resolveAvatarSrc(avatarUrl)} alt="Profile Avatar" className="h-full w-full object-cover" />
+              ) : (
+                <span className="flex h-full w-full items-center justify-center"><UserIcon size={30} strokeWidth={2} /></span>
+              )}
+              <span className="absolute inset-x-0 bottom-0 flex h-6 items-center justify-center bg-black/45">
+                <Camera className="text-white" size={13} strokeWidth={2.2} />
+              </span>
+              {isUploadingImage && (
+                <span className="absolute inset-0 flex items-center justify-center bg-black/40">
+                  <Loader2 className="animate-spin text-white" size={22} />
                 </span>
-                {isUploadingImage && (
-                  <span className="absolute inset-0 flex items-center justify-center bg-white/70 backdrop-blur-sm">
-                    <Loader2 className="animate-spin text-blue-500" size={24} />
+              )}
+            </button>
+
+            <input type="file" accept="image/*" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
+
+            <div className="min-w-0 flex-1">
+              {isEditingName ? (
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    value={editNameValue}
+                    onChange={(e) => setEditNameValue(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleUpdateName()}
+                    aria-label="Your name"
+                    className="min-w-0 flex-1 rounded-full border-0 bg-white px-3.5 py-2 text-[15px] font-medium text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[color:var(--st-lime)]"
+                    autoFocus
+                  />
+                  <button type="button" onClick={handleUpdateName} disabled={isUpdatingName} aria-label="Save name" className="st-round st-round-lime h-9 w-9">
+                    {isUpdatingName ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} strokeWidth={2.5} />}
+                  </button>
+                  <button type="button" aria-label="Cancel" onClick={() => { setIsEditingName(false); setEditNameValue(userInfo?.username || "Student"); }} className="st-round h-9 w-9 bg-white/15 text-white hover:bg-white/25">
+                    <X size={15} strokeWidth={2.5} />
+                  </button>
+                </div>
+              ) : (
+                <button type="button" className="group flex max-w-full items-center gap-1.5 text-left focus:outline-none focus-visible:underline" onClick={startEditingName} aria-label="Edit your name">
+                  <h2 className="truncate text-[1.3rem] font-semibold leading-tight tracking-tight">{userInfo?.username || "User"}</h2>
+                  <Edit2 size={14} className="shrink-0 text-white/70 group-hover:text-white" />
+                </button>
+              )}
+              <p className="mt-0.5 truncate text-[13px] font-medium text-white/75">{userInfo?.email}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                {userInfo?.created_at && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white">
+                    <CalendarDays size={12} strokeWidth={2} />
+                    Joined {new Date(userInfo.created_at).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
                   </span>
                 )}
-              </button>
-
-              <input type="file" accept="image/*" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
-
-              <div className="mt-3 min-w-0 flex-1 sm:mb-1 sm:pt-16">
-                <div className="flex h-10 items-center justify-center sm:justify-start">
-                  {isEditingName ? (
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="text"
-                        value={editNameValue}
-                        onChange={(e) => setEditNameValue(e.target.value)}
-                        onKeyDown={(e) => e.key === "Enter" && handleUpdateName()}
-                        aria-label="Your name"
-                        className="max-w-[220px] rounded-full border border-slate-200 bg-white px-4 py-2 text-lg font-medium text-gray-900 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                        autoFocus
-                      />
-                      <button type="button" onClick={handleUpdateName} disabled={isUpdatingName} aria-label="Save name" className="st-round st-round-ink h-10 w-10">
-                        {isUpdatingName ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} strokeWidth={2.5} />}
-                      </button>
-                      <button type="button" aria-label="Cancel" onClick={() => { setIsEditingName(false); setEditNameValue(userInfo?.username || "Student"); }} className="st-round h-10 w-10 bg-[color:var(--st-grey)] text-slate-600 hover:bg-[color:var(--st-grey-2)]">
-                        <X size={16} strokeWidth={2.5} />
-                      </button>
-                    </div>
-                  ) : (
-                    <button type="button" className="group flex items-center gap-2 focus:outline-none" onClick={startEditingName} aria-label="Edit your name">
-                      <h2 className="st-title truncate text-[2rem] leading-tight tracking-tight text-gray-900">{userInfo?.username || "User"}</h2>
-                      <Edit2 size={15} className="text-gray-500 transition-colors group-hover:text-blue-600" />
-                    </button>
-                  )}
-                </div>
-                <p className="mt-1 truncate text-sm font-medium text-gray-500">{userInfo?.email}</p>
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                  {userInfo?.created_at && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--st-grey)] px-3.5 py-1.5 text-xs font-semibold text-slate-600">
-                      <CalendarDays size={13} strokeWidth={2} />
-                      Joined {new Date(userInfo.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" })}
-                    </span>
-                  )}
-                  {reward && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--st-lime)] px-3.5 py-1.5 text-xs font-bold text-[#1c1c1e]">
-                      <Gift size={13} strokeWidth={2.4} /> Connector
-                    </span>
-                  )}
-                </div>
+                {reward && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[color:var(--st-lime)] px-2.5 py-1 text-[11px] font-bold text-[#1c1c1e]">
+                    <Gift size={12} strokeWidth={2.4} /> Connector
+                  </span>
+                )}
               </div>
             </div>
-
-            <div className="mt-6">
-              <StatsStrip stats={stats} />
-              <button
-                type="button"
-                onClick={handleShareStreak}
-                className="st-next mt-3 w-full !pl-6 text-left transition active:scale-[.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-semibold">Share my streak</span>
-                  <span className="st-next-k block text-[12.5px]">Keep each other going</span>
-                </span>
-                <span className="st-round st-round-lime h-12 w-12"><Share size={19} strokeWidth={2} /></span>
-              </button>
-            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={handleShareStreak}
+            className="relative mt-3.5 flex w-full items-center gap-3 rounded-full bg-white/12 py-1.5 pl-4 pr-1.5 text-left backdrop-blur-sm transition hover:bg-white/20 active:scale-[.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            style={{ backgroundColor: "rgb(255 255 255 / .13)" }}
+          >
+            <span className="min-w-0 flex-1">
+              <span className="block text-[14px] font-semibold">Share my streak</span>
+              <span className="block text-[11.5px] text-white/70">Keep each other going</span>
+            </span>
+            <span className="st-round st-round-lime h-9 w-9"><Share size={16} strokeWidth={2} /></span>
+          </button>
+        </section>
+
+        <section aria-label="Your progress" className="mb-6">
+          <StatsStrip stats={stats} counts={counts} />
         </section>
 
         {/* Action Menu Groups */}
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* General Section */}
           <div>
+            <h3 className="px-3 text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Quick actions</h3>
+            <div className="mb-5 grid grid-cols-2 gap-2">
+              {[
+                { to: "/notifications", Icon: Bell, label: "Notifications", sub: "Push, Telegram, sound", tone: "st-tile-lime" },
+                { to: "/import", Icon: Upload, label: "Import", sub: "Date sheet or CSV", tone: "st-tile-lav" },
+                { to: "/report", Icon: Download, label: "Report (PDF)", sub: "Week, month, year", tone: "st-tile-lav" },
+                { to: "/help/reminders", Icon: HelpCircle, label: "Did not ring?", sub: "Fix your phone", tone: "st-tile-lime" },
+              ].map(({ to, Icon, label, sub, tone }) => (
+                <Link key={to} to={to} className={`flex min-w-0 flex-col gap-2.5 rounded-[1.25rem] ${tone} p-3 transition active:scale-[.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500`}>
+                  <span className="st-round st-round-white h-8 w-8" aria-hidden="true"><Icon size={16} strokeWidth={2} /></span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[14px] font-semibold text-slate-900">{label}</span>
+                    <span className="block truncate text-[11.5px] font-medium text-slate-600">{sub}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
             <h3 className="px-3 text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">General</h3>
             <div className="bg-white border-[1.5px] border-slate-900 rounded-[24px] overflow-hidden shadow-[4px_4px_0_0_#14161f]">
-              <MenuItem icon={Bell} label="Notifications" subLabel="Browser alerts, Telegram, sound and vibration" to="/notifications" />
-              <MenuItem icon={Upload} label="Import reminders" subLabel="Paste a date sheet or timetable, or pick a CSV" to="/import" />
-              <MenuItem icon={Download} label="Report (PDF)" subLabel="Last day, week, month, year or your own dates" to="/report" />
               {userInfo?.is_admin && <MenuItem icon={Shield} label="Admin" subLabel="Delivery and browser errors" to="/admin" />}
-              <MenuItem icon={HelpCircle} label="Reminder did not ring?" subLabel="Fix it for Android, iPhone, laptop or Telegram" to="/help/reminders" />
               <MenuItem icon={Newspaper} label="Updates" to="/updates" badge={unreadUpdatesCount} />
               <MenuItem icon={HelpCircle} label="FAQs" to="/faqs" />
               <MenuItem icon={Shield} label="Legal & Privacy" to="/terms" />

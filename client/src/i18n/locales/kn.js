@@ -1564,4 +1564,15 @@ export default {
 "Save new password": "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಉಳಿಸಿ",
 "Tap START in Telegram, then come back": "Telegram ನಲ್ಲಿ START ಒತ್ತಿ, ನಂತರ ಹಿಂತಿರುಗಿ",
 "Opens the GetRemindMe bot": "GetRemindMe ಬಾಟ್ ತೆರೆಯುತ್ತದೆ",
+
+// v53 compact UI
+"This week": "ಈ ವಾರ",
+"Completion rate": "ಪೂರ್ಣಗೊಳಿಸಿದ ದರ",
+"Quick actions": "ತ್ವರಿತ ಕ್ರಿಯೆಗಳು",
+"Import": "ಆಮದು",
+"Date sheet or CSV": "ಡೇಟ್ ಶೀಟ್ ಅಥವಾ CSV",
+"Push, Telegram, sound": "ಪುಶ್, Telegram, ಶಬ್ದ",
+"Week, month, year": "ವಾರ, ತಿಂಗಳು, ವರ್ಷ",
+"Did not ring?": "ರಿಂಗ್ ಆಗಲಿಲ್ಲವೇ?",
+"Fix your phone": "ನಿಮ್ಮ ಫೋನ್ ಸರಿಪಡಿಸಿ",
 };

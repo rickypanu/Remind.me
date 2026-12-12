@@ -80,13 +80,13 @@ export default function MagicAddForm({ isOffline, titles = [] }) {
   const placeholder = listening ? t("Listening...") : t("Try “Gym tomorrow 7am”");
 
   return (
-    <form onSubmit={handleSubmit} className="mb-4">
+    <form onSubmit={handleSubmit} className="mb-3">
       <div
-        className={`rm-ios-card relative flex items-end gap-2 rounded-[24px] p-2 pl-4 transition-colors duration-200 ${
+        className={`rm-ios-card relative flex items-end gap-2 rounded-[1.5rem] p-1.5 pl-4 transition-colors duration-200 ${
           listening ? "bg-red-50" : "bg-white"
         }`}
       >
-        <Sparkles className="mb-[15px] shrink-0 text-blue-600" size={20} strokeWidth={2.5} aria-hidden="true" />
+        <Sparkles className="mb-[13px] shrink-0 text-blue-600" size={20} strokeWidth={2.5} aria-hidden="true" />
 
         <textarea
           ref={inputRef}
@@ -104,7 +104,7 @@ export default function MagicAddForm({ isOffline, titles = [] }) {
           placeholder={placeholder}
           maxLength={MAX_LENGTH}
           enterKeyHint="send"
-          className="min-h-[48px] min-w-0 flex-1 resize-none bg-transparent py-[11px] text-[16px] font-medium leading-6 text-slate-900 outline-none placeholder:text-slate-500"
+          className="min-h-[44px] min-w-0 flex-1 resize-none bg-transparent py-[10px] text-[16px] font-medium leading-6 text-slate-900 outline-none placeholder:text-slate-500"
         />
 
         <button
@@ -112,7 +112,7 @@ export default function MagicAddForm({ isOffline, titles = [] }) {
           onClick={toggle}
           aria-label={listening ? t("Stop listening") : t("Speak a reminder")}
           aria-pressed={listening}
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-90 ${
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-90 ${
             listening ? "animate-pulse bg-red-500 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
           }`}
         >
@@ -123,14 +123,14 @@ export default function MagicAddForm({ isOffline, titles = [] }) {
           type="submit"
           disabled={listening || !text.trim()}
           aria-label={t("Add reminder")}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm transition-all duration-200 hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:scale-90 disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm transition-all duration-200 hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:scale-90 disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none"
         >
           <ArrowUp size={21} strokeWidth={3} />
         </button>
       </div>
 
       {/* Live preview, or one-tap examples while the box is empty */}
-      <div className="mt-2.5 min-h-[28px] px-1" aria-live="polite">
+      <div className="mt-2 min-h-[28px] px-1" aria-live="polite">
         {!preview && added ? (
           <p className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-slate-700">
             <span className="min-w-0 flex-1 truncate">

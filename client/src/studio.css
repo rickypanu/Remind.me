@@ -514,3 +514,92 @@ html.dark .rs .rs-faq-item[data-open]{background:var(--st-grey-2)}
 .rs .rs-faq-qbtn{padding:18px 0}
 .rs .rs-faq-chev{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9999px;background:#fff;color:#1c1c1e}
 html.dark .rs .rs-faq-chev{background:var(--st-grey-2);color:#fff}
+
+/* =====================================================================
+   v53: tighter, phone-first sizing + colour themes reach every accent
+   ===================================================================== */
+/* The page colour fills the whole screen (the nav padding on <body> used to show a white band at the bottom). */
+html:not(.dark), html:not(.dark) body { background-color: var(--rm-page, #f6f6f4); }
+html.dark, html.dark body { background-color: var(--rm-page, #0f1117); }
+
+/* Success green follows the colour theme too (it was always lime). Text shades are the highlight mixed with ink,
+   so they stay readable on white in every theme. */
+html:not([data-theme="minimal"]) {
+  --color-emerald-50: color-mix(in oklab, var(--st-lime-soft) 60%, #fff);
+  --color-emerald-100: var(--st-lime-soft);
+  --color-emerald-200: color-mix(in oklab, var(--st-lime) 55%, #fff);
+  --color-emerald-300: var(--st-lime);
+  --color-emerald-400: var(--st-lime-deep);
+  --color-emerald-500: color-mix(in oklab, var(--st-lime-deep) 75%, #1c1c1e);
+  --color-emerald-600: color-mix(in oklab, var(--st-lime-deep) 42%, #1c1c1e);
+  --color-emerald-700: color-mix(in oklab, var(--st-lime-deep) 34%, #1c1c1e);
+  --color-emerald-800: color-mix(in oklab, var(--st-lime-deep) 26%, #1c1c1e);
+  --color-green-50: var(--color-emerald-50);
+  --color-green-100: var(--color-emerald-100);
+  --color-green-200: var(--color-emerald-200);
+  --color-green-500: var(--color-emerald-500);
+  --color-green-600: var(--color-emerald-600);
+  --color-green-700: var(--color-emerald-700);
+  --rm-icon-bg: var(--st-lav-soft);
+  --rm-cta-1: var(--st-lime-soft);
+}
+html.dark:not([data-theme="minimal"]) {
+  --color-emerald-50: color-mix(in oklab, var(--st-lime) 14%, #16181d);
+  --color-emerald-100: color-mix(in oklab, var(--st-lime) 20%, #16181d);
+  --color-emerald-600: var(--st-lime);
+  --color-emerald-700: var(--st-lime);
+  --color-emerald-800: var(--st-lime);
+  --color-green-600: var(--st-lime);
+  --color-green-700: var(--st-lime);
+}
+/* theme.css gave every accent its own solid button colour in dark mode (indigo, teal ...): use the theme highlight. */
+html[data-theme="classic"], html[data-theme="classic"][data-accent] { --rm-solid: var(--st-lime); --rm-solid-hover: var(--st-lime-deep); }
+/* Empty-state confetti dots use the theme colours */
+html:not([data-theme="minimal"]) .tp-dot--a { background: var(--st-lav); }
+html:not([data-theme="minimal"]) .tp-dot--b { background: var(--st-lime-deep); }
+html:not([data-theme="minimal"]) .tp-dot--c { background: var(--st-card-b); opacity: .55; }
+html:not([data-theme="minimal"]) .tp-dot--d { background: var(--st-lime); }
+
+/* ---- compact sizes ---- */
+.st-chip { height: 2.5rem; gap: .5rem; padding: 0 .25rem 0 .9rem; font-size: .8125rem; }
+.st-chip .st-count { min-width: 1.875rem; height: 1.875rem; font-size: .75rem; padding: 0 .4rem; }
+.st-card { border-radius: 1.5rem; padding: .875rem .875rem .8rem 1rem; }
+.st-tag { height: 1.625rem; padding: 0 .65rem; font-size: .71875rem; }
+.st-actions button, .st-actions a, html .st-card .st-actions .st-cal > button { width: 2rem; height: 2rem; }
+.st-progress { height: 2.125rem; }
+.st-progress > b { padding: 0 .9rem; font-size: .75rem; }
+.st-day { gap: .25rem; }
+.st-day > i { font-size: .6875rem; }
+.st-day > span { width: 2.375rem; height: 2.375rem; font-size: .875rem; }
+.st-day[data-today="true"] > span { box-shadow: 0 0 0 2px var(--rm-page, #f6f6f4), 0 0 0 3.5px var(--st-lime-deep); }
+.st-next { gap: .7rem; padding: .375rem; }
+
+/* ---- bottom nav: docked near the bottom edge, full width on phones, icons with small labels ---- */
+.st-nav {
+  left: 12px; right: 12px; transform: none; bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  justify-content: space-around; gap: .25rem; padding: .3125rem; max-width: 26rem; margin: 0 auto;
+}
+.st-nav a {
+  flex: 1 1 0; width: auto; height: 3.25rem; flex-direction: column; gap: .125rem; background: transparent; color: #a9a9ad;
+}
+.st-nav a:hover { background: #2c2c2f; }
+.st-nav a[aria-current="page"] { background: var(--st-lime); color: var(--st-ink); }
+.st-nav a[aria-current="page"]::before { display: none; }
+.st-nav .st-nav-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: .625rem; font-weight: 600; letter-spacing: .01em; line-height: 1; }
+body.st-has-nav { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+html.dark .st-nav a[aria-current="page"] { background: var(--st-lime); color: var(--st-ink); }
+
+/* ---- small "at a glance" cards on the dashboard ---- */
+.st-glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.st-glance > button { text-align: left; border-radius: 1.25rem; padding: .7rem .8rem; display: flex; flex-direction: column; gap: .35rem; min-width: 0; transition: transform .15s ease; }
+.st-glance > button:active { transform: scale(.97); }
+.st-glance b { font-size: 1.5rem; font-weight: 500; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.st-glance small { font-size: .71875rem; font-weight: 600; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-glance .st-glance-top { display: flex; align-items: center; justify-content: space-between; }
+.st-glance .st-glance-top > span { width: 1.625rem; height: 1.625rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: rgb(255 255 255 / .75); color: #1c1c1e; }
+.st-card-lav .st-glance-top > span, .st-card-ink .st-glance-top > span { background: rgb(255 255 255 / .16); color: #fff; }
+.st-tile-lime { background: var(--st-lime-soft); }
+.st-tile-lav { background: var(--st-lav-soft); }
+html.dark .st-tile-lime { background: color-mix(in oklab, var(--st-lime) 16%, #16181d); }
+html.dark .st-tile-lav { background: color-mix(in oklab, var(--st-lav) 16%, #16181d); }
+html.dark .st-tile-lime .st-round-white, html.dark .st-tile-lav .st-round-white { background: #2a2e37; color: #ececee; }

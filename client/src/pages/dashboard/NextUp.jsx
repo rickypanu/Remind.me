@@ -38,18 +38,18 @@ export default function NextUp({ tasks }) {
   };
 
   return (
-    <section aria-label={t("Next deadline")} className="st-next mb-5">
-      <span className="st-round st-next-icon h-14 w-14" aria-hidden="true">
+    <section aria-label={t("Next deadline")} className="st-next mb-3">
+      <span className="st-round st-next-icon h-11 w-11" aria-hidden="true">
         <Clock size={24} strokeWidth={2} />
       </span>
       <div className="min-w-0 flex-1">
         <p className="st-next-k text-[12px] font-medium">{ms < 0 ? t("Was due {t} ago", { t: formatLeft(ms) }) : t("Next up · in {t}", { t: formatLeft(ms) })}</p>
-        <h2 data-no-translate className="truncate text-[17px] font-semibold leading-tight tracking-tight">{next.task.title}</h2>
+        <h2 data-no-translate className="truncate text-[15.5px] font-semibold leading-tight tracking-tight">{next.task.title}</h2>
         <p className="st-next-k mt-0.5 flex items-center gap-1.5 text-[12.5px]" data-no-translate>
           <Clock size={12} strokeWidth={2} className="text-[color:var(--st-lime)]" aria-hidden="true" /> {formatDueIst(next.task.due_date)}
         </p>
       </div>
-      <button type="button" onClick={jump} aria-label={t("Show this reminder")} className="st-round st-round-lime h-16 w-16 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--st-lime)]">
+      <button type="button" onClick={jump} aria-label={t("Show this reminder")} className="st-round st-round-lime h-12 w-12 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--st-lime)]">
         <ArrowRight size={26} strokeWidth={1.75} />
       </button>
     </section>

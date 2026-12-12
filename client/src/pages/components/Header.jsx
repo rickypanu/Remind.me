@@ -125,11 +125,11 @@ const Header = () => {
   return (
     <>
     <header
-      className={`sticky top-0 z-50 bg-[color:var(--rm-page)]/85 backdrop-blur-xl antialiased ${isLoggedIn ? '' : 'border-b border-slate-200/70'}`}
+      className={`sticky top-0 z-50 bg-[color:var(--rm-page)] antialiased ${isLoggedIn ? '' : 'border-b border-slate-200/70'}`}
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
       <div
-        className={`flex items-center justify-between gap-3 ${isLoggedIn ? 'h-[4.5rem]' : 'h-16'} mx-auto w-full ${
+        className={`flex items-center justify-between gap-3 ${isLoggedIn ? 'h-14' : 'h-16'} mx-auto w-full ${
           isLoggedIn ? 'max-w-3xl px-4 sm:px-6' : 'max-w-7xl px-4 sm:px-6 md:px-12 lg:px-20'
         }`}
       >
@@ -141,9 +141,9 @@ const Header = () => {
               className="flex shrink-0 items-center justify-center rounded-full active:scale-95 transition-transform outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             >
               {avatarUrl ? (
-                <img src={getAvatarSrc()} alt="" width="44" height="44" className="h-11 w-11 rounded-full object-cover grayscale-[.15]" />
+                <img src={getAvatarSrc()} alt="" width="38" height="38" className="h-[2.375rem] w-[2.375rem] rounded-full object-cover grayscale-[.15]" />
               ) : (
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500"><CircleUser size={24} strokeWidth={1.75} /></span>
+                <span className="flex h-[2.375rem] w-[2.375rem] items-center justify-center rounded-full bg-slate-100 text-slate-500"><CircleUser size={22} strokeWidth={1.75} /></span>
               )}
             </Link>
             <span className="hidden md:block"><Logo to="/u" /></span>
@@ -184,7 +184,7 @@ const Header = () => {
             <>
               <Link
                 to="/create-task"
-                className="st-round st-round-ink h-11 w-11 lg:w-auto lg:gap-2 lg:px-5 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                className="st-round st-round-ink h-10 w-10 lg:w-auto lg:gap-2 lg:px-5 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                 aria-label={t('New reminder')}
               >
                 <Plus size={20} strokeWidth={2.25} />
@@ -202,7 +202,7 @@ const Header = () => {
               <Link
                 to="/create-task"
                 aria-label={t('Add reminder')}
-                className="st-round st-round-ink h-11 w-11 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                className="st-round st-round-ink h-10 w-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 <Plus size={21} strokeWidth={2.25} />
               </Link>
