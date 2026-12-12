@@ -78,24 +78,28 @@ class Notifier:
         return users
 
     # ---- delivery --------------------------------------------------------------------------------
-    async def send_telegram(self, user: dict, title_html: str, body_html: str) -> Delivery:
+    async def send_telegram(self, user: dict, title_html: str, body_html: str, *, reply_markup: dict | None = None) -> Delivery:
         chat_id = user.get("telegram_chat_id")
         if not chat_id or not self.telegram.enabled:
             return Delivery.SKIPPED
-        outcome = await self.telegram.send(chat_id, title_html, body_html)
+        if reply_markup is not None:
+            outcome = await self.telegram.send(chat_id, title_html, body_html, reply_markup=reply_markup)
+        else:
+            outcome = await self.telegram.send(chat_id, title_html, body_html)
         if outcome is Outcome.SENT:
             return Delivery.SENT
         if outcome is Outcome.TRANSIENT:
             return Delivery.FAILED
         return Delivery.SKIPPED  # blocked bot / unknown chat / not configured: retrying cannot help
 
-    async def send_push(self, user: dict, title: str, body: str, data: dict | None = None) -> Delivery:
+    async def send_push(self, user: dict, title: str, body: str, data: dict | None = None, **options: Any) -> Delivery:
+        """``options`` go to the push sender as-is: ``urgency``, ``ttl``, ``topic`` (see WebPushSender.send)."""
         subscriptions = list(user.get("push_subscriptions") or [])
         if not subscriptions or not self.push.enabled:
             return Delivery.SKIPPED
 
         outcomes = await asyncio.gather(
-            *(self.push.send(s if isinstance(s, dict) else {}, title, body, **({"data": data} if data else {})) for s in subscriptions)
+            *(self.push.send(s if isinstance(s, dict) else {}, title, body, **({"data": data} if data else {}), **options) for s in subscriptions)
         )
         for subscription, outcome in zip(subscriptions, outcomes, strict=True):
             if outcome in (PushOutcome.GONE, PushOutcome.INVALID):

@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "వారం, నెల, సంవత్సరం",
 "Did not ring?": "మోగలేదా?",
 "Fix your phone": "మీ ఫోన్‌ను సరిచేయండి",
+
+// v54 language picker
+"Showing the app in": "యాప్ ఈ భాషలో ఉంది:",
+"Show all languages": "అన్ని భాషలు చూపించు",
+"Show fewer": "తక్కువ చూపించు",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "పూర్తి కాలేదు",
+"Remind me later": "తర్వాత గుర్తు చేయి",
+"In 10 minutes": "10 నిమిషాల్లో",
+"Tonight, 9 PM": "ఈ రాత్రి, 9 PM",
+"Tomorrow, 9 AM": "రేపు, 9 AM",
+"Moved to": "ఇక్కడికి మార్చబడింది:",
+"Couldn't move that reminder. Please try again.": "రిమైండర్‌ను మార్చలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+"Undo": "రద్దు చేయి",
+"this device": "ఈ పరికరం",
+"Rings on": "ఇక్కడ మోగుతుంది:",
+"blocked here": "ఇక్కడ బ్లాక్",
+"Test": "టెస్ట్",
+"Alerts are blocked on this device": "ఈ పరికరంలో అలర్ట్‌లు బ్లాక్ అయ్యాయి",
+"Your reminders won't ring here until you allow notifications.": "నోటిఫికేషన్‌లను అనుమతించే వరకు రిమైండర్లు ఇక్కడ మోగవు.",
+"How to fix": "ఎలా సరిచేయాలి",
+"Use Telegram instead": "బదులుగా Telegram వాడండి",
+"Want your reminders to ring on this phone?": "రిమైండర్లు ఈ ఫోన్‌లో మోగాలా?",
+"Right now they only show inside the app.": "ప్రస్తుతం అవి యాప్ లోపల మాత్రమే కనిపిస్తాయి.",
+"You add this often": "మీరు దీన్ని తరచుగా జోడిస్తారు",
+"Thank you! This really helps.": "ధన్యవాదాలు! ఇది నిజంగా సహాయపడుతుంది.",
+"Couldn't send that. Please try again.": "పంపలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+"No thanks": "వద్దు, ధన్యవాదాలు",
+"You've finished {n} reminders. What's one thing that annoyed you?": "మీరు {n} రిమైండర్లు పూర్తి చేశారు. మిమ్మల్ని ఇబ్బంది పెట్టిన ఒక విషయం ఏమిటి?",
+"Anything: slow, confusing, missing...": "ఏదైనా: నెమ్మదిగా, గందరగోళంగా, ఏదో లేదు...",
+"Send": "పంపండి",
+"Sent without your name or email.": "మీ పేరు లేదా ఇమెయిల్ లేకుండా పంపబడుతుంది.",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 రోజు తర్వాత",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "పూర్తయింది. బాగుంది!",
+"Couldn't update that reminder. Please try again.": "రిమైండర్‌ను అప్‌డేట్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "అప్‌డేట్ ఇమెయిల్స్",
+"A few e-mails a year about big new features. Your reminders are not affected.": "పెద్ద కొత్త ఫీచర్ల గురించి ఏడాదికి కొన్ని ఇమెయిల్స్. మీ రిమైండర్లపై ప్రభావం ఉండదు.",
 };

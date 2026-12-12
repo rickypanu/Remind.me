@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "आठवडा, महिना, वर्ष",
 "Did not ring?": "वाजले नाही?",
 "Fix your phone": "तुमचा फोन दुरुस्त करा",
+
+// v54 language picker
+"Showing the app in": "ॲप या भाषेत आहे:",
+"Show all languages": "सर्व भाषा दाखवा",
+"Show fewer": "कमी दाखवा",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "पूर्ण नाही",
+"Remind me later": "नंतर आठवण करा",
+"In 10 minutes": "10 मिनिटांत",
+"Tonight, 9 PM": "आज रात्री, 9 PM",
+"Tomorrow, 9 AM": "उद्या, 9 AM",
+"Moved to": "येथे हलवले:",
+"Couldn't move that reminder. Please try again.": "रिमाइंडर हलवता आले नाही. पुन्हा प्रयत्न करा.",
+"Undo": "पूर्ववत करा",
+"this device": "हे डिव्हाइस",
+"Rings on": "येथे वाजेल:",
+"blocked here": "येथे ब्लॉक",
+"Test": "टेस्ट",
+"Alerts are blocked on this device": "या डिव्हाइसवर अलर्ट ब्लॉक आहेत",
+"Your reminders won't ring here until you allow notifications.": "नोटिफिकेशनची परवानगी देईपर्यंत रिमाइंडर येथे वाजणार नाहीत.",
+"How to fix": "कसे दुरुस्त करावे",
+"Use Telegram instead": "त्याऐवजी Telegram वापरा",
+"Want your reminders to ring on this phone?": "रिमाइंडर या फोनवर वाजावेत का?",
+"Right now they only show inside the app.": "सध्या ते फक्त ॲपमध्ये दिसतात.",
+"You add this often": "तुम्ही हे नेहमी जोडता",
+"Thank you! This really helps.": "धन्यवाद! याची खरोखर मदत होते.",
+"Couldn't send that. Please try again.": "पाठवता आले नाही. पुन्हा प्रयत्न करा.",
+"No thanks": "नको, धन्यवाद",
+"You've finished {n} reminders. What's one thing that annoyed you?": "तुम्ही {n} रिमाइंडर पूर्ण केले. कोणती एक गोष्ट त्रासदायक वाटली?",
+"Anything: slow, confusing, missing...": "काहीही: हळू, गोंधळात टाकणारे, काहीतरी कमी...",
+"Send": "पाठवा",
+"Sent without your name or email.": "तुमच्या नावाशिवाय किंवा ईमेलशिवाय पाठवले जाते.",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 दिवसानंतर",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "पूर्ण झाले. छान!",
+"Couldn't update that reminder. Please try again.": "रिमाइंडर अपडेट करता आले नाही. पुन्हा प्रयत्न करा.",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "अपडेट ईमेल",
+"A few e-mails a year about big new features. Your reminders are not affected.": "मोठ्या नवीन फीचर्सबद्दल वर्षातून काही ईमेल. तुमच्या रिमाइंडरवर परिणाम होत नाही.",
 };

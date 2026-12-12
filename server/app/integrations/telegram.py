@@ -143,6 +143,18 @@ class TelegramClient:
         outcome, _ = await self._call("sendMessage", payload)
         return outcome
 
+    async def answer_callback(self, callback_id: str, text: str = "") -> bool:
+        """The small toast Telegram shows after a button tap (must be answered, or the button keeps spinning)."""
+        outcome, _ = await self._call("answerCallbackQuery", {"callback_query_id": callback_id, "text": text[:190]})
+        return outcome is Outcome.SENT
+
+    async def edit_buttons(self, chat_id: str | int, message_id: int, reply_markup: dict) -> bool:
+        """Swap the buttons under a message we sent (e.g. Done / Snooze -> "✅ Done")."""
+        outcome, _ = await self._call(
+            "editMessageReplyMarkup", {"chat_id": chat_id, "message_id": message_id, "reply_markup": reply_markup}
+        )
+        return outcome is Outcome.SENT
+
     async def set_webhook(self, url: str, secret_token: str, *, drop_pending_updates: bool = False) -> bool:
         """Register the webhook WITH a secret, so Telegram sends it back in X-Telegram-Bot-Api-Secret-Token."""
         outcome, _ = await self._call(
@@ -150,7 +162,7 @@ class TelegramClient:
             {
                 "url": url,
                 "secret_token": secret_token,
-                "allowed_updates": ["message"],
+                "allowed_updates": ["message", "callback_query"],  # callback_query: the Done / Snooze buttons
                 "drop_pending_updates": drop_pending_updates,
                 "max_connections": 20,
             },

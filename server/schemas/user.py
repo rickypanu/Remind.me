@@ -89,6 +89,7 @@ class UserUpdate(BaseModel):
     # Backup channels and summaries (opt-in)
     email_backup: bool | None = None      # e-mail a reminder when push and Telegram could not deliver it
     weekly_summary: bool | None = None    # Sunday evening: last week done, next week due
+    email_updates: bool | None = None     # e-mails about big app updates (admin announcements)
     onboarding_done: bool | None = None   # the first-run checklist was finished or dismissed
 
     @field_validator("username", mode="before")
@@ -112,6 +113,7 @@ class UserResponse(BaseModel):
     notify_lang: str = "en"
     email_backup: bool = False
     weekly_summary: bool = True
+    email_updates: bool = True
     onboarding_done: bool = False
     telegram_linked: bool = False
     google_linked: bool = False

@@ -1403,4 +1403,48 @@ export default {
 "Week, month, year": "Hafta, mahina, saal",
 "Did not ring?": "Baja nahi?",
 "Fix your phone": "Apna phone theek karo",
+
+// v54 language picker
+"Showing the app in": "App is bhasha me hai:",
+"Show all languages": "Saari bhashayein dikhao",
+"Show fewer": "Kam dikhao",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "Done nahi",
+"Remind me later": "Baad me yaad dilao",
+"In 10 minutes": "10 minute me",
+"Tonight, 9 PM": "Aaj raat, 9 PM",
+"Tomorrow, 9 AM": "Kal, 9 AM",
+"Moved to": "Shift kiya:",
+"Couldn't move that reminder. Please try again.": "Reminder shift nahi ho saka. Dobara try karo.",
+"Undo": "Undo",
+"this device": "ye device",
+"Rings on": "Yahan bajega:",
+"blocked here": "yahan blocked",
+"Test": "Test",
+"Alerts are blocked on this device": "Is device par alerts blocked hain",
+"Your reminders won't ring here until you allow notifications.": "Jab tak notifications allow nahi karoge, reminders yahan nahi bajenge.",
+"How to fix": "Kaise theek kare",
+"Use Telegram instead": "Telegram use karo",
+"Want your reminders to ring on this phone?": "Kya reminders is phone par bajne chahiye?",
+"Right now they only show inside the app.": "Abhi ye sirf app ke andar dikhte hain.",
+"You add this often": "Ye tum aksar add karte ho",
+"Thank you! This really helps.": "Thank you! Isse sach me madad milti hai.",
+"Couldn't send that. Please try again.": "Bhej nahi paaye. Dobara try karo.",
+"No thanks": "Nahi, thanks",
+"You've finished {n} reminders. What's one thing that annoyed you?": "Tumne {n} reminders poore kiye. Ek cheez jo pareshaan karti hai?",
+"Anything: slow, confusing, missing...": "Kuch bhi: slow, confusing, kuch missing...",
+"Send": "Bhejo",
+"Sent without your name or email.": "Tumhare naam ya email ke bina bheja jaata hai.",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 din baad",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "Done ho gaya. Badhiya!",
+"Couldn't update that reminder. Please try again.": "Reminder update nahi ho saka. Dobara try karo.",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "Update emails",
+"A few e-mails a year about big new features. Your reminders are not affected.": "Bade naye features ke baare me saal me kuch emails. Tumhare reminders par asar nahi padta.",
 };

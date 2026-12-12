@@ -43,6 +43,9 @@ async def send_test(request: Request, user_id: UserId, db: Db) -> dict:
         return {"push": "skipped", "telegram": "skipped"}
     title = "Test alert from GetRemindMe"
     body = "If you can see this, your reminders will reach you here."
-    push = await notifier.send_push(user, title, body)
+    # Same delivery path as a real reminder (high urgency, short life), so a passing test means reminders arrive too.
+    push = await notifier.send_push(
+        user, title, body, data={"tag": "test", "url": "/notifications", "kind": "test", "urgent": True}, urgency="high", ttl=300
+    )
     telegram = await notifier.send_telegram(user, f"<b>{title}</b>", body)
     return {"push": getattr(push, "value", str(push)), "telegram": getattr(telegram, "value", str(telegram))}

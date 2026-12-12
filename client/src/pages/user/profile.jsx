@@ -21,7 +21,7 @@ import { resolveAvatarSrc } from "../../utils/avatar";
 import MenuItem from "../components/MenuItems";
 import AvatarPickerModal from "../components/AvatarPickerModal";
 import AppearanceSettings from "../components/AppearanceSettings";
-import LanguageSwitcher from "../../components/LanguageSwitcher";
+import LanguagePicker from "../../components/LanguagePicker";
 import AppPage from "../../components/AppPage";
 import InstallSheet from "../../components/InstallSheet";
 import useInstall, { isIos, promptInstall } from "../../utils/install";
@@ -475,7 +475,7 @@ export default function Profile() {
           {/* Appearance: dark mode + Minimalism theme toggles */}
           <div>
             <h3 className="px-3 text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Language</h3>
-            <div className="bg-white border border-gray-100 rounded-[24px] p-4 shadow-[0_4px_20px_rgb(0,0,0,0.03)]"><LanguageSwitcher /></div>
+            <LanguagePicker />
           </div>
           <AppearanceSettings />
 

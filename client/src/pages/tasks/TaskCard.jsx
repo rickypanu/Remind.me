@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { CheckCircle2, Circle, Trash2, Clock, Loader2, Repeat, CloudOff, Flame, Timer, ListChecks, ArrowUpRight } from '../../components/icons';
+import { CheckCircle2, Circle, Trash2, Clock, Loader2, Repeat, CloudOff, Flame, Timer, ListChecks, ArrowUpRight, AlarmClock } from '../../components/icons';
+import { snoozeOptions } from '../../utils/snooze';
 import FocusTimerDialog from '../../components/FocusTimerDialog';
 import CalendarMenu from '../../components/CalendarMenu';
 import { getRelativeTime, formatDueIst } from '../../utils/date';
@@ -58,7 +59,7 @@ export const toneFor = (category) => {
   }
 };
 
-function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
+function TaskCard({ task, onToggle, onDelete, onEdit, onSnooze, isPrevious }) {
   const { t } = useI18n();
   const [showConfirm, setShowConfirm] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
@@ -68,6 +69,8 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
   const [localStatus, setLocalStatus] = useState(task.status);
   const [isUpdating, setIsUpdating] = useState(false);
   const [justChecked, setJustChecked] = useState(false);
+  const [showSnooze, setShowSnooze] = useState(false);
+  const snoozeRef = useRef(null);
 
   useEffect(() => {
     setLocalStatus(task.status);
@@ -106,7 +109,19 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
   // Urgency rail on the left edge: overdue (rose), under an hour (amber), high priority (amber), later today or beyond (accent).
   const msLeft = task.due_date ? new Date(task.due_date).getTime() - Date.now() : null;
 
-  // Touch swipe: right = complete / undo, left = edit. Mouse and pen use the buttons.
+  const canSnooze = !!onSnooze && (!task.schedule_type || task.schedule_type === 'once') && !isCompleted && !isPrevious;
+
+  // Close the snooze menu on outside tap or Escape
+  useEffect(() => {
+    if (!showSnooze) return undefined;
+    const away = (e) => { if (!snoozeRef.current?.contains(e.target)) setShowSnooze(false); };
+    const esc = (e) => { if (e.key === 'Escape') setShowSnooze(false); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [showSnooze]);
+
+  // Touch swipe: right = done (or undo), left = remind me later (one-time reminders) or edit. Mouse and pen use the buttons.
   const swipeHandlers = {
     onPointerDown: (e) => { if (e.pointerType === 'touch') drag.current = { x: e.clientX, y: e.clientY, on: false }; },
     onPointerMove: (e) => {
@@ -124,6 +139,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
       setSwipe(0);
       if (!d?.on) return;
       if (dx > 84 && !isUpdating) handleStatusChange();
+      else if (dx < -84 && canSnooze) setShowSnooze(true);
       else if (dx < -84 && onEdit && !isCompleted) setShowEdit(true);
     },
     onPointerCancel: () => { drag.current = null; setSwipe(0); },
@@ -136,6 +152,9 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
 
   return (
     <>
+      <div className="st-swipe">
+      {swipe > 20 && <div className="st-swipe-hint st-swipe-hint--done" aria-hidden="true">{isCompleted ? t('Not done') : t('Done')}</div>}
+      {swipe < -20 && <div className="st-swipe-hint st-swipe-hint--later" aria-hidden="true">{canSnooze ? t('Later') : t('Edit')}</div>}
       <div
         {...swipeHandlers}
         id={`task-${task.id}`}
@@ -247,12 +266,42 @@ function TaskCard({ task, onToggle, onDelete, onEdit, isPrevious }) {
                 <Timer size={17} strokeWidth={2} />
               </button>
             )}
+            {canSnooze && (
+              <span ref={snoozeRef} className="relative">
+                <button
+                  aria-label={`${t('Remind me later')}: ${task.title}`}
+                  title={t('Remind me later')}
+                  aria-haspopup="menu"
+                  aria-expanded={showSnooze}
+                  onClick={() => setShowSnooze((v) => !v)}
+                  className="focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                >
+                  <AlarmClock size={17} strokeWidth={2} />
+                </button>
+                {showSnooze && (
+                  <span role="menu" className="st-snooze">
+                    {snoozeOptions(Date.now(), task.due_date ? new Date(task.due_date).getTime() : null).map((o) => (
+                      <button
+                        key={o.id}
+                        role="menuitem"
+                        type="button"
+                        onClick={() => { setShowSnooze(false); onSnooze(task, o.at); }}
+                      >
+                        {t(o.label)}
+                        <small data-no-translate>{o.id === 'plus1d' ? formatDueIst(o.at) : formatDueIst(o.at).replace(/^.*?,\s*/, '')}</small>
+                      </button>
+                    ))}
+                  </span>
+                )}
+              </span>
+            )}
             {!isCompleted && !isPrevious && <CalendarMenu task={task} className="st-cal hidden sm:block" />}
             <button aria-label={`Delete task: ${task.title}`} title="Delete" onClick={() => setShowConfirm(true)} className="focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400">
               <Trash2 size={17} strokeWidth={2} />
             </button>
           </div>
         </div>
+      </div>
       </div>
 
       {showFocus && <FocusTimerDialog task={task} onClose={() => setShowFocus(false)} />}
@@ -280,6 +329,7 @@ export default React.memo(
     prev.onToggle === next.onToggle &&
     prev.onDelete === next.onDelete &&
     prev.onEdit === next.onEdit &&
+    prev.onSnooze === next.onSnooze &&
     prev.isPrevious === next.isPrevious &&
     sameTask(prev.task, next.task)
 );

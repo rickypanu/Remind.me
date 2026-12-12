@@ -139,7 +139,9 @@ class ApiSurfaceTests(unittest.TestCase):
                   # rounded public numbers for the landing page
                   "public_stats",
                   # the website reports its own crashes, also before anyone has logged in
-                  "report_client_error"}
+                  "report_client_error",
+                  # the "Stop update e-mails" link: a signed per-user token instead of a login (services/announce.py)
+                  "unsubscribe_page", "unsubscribe_one_click"}
         for path in V1_FILES:
             for function, _m, route, _kw in route_decorators(path):
                 if isinstance(route, str) and "{user_id}" in route:

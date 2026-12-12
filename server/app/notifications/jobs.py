@@ -18,9 +18,12 @@ from collections import defaultdict
 from datetime import timedelta
 from typing import Any
 
+from app.core.config import get_settings
 from app.db.ids import to_object_id
+from app.notifications.delivery_log import log_delivery
 from app.notifications.dispatch import Delivery, Notifier
 from app.notifications.messages import (
+    due_line,
     get_due_soon_copy,
     get_push_due_soon_copy,
     get_push_today_copy,
@@ -28,16 +31,23 @@ from app.notifications.messages import (
     get_short_reminder_copy,
     get_today_digest_copy,
     get_tomorrow_digest_copy,
+    push_reminder_extras,
+    telegram_reminder_keyboard,
 )
 from app.notifications.queries import find_recurring_projected_to_day, find_tasks
-from app.core.config import get_settings
-from app.notifications.delivery_log import log_delivery
-from app.notifications.rules import REMINDER_OFFSETS, email_backup_offset, minutes_left, offsets_for, reminder_flag, reminder_window
-from app.services.email import send_reminder_email
-from app.services.push_actions import action_token
+from app.notifications.rules import (
+    REMINDER_OFFSETS,
+    email_backup_offset,
+    minutes_left,
+    offsets_for,
+    reminder_flag,
+    reminder_window,
+)
 from app.notifications.voice import voice_of
 from app.repositories import TaskRepository
 from app.repositories.insights import DeliveryRepository, TaskExtrasRepository
+from app.services.email import send_reminder_email
+from app.services.push_actions import action_token
 from utils.recurrence import MISSED_GRACE, RECURRING_TYPES, advance_after_miss
 from utils.timezone import as_utc, ist_day_bounds_utc, now_ist, now_utc
 
@@ -87,16 +97,18 @@ async def _remind_one(n: Notifier, task: dict, minutes: int, now, users: dict) -
         seed = f"{task.get('_id')}|{task.get('due_date')}"
         if channel == "tele":
             if minutes == 60:
-                copy = await get_due_soon_copy(task_title=title, category=category, voice=voice, seed=seed)
+                head, line = await get_due_soon_copy(task_title=title, category=category, voice=voice, seed=seed)
             else:
-                copy = get_short_reminder_copy(title, category, left, html=True, voice=voice, seed=seed)
-            delivery = await n.send_telegram(user, *copy)
+                head, line = get_short_reminder_copy(title, category, left, html=True, voice=voice, seed=seed)
+            when = due_line(task.get("due_date"), now)
+            body = f"{line}\n🕘 <i>{when}</i>" if when else line
+            delivery = await n.send_telegram(user, head, body, reply_markup=telegram_reminder_keyboard(task["_id"]))
         else:
             copy = get_push_due_soon_copy(title, voice, seed) if minutes == 60 else get_short_reminder_copy(title, category, left, voice=voice, seed=seed)
             # The notification carries the task and a short-lived signed token, so its Snooze / Done buttons work
             # from the service worker without the page being open (see app/services/push_actions.py).
-            data = {"task_id": str(task["_id"]), "token": action_token(task["user_id"], task["_id"]), "tag": f"task-{task['_id']}"}
-            delivery = await n.send_push(user, *copy, data=data)
+            data, options = push_reminder_extras(task, left, action_token(task["user_id"], task["_id"]))
+            delivery = await n.send_push(user, *copy, data=data, **options)
 
         results.append(delivery)
         await log_delivery(n.db, task=task, channel=channel, offset=minutes, result=delivery.value, now=now)
@@ -176,7 +188,8 @@ async def _send_digest(n: Notifier, channel: str, user: dict | None, items: list
         voice = voice_of(user)
         seed = f"{user.get('_id')}|{when}|{hour}"
         copy = get_push_today_copy(titles, voice, seed) if when == "today" else get_push_tomorrow_copy(titles, voice, seed)
-        await n.send_push(user, *copy)
+        # One digest replaces the previous one on the device (same tag); it can wait a few hours, it is not urgent.
+        await n.send_push(user, *copy, data={"tag": f"digest-{when}", "url": "/u", "kind": "digest"}, urgency="normal", ttl=3 * 3600, topic=f"digest-{when}")
 
 
 async def digest_today(n: Notifier, channel: str) -> None:
@@ -281,13 +294,13 @@ async def remind_snoozed(n: Notifier) -> None:
             continue
         left = minutes_left(task["due_date"], now) if task.get("due_date") and as_utc(task["due_date"]) > now else 0
         head, line = get_short_reminder_copy(task.get("title", "Reminder"), task.get("category", "Other"), left, voice=voice_of(user), seed=f"snooze|{task['_id']}")
-        data = {"task_id": str(task["_id"]), "token": action_token(task["user_id"], task["_id"]), "tag": f"task-{task['_id']}"}
+        data, options = push_reminder_extras(task, left, action_token(task["user_id"], task["_id"]), kind="snooze")
         if "web" in n.channels:
-            result = await n.send_push(user, head, line, data=data)
+            result = await n.send_push(user, head, line, data=data, **options)
             await log_delivery(n.db, task=task, channel="web", offset=0, result=result.value, now=now)
         if "tele" in n.channels:
             tele_head, tele_line = get_short_reminder_copy(task.get("title", "Reminder"), task.get("category", "Other"), left, html=True, voice=voice_of(user), seed=f"snooze|{task['_id']}")
-            result = await n.send_telegram(user, tele_head, tele_line)
+            result = await n.send_telegram(user, tele_head, tele_line, reply_markup=telegram_reminder_keyboard(task["_id"]))
             await log_delivery(n.db, task=task, channel="tele", offset=0, result=result.value, now=now)
 
 
@@ -326,7 +339,7 @@ async def weekly_summary(n: Notifier) -> None:
             nxt = sorted(s["coming"], key=lambda t: as_utc(t["due_date"]))[:3]
             line += f" {len(s['coming'])} due this week: " + ", ".join(t.get("title", "Task") for t in nxt) + ("…" if len(s["coming"]) > 3 else "")
         if "web" in n.channels:
-            await n.send_push(user, head, line)
+            await n.send_push(user, head, line, data={"tag": "weekly", "url": "/report", "kind": "weekly"}, urgency="low", ttl=12 * 3600, topic="weekly")
         if "tele" in n.channels:
             await n.send_telegram(user, f"<b>{head}</b>", line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 

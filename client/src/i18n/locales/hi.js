@@ -1589,4 +1589,48 @@ export default {
 "Week, month, year": "हफ़्ता, महीना, साल",
 "Did not ring?": "बजा नहीं?",
 "Fix your phone": "अपना फ़ोन ठीक करें",
+
+// v54 language picker
+"Showing the app in": "ऐप इस भाषा में है:",
+"Show all languages": "सभी भाषाएँ दिखाएँ",
+"Show fewer": "कम दिखाएँ",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "पूरा नहीं",
+"Remind me later": "बाद में याद दिलाएँ",
+"In 10 minutes": "10 मिनट में",
+"Tonight, 9 PM": "आज रात, 9 PM",
+"Tomorrow, 9 AM": "कल, 9 AM",
+"Moved to": "यहाँ ले जाया गया:",
+"Couldn't move that reminder. Please try again.": "रिमाइंडर नहीं बदल सका। फिर से कोशिश करें।",
+"Undo": "वापस लें",
+"this device": "यह डिवाइस",
+"Rings on": "यहाँ बजेगा:",
+"blocked here": "यहाँ ब्लॉक है",
+"Test": "टेस्ट",
+"Alerts are blocked on this device": "इस डिवाइस पर अलर्ट ब्लॉक हैं",
+"Your reminders won't ring here until you allow notifications.": "जब तक आप नोटिफ़िकेशन की अनुमति नहीं देते, रिमाइंडर यहाँ नहीं बजेंगे।",
+"How to fix": "कैसे ठीक करें",
+"Use Telegram instead": "इसके बजाय Telegram इस्तेमाल करें",
+"Want your reminders to ring on this phone?": "क्या आप चाहते हैं कि रिमाइंडर इस फ़ोन पर बजें?",
+"Right now they only show inside the app.": "अभी वे सिर्फ़ ऐप के अंदर दिखते हैं।",
+"You add this often": "आप इसे अक्सर जोड़ते हैं",
+"Thank you! This really helps.": "धन्यवाद! इससे सच में मदद मिलती है।",
+"Couldn't send that. Please try again.": "भेज नहीं सके। फिर से कोशिश करें।",
+"No thanks": "नहीं, धन्यवाद",
+"You've finished {n} reminders. What's one thing that annoyed you?": "आपने {n} रिमाइंडर पूरे किए। कौन-सी एक चीज़ परेशान करती है?",
+"Anything: slow, confusing, missing...": "कुछ भी: धीमा, उलझन वाला, कुछ कमी...",
+"Send": "भेजें",
+"Sent without your name or email.": "आपके नाम या ईमेल के बिना भेजा जाता है।",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 दिन बाद",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "पूरा हो गया। बढ़िया!",
+"Couldn't update that reminder. Please try again.": "रिमाइंडर अपडेट नहीं हो सका। फिर से कोशिश करें।",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "अपडेट ईमेल",
+"A few e-mails a year about big new features. Your reminders are not affected.": "बड़े नए फ़ीचर के बारे में साल में कुछ ईमेल। आपके रिमाइंडर पर असर नहीं पड़ता।",
 };

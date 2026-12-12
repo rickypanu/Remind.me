@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "வாரம், மாதம், ஆண்டு",
 "Did not ring?": "ஒலிக்கவில்லையா?",
 "Fix your phone": "உங்கள் போனைச் சரிசெய்யவும்",
+
+// v54 language picker
+"Showing the app in": "ஆப் இந்த மொழியில்:",
+"Show all languages": "எல்லா மொழிகளையும் காட்டு",
+"Show fewer": "குறைவாகக் காட்டு",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "முடியவில்லை",
+"Remind me later": "பிறகு நினைவூட்டு",
+"In 10 minutes": "10 நிமிடங்களில்",
+"Tonight, 9 PM": "இன்று இரவு, 9 PM",
+"Tomorrow, 9 AM": "நாளை, 9 AM",
+"Moved to": "இங்கு நகர்த்தப்பட்டது:",
+"Couldn't move that reminder. Please try again.": "நினைவூட்டலை நகர்த்த முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+"Undo": "செயல்தவிர்",
+"this device": "இந்தச் சாதனம்",
+"Rings on": "இங்கு ஒலிக்கும்:",
+"blocked here": "இங்கு தடுக்கப்பட்டது",
+"Test": "சோதனை",
+"Alerts are blocked on this device": "இந்தச் சாதனத்தில் அலர்ட்கள் தடுக்கப்பட்டுள்ளன",
+"Your reminders won't ring here until you allow notifications.": "அறிவிப்புகளை அனுமதிக்கும் வரை நினைவூட்டல்கள் இங்கு ஒலிக்காது.",
+"How to fix": "எப்படிச் சரிசெய்வது",
+"Use Telegram instead": "பதிலாக Telegram பயன்படுத்தவும்",
+"Want your reminders to ring on this phone?": "நினைவூட்டல்கள் இந்த போனில் ஒலிக்க வேண்டுமா?",
+"Right now they only show inside the app.": "இப்போது அவை ஆப்பில் மட்டுமே தெரியும்.",
+"You add this often": "இதை நீங்கள் அடிக்கடி சேர்க்கிறீர்கள்",
+"Thank you! This really helps.": "நன்றி! இது உண்மையில் உதவுகிறது.",
+"Couldn't send that. Please try again.": "அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+"No thanks": "வேண்டாம், நன்றி",
+"You've finished {n} reminders. What's one thing that annoyed you?": "நீங்கள் {n} நினைவூட்டல்களை முடித்துள்ளீர்கள். உங்களை எரிச்சலூட்டிய ஒரு விஷயம் என்ன?",
+"Anything: slow, confusing, missing...": "எதுவும்: மெதுவாக, குழப்பமாக, ஏதோ இல்லை...",
+"Send": "அனுப்பு",
+"Sent without your name or email.": "உங்கள் பெயர் அல்லது மின்னஞ்சல் இல்லாமல் அனுப்பப்படும்.",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 நாள் கழித்து",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "முடிந்தது. அருமை!",
+"Couldn't update that reminder. Please try again.": "நினைவூட்டலைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "புதுப்பிப்பு மின்னஞ்சல்கள்",
+"A few e-mails a year about big new features. Your reminders are not affected.": "பெரிய புதிய அம்சங்கள் பற்றி ஆண்டுக்குச் சில மின்னஞ்சல்கள். உங்கள் நினைவூட்டல்கள் பாதிக்கப்படாது.",
 };

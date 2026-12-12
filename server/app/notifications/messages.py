@@ -76,3 +76,60 @@ def get_push_today_copy(titles: list[str], voice: Voice | None = None, seed: str
 
 def get_push_tomorrow_copy(titles: list[str], voice: Voice | None = None, seed: str = "") -> tuple[str, str]:
     return digest_copy(titles, "tomorrow", voice, seed or "tomorrow")
+
+
+# ---------------------------------------------------------------------------
+# Delivery details shared by the reminder jobs (push options, Telegram buttons, the "when" line)
+# ---------------------------------------------------------------------------
+def due_line(due, now) -> str:
+    """'9:00 PM · Today' / '9:00 AM · Tomorrow' / '9:00 AM · Mon 15 Dec', India time. Plain text."""
+    from utils.timezone import as_ist
+
+    if due is None:
+        return ""
+    d, n = as_ist(due), as_ist(now)
+    clock = d.strftime("%I:%M %p").lstrip("0")
+    days = (d.date() - n.date()).days
+    day = "Today" if days == 0 else "Tomorrow" if days == 1 else d.strftime("%a %d %b").replace(" 0", " ")
+    return f"{clock} · {day}"
+
+
+def push_reminder_extras(task: dict, left: int, token: str, *, kind: str = "reminder") -> tuple[dict, dict]:
+    """(payload data, sender options) for one reminder push.
+
+    * urgency "high" so a phone in Doze wakes for it at once;
+    * TTL no longer than the alert is useful (a 10-minute alert that arrives 40 minutes late only confuses);
+    * one Topic per task, so an offline phone that comes back gets the latest alert for a task, not a pile.
+    """
+    task_id = str(task["_id"])
+    due = task.get("due_date")
+    data = {
+        "task_id": task_id,
+        "token": token,
+        "tag": f"task-{task_id}",
+        "url": f"/u#task-{task_id}",
+        "kind": kind,
+        "minutes": int(max(0, left)),
+        "category": str(task.get("category") or "Other")[:40],
+        "urgent": bool(left <= 10 or task.get("priority") == "high"),
+    }
+    if due is not None:
+        from utils.timezone import as_utc
+
+        data["due"] = as_utc(due).isoformat().replace("+00:00", "Z")
+    ttl = max(60, min(3600, int(max(left, 1)) * 60))
+    return data, {"urgency": "high", "ttl": ttl, "topic": f"t{task_id}"[:32]}
+
+
+def telegram_reminder_keyboard(task_id) -> dict:
+    """Done / +10 min / +1 hour under a Telegram reminder (handled by the bot webhook: services/telegram_bot.py)."""
+    tid = str(task_id)
+    return {
+        "inline_keyboard": [
+            [
+                {"text": "✅ Done", "callback_data": f"d:{tid}"},
+                {"text": "⏰ 10 min", "callback_data": f"s10:{tid}"},
+                {"text": "⏰ 1 hour", "callback_data": f"s60:{tid}"},
+            ]
+        ]
+    }

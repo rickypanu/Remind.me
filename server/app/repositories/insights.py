@@ -37,6 +37,20 @@ class ClientErrorRepository:
         return [{k: r.get(k) for k in ("message", "path", "release", "created_at")} for r in rows]
 
 
+class FeedbackRepository:
+    """One-line answers to "What's one thing that annoyed you?". Anonymous: no user id is kept."""
+
+    def __init__(self, db: Any) -> None:
+        self._c = db["feedback"]
+
+    async def insert(self, doc: dict) -> None:
+        await self._c.insert_one(doc)
+
+    async def recent(self, limit: int = 20) -> list[dict]:
+        rows = await self._c.find({}).sort("created_at", -1).to_list(limit)
+        return [{k: r.get(k) for k in ("text", "path", "created_at")} for r in rows]
+
+
 class TaskExtrasRepository:
     """Task fields owned by push actions (snooze). Reminder TEXT is never read or written here."""
 
@@ -86,3 +100,7 @@ class CountsRepository:
 
     async def count(self, collection: str, query: dict | None = None) -> int:
         return await self._db[collection].count_documents(query or {})
+
+    async def distinct_users(self, query: dict) -> int:
+        """How many different users own at least one task matching ``query``."""
+        return len(await self._db["tasks"].distinct("user_id", query))

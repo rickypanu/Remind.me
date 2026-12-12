@@ -1,5 +1,6 @@
 """Small services behind the product-health routes, so routes never touch MongoDB (architecture rule A1)."""
 
+import time
 from datetime import timedelta
 from typing import Any
 
@@ -9,10 +10,13 @@ from app.core.errors import NotFound
 from app.db.ids import to_object_id
 from app.notifications.delivery_log import delivery_stats
 from app.repositories import UserRepository
-from app.repositories.insights import ClientErrorRepository, CountsRepository, TaskExtrasRepository
-import time
-
-from app.repositories.insights import DeliveryRepository
+from app.repositories.insights import (
+    ClientErrorRepository,
+    CountsRepository,
+    DeliveryRepository,
+    FeedbackRepository,
+    TaskExtrasRepository,
+)
 from utils.timezone import now_utc
 
 
@@ -29,8 +33,36 @@ async def record_client_error(db: Any, doc: dict) -> None:
     await ClientErrorRepository(db).insert(doc)
 
 
+async def record_feedback(db: Any, doc: dict) -> None:
+    await FeedbackRepository(db).insert(doc)
+
+
 async def load_user(db: Any, user_id: ObjectId) -> dict | None:
     return await UserRepository(db).get(user_id)
+
+
+async def usage_funnel(db: Any, days: int = 7) -> list[dict]:
+    """Where new people drop off, counted from data the app already keeps (no tracking events, no per-user list).
+
+    Each step is a number of users: signed up -> made a reminder -> alerts on -> finished a reminder -> active lately.
+    """
+    counts = CountsRepository(db)
+    live = {"deleted": {"$ne": True}}
+    since = now_utc() - timedelta(days=days)
+    alerts_on = {
+        "$or": [
+            {"push_subscriptions.0": {"$exists": True}},
+            {"telegram_chat_id": {"$exists": True, "$nin": [None, ""]}},
+        ]
+    }
+    finished = {"$or": [{"status": "completed"}, {"completed_count": {"$gt": 0}}]}
+    return [
+        {"key": "signed_up", "label": "Signed up", "users": await counts.count("users")},
+        {"key": "made_reminder", "label": "Made a reminder", "users": await counts.distinct_users(live)},
+        {"key": "alerts_on", "label": "Alerts on (push or Telegram)", "users": await counts.count("users", alerts_on)},
+        {"key": "finished_one", "label": "Finished a reminder", "users": await counts.distinct_users(finished)},
+        {"key": "active", "label": f"Active in the last {days} days", "users": await counts.distinct_users({"updated_at": {"$gte": since}})},
+    ]
 
 
 async def admin_overview(db: Any, days: int) -> dict:
@@ -39,6 +71,8 @@ async def admin_overview(db: Any, days: int) -> dict:
         "deliveries": await delivery_stats(db, days),
         "users": await counts.count("users"),
         "client_errors": await ClientErrorRepository(db).recent(30),
+        "funnel": await usage_funnel(db, days),
+        "feedback": await FeedbackRepository(db).recent(20),
     }
 
 

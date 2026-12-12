@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import AppPage from "../../components/AppPage";
+import AnnounceCard from "./AnnounceCard";
 import { Loader2, RefreshCw } from "../../components/icons";
 import useMe from "../../hooks/useMe";
 import usePageMeta from "../../utils/usePageMeta";
@@ -55,6 +56,8 @@ export default function Admin() {
         </button>
       </div>
 
+      <div className="mb-5"><AnnounceCard /></div>
+
       {!data ? (
         <p className="text-slate-500" data-no-translate>{busy ? "Loading…" : "No data."}</p>
       ) : (
@@ -71,6 +74,48 @@ export default function Admin() {
               </div>
             ))}
           </dl>
+          {(data.funnel || []).length > 0 && (
+            <section className={card} aria-labelledby="adm-fun">
+              <h2 id="adm-fun" className="st-title text-xl text-slate-900">Where people drop off</h2>
+              <p className="mt-1 text-sm text-slate-500">Counted from accounts and reminders. The biggest drop between two steps is the next thing to fix.</p>
+              <ol className="mt-4 space-y-2.5">
+                {data.funnel.map((step, i) => {
+                  const top = data.funnel[0].users || 1;
+                  const prev = i ? data.funnel[i - 1].users : null;
+                  const kept = prev ? Math.round((step.users / prev) * 100) : null;
+                  return (
+                    <li key={step.key}>
+                      <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
+                        <span className="font-semibold text-slate-800">{step.label}</span>
+                        <span className="shrink-0 tabular-nums text-slate-600">
+                          <b className="text-slate-900">{step.users}</b>
+                          {kept != null && <span className={kept < 50 ? "ml-2 font-semibold text-rose-600" : "ml-2"}>{kept}% of previous</span>}
+                        </span>
+                      </div>
+                      <div className="h-3 overflow-hidden rounded-full bg-[color:var(--st-grey)]">
+                        <span className="st-stripes block h-full rounded-full bg-[color:var(--st-lime-deep)]" style={{ width: `${Math.max(2, Math.round((step.users / top) * 100))}%` }} />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          )}
+
+          {(data.feedback || []).length > 0 && (
+            <section className={card} aria-labelledby="adm-fb">
+              <h2 id="adm-fb" className="st-title text-xl text-slate-900">What annoyed people</h2>
+              <ul className="mt-3 space-y-2">
+                {data.feedback.map((f, i) => (
+                  <li key={i} className="rounded-2xl bg-[color:var(--st-grey)] px-4 py-3 text-sm text-slate-800">
+                    <p className="whitespace-pre-wrap break-words">{f.text}</p>
+                    <p className="mt-1 text-xs text-slate-500">{f.path || "/"} · {f.created_at ? new Date(f.created_at).toLocaleString() : ""}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section className={card} aria-labelledby="adm-del">
             <h2 id="adm-del" className="st-title text-xl text-slate-900">Delivery by channel</h2>
             <div className="mt-4 overflow-x-auto">

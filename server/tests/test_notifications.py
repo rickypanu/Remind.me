@@ -28,6 +28,7 @@ class FakeTelegram:
 
     async def send(self, chat_id, title, body="", *, reply_markup=None):
         self.sent.append((str(chat_id), title, body))
+        self.markups = getattr(self, "markups", []) + [reply_markup]
         return self.outcome
 
 
@@ -35,9 +36,10 @@ class FakePush:
     def __init__(self, enabled=True):
         self.enabled, self.outcomes, self.sent = enabled, {}, []
 
-    async def send(self, subscription, title, body, data=None):
+    async def send(self, subscription, title, body, data=None, **options):
         endpoint = subscription.get("endpoint")
         self.sent.append((endpoint, title, body))
+        self.details = getattr(self, "details", []) + [(data or {}, options)]
         return self.outcomes.get(endpoint, PushOutcome.SENT)
 
 
@@ -75,6 +77,24 @@ class DueSoonTests(Base):
         self.assertEqual(len(self.push.sent), 1)
         task = await self.task(task_id)
         self.assertTrue(task["notified_tele_10m"] and task["notified_web_10m"])
+
+    async def test_push_reminder_is_urgent_short_lived_and_collapses_per_task(self):
+        task_id = await self.add_task(9)
+        await jobs.remind_upcoming_tasks(self.n)
+        data, options = self.push.details[0]
+        self.assertEqual(options["urgency"], "high")
+        self.assertLessEqual(options["ttl"], 10 * 60)  # a 10-minute alert is useless 40 minutes later
+        self.assertEqual(options["topic"], f"t{task_id}")
+        self.assertEqual((data["url"], data["kind"], data["tag"]), (f"/u#task-{task_id}", "reminder", f"task-{task_id}"))
+        self.assertTrue(data["urgent"] and data["due"].endswith("Z") and data["token"])
+
+    async def test_telegram_reminder_has_buttons_and_a_due_line(self):
+        task_id = await self.add_task(9)
+        await jobs.remind_upcoming_tasks(self.n)
+        buttons = self.tg.markups[0]["inline_keyboard"][0]
+        self.assertEqual([b["callback_data"] for b in buttons], [f"d:{task_id}", f"s10:{task_id}", f"s60:{task_id}"])
+        self.assertIn("🕘", self.tg.sent[0][2])
+        self.assertTrue(all(len(b["callback_data"]) <= 64 for b in buttons))  # Telegram's limit
 
     async def test_title_is_encrypted_at_rest_and_readable_in_the_message(self):
         task_id = await self.add_task(9)

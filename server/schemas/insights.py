@@ -39,10 +39,24 @@ class ClientErrorOut(BaseModel):
     created_at: datetime | None = None
 
 
+class FeedbackOut(BaseModel):
+    text: str | None = None
+    path: str | None = None
+    created_at: datetime | None = None
+
+
+class FunnelStep(BaseModel):
+    key: str
+    label: str
+    users: int
+
+
 class AdminOverview(BaseModel):
     deliveries: DeliveryStats
     users: int
     client_errors: list[ClientErrorOut]
+    funnel: list[FunnelStep] = []
+    feedback: list[FeedbackOut] = []
 
 
 class QuickMemoryOut(BaseModel):

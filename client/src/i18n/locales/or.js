@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "ସପ୍ତାହ, ମାସ, ବର୍ଷ",
 "Did not ring?": "ବାଜିଲା ନାହିଁ?",
 "Fix your phone": "ଆପଣଙ୍କ ଫୋନ ଠିକ କରନ୍ତୁ",
+
+// v54 language picker
+"Showing the app in": "ଆପ୍ ଏହି ଭାଷାରେ:",
+"Show all languages": "ସବୁ ଭାଷା ଦେଖାନ୍ତୁ",
+"Show fewer": "କମ୍ ଦେଖାନ୍ତୁ",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "ସମ୍ପୂର୍ଣ୍ଣ ହୋଇନି",
+"Remind me later": "ପରେ ମନେପକାନ୍ତୁ",
+"In 10 minutes": "10 ମିନିଟରେ",
+"Tonight, 9 PM": "ଆଜି ରାତି, 9 PM",
+"Tomorrow, 9 AM": "କାଲି, 9 AM",
+"Moved to": "ଏଠାକୁ ଘୁଞ୍ଚାଗଲା:",
+"Couldn't move that reminder. Please try again.": "ରିମାଇଣ୍ଡର ଘୁଞ୍ଚାଇ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+"Undo": "ପୂର୍ବବତ୍ କରନ୍ତୁ",
+"this device": "ଏହି ଡିଭାଇସ୍",
+"Rings on": "ଏଠାରେ ବାଜିବ:",
+"blocked here": "ଏଠାରେ ବ୍ଲକ୍",
+"Test": "ଟେଷ୍ଟ",
+"Alerts are blocked on this device": "ଏହି ଡିଭାଇସରେ ଆଲର୍ଟ ବ୍ଲକ୍ ହୋଇଛି",
+"Your reminders won't ring here until you allow notifications.": "ନୋଟିଫିକେସନ୍ ଅନୁମତି ନଦେବା ପର୍ଯ୍ୟନ୍ତ ରିମାଇଣ୍ଡର ଏଠାରେ ବାଜିବ ନାହିଁ।",
+"How to fix": "କିପରି ଠିକ୍ କରିବେ",
+"Use Telegram instead": "ଏହା ବଦଳରେ Telegram ବ୍ୟବହାର କରନ୍ତୁ",
+"Want your reminders to ring on this phone?": "ରିମାଇଣ୍ଡର ଏହି ଫୋନରେ ବାଜୁ ବୋଲି ଚାହୁଁଛନ୍ତି କି?",
+"Right now they only show inside the app.": "ବର୍ତ୍ତମାନ ସେଗୁଡ଼ିକ କେବଳ ଆପ୍ ଭିତରେ ଦେଖାଯାଏ।",
+"You add this often": "ଆପଣ ଏହାକୁ ବାରମ୍ବାର ଯୋଡ଼ନ୍ତି",
+"Thank you! This really helps.": "ଧନ୍ୟବାଦ! ଏହା ସତରେ ସାହାଯ୍ୟ କରେ।",
+"Couldn't send that. Please try again.": "ପଠାଇ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+"No thanks": "ନାହିଁ, ଧନ୍ୟବାଦ",
+"You've finished {n} reminders. What's one thing that annoyed you?": "ଆପଣ {n}ଟି ରିମାଇଣ୍ଡର ଶେଷ କରିଛନ୍ତି। କେଉଁ ଗୋଟିଏ କଥା ଆପଣଙ୍କୁ ବିରକ୍ତ କଲା?",
+"Anything: slow, confusing, missing...": "କିଛି ବି: ଧୀର, ଦ୍ୱନ୍ଦ୍ୱପୂର୍ଣ୍ଣ, କିଛି ନାହିଁ...",
+"Send": "ପଠାନ୍ତୁ",
+"Sent without your name or email.": "ଆପଣଙ୍କ ନାମ କିମ୍ବା ଇମେଲ ବିନା ପଠାଯାଏ।",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 ଦିନ ପରେ",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "ସମ୍ପୂର୍ଣ୍ଣ ହେଲା। ବଢ଼ିଆ!",
+"Couldn't update that reminder. Please try again.": "ରିମାଇଣ୍ଡର ଅପଡେଟ୍ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "ଅପଡେଟ୍ ଇମେଲ୍",
+"A few e-mails a year about big new features. Your reminders are not affected.": "ବଡ଼ ନୂଆ ଫିଚର ବିଷୟରେ ବର୍ଷକୁ କିଛି ଇମେଲ୍। ଆପଣଙ୍କ ରିମାଇଣ୍ଡର ଉପରେ ପ୍ରଭାବ ପଡ଼େ ନାହିଁ।",
 };

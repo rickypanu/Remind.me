@@ -35,9 +35,19 @@ class TgMessage(_Loose):
     contact: TgContact | None = None
 
 
+class TgCallbackQuery(_Loose):
+    """A tap on an inline button under one of our messages."""
+
+    id: str = Field(min_length=1, max_length=64)
+    from_user: TgUser = Field(alias="from")
+    message: TgMessage | None = None
+    data: str | None = Field(default=None, max_length=64)
+
+
 class TgUpdate(_Loose):
     update_id: int
     message: TgMessage | None = None
+    callback_query: TgCallbackQuery | None = None
 
 
 class BroadcastIn(BaseModel):

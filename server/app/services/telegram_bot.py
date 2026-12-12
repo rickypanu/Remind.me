@@ -6,6 +6,8 @@ The route (``app/api/v1/telegram.py``) has already proven that the request reall
     /start <token>   link this chat to the account that created <token> (single use, expires, see telegram_linking)
     shared contact   store the phone number, but only if the contact is the sender's OWN number
     /broadcast ...   admin only: the admin must be a private chat whose id equals ADMIN_TELEGRAM_ID
+    button taps      ✅ Done / ⏰ 10 min / ⏰ 1 hour under a reminder: only for a task owned by the account linked to
+                     the tapping chat (the task id alone proves nothing)
 
 Everything else is ignored silently. Groups and channels are ignored completely: a reminder bot talks to one person.
 """
@@ -13,13 +15,17 @@ Everything else is ignored silently. Groups and channels are ignored completely:
 import hmac
 import logging
 import re
+from datetime import datetime
 from typing import Any
 
 from app.core.config import get_settings
+from app.core.errors import AppError
 from app.integrations.telegram import TelegramClient, escape
 from app.notifications.dispatch import Notifier
+from app.repositories import UserRepository
 from app.services import telegram_linking as linking
-from schemas.telegram import TgMessage, TgUpdate
+from schemas.telegram import TgCallbackQuery, TgMessage, TgUpdate
+from utils.timezone import as_ist
 
 log = logging.getLogger("telegram_bot")
 
@@ -32,6 +38,13 @@ CONTACT_KEYBOARD = {
     "one_time_keyboard": True,
 }
 REMOVE_KEYBOARD = {"remove_keyboard": True}
+_BUTTON_RE = re.compile(r"^(d|s10|s60):([0-9a-f]{24})$")
+SNOOZE_MINUTES = {"s10": 10, "s60": 60}
+
+
+def _status_buttons(label: str) -> dict:
+    """After a tap the three buttons become one status button (tapping it again does nothing)."""
+    return {"inline_keyboard": [[{"text": label, "callback_data": "noop"}]]}
 
 
 def is_admin_chat(chat_id: int, admin_telegram_id: str | None) -> bool:
@@ -48,6 +61,9 @@ def normalise_phone(raw: str) -> str | None:
 
 async def handle_update(db: Any, notifier: Notifier, update: TgUpdate, *, start_broadcast) -> None:
     """``start_broadcast(title, body, report_chat_id)`` schedules the broadcast (a FastAPI background task)."""
+    if update.callback_query is not None:
+        await _handle_button(db, notifier.telegram, update.callback_query)
+        return
     message = update.message
     if message is None:
         return
@@ -141,3 +157,43 @@ async def _handle_broadcast(telegram: TelegramClient, message: TgMessage, text: 
         return
     start_broadcast(title, body, chat_id)
     await telegram.send(chat_id, "OK", "Broadcast started…")
+
+
+async def _handle_button(db: Any, telegram: TelegramClient, query: TgCallbackQuery) -> None:
+    """Done / Snooze under a reminder. Always answers the tap (Telegram shows a spinner until we do)."""
+    data = query.data or ""
+    message = query.message
+    if data == "noop" or message is None or message.chat.type != "private" or message.chat.id != query.from_user.id:
+        await telegram.answer_callback(query.id, "")
+        return
+    match = _BUTTON_RE.match(data)
+    if not match:
+        await telegram.answer_callback(query.id, "")
+        return
+    user = await UserRepository(db).find_by_telegram_chat(str(query.from_user.id))
+    if user is None:
+        await telegram.answer_callback(query.id, "This chat is not linked to an account any more.")
+        return
+
+    kind, task_id = match.groups()
+    # Imported here: the task service pulls in the whole task stack, which the rest of the bot does not need.
+    from app.services import insights
+    from app.services.tasks import build_task_service
+    from schemas.task import TaskStatusUpdate
+
+    try:
+        if kind == "d":
+            await build_task_service(db).set_status(user["_id"], task_id, TaskStatusUpdate(status="completed"))
+            toast, label = "Marked done. Nice work!", "✅ Done"
+        else:
+            until = datetime.fromisoformat(await insights.snooze(db, user["_id"], task_id, SNOOZE_MINUTES[kind]))
+            at = as_ist(until).strftime("%I:%M %p").lstrip("0")
+            toast, label = f"I'll remind you again at {at}.", f"⏰ Again at {at}"
+    except AppError:
+        await telegram.answer_callback(query.id, "This reminder is already done or was deleted.")
+        await telegram.edit_buttons(message.chat.id, message.message_id, {"inline_keyboard": []})
+        return
+
+    await telegram.answer_callback(query.id, toast)
+    if message.message_id is not None:
+        await telegram.edit_buttons(message.chat.id, message.message_id, _status_buttons(label))

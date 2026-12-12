@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "ವಾರ, ತಿಂಗಳು, ವರ್ಷ",
 "Did not ring?": "ರಿಂಗ್ ಆಗಲಿಲ್ಲವೇ?",
 "Fix your phone": "ನಿಮ್ಮ ಫೋನ್ ಸರಿಪಡಿಸಿ",
+
+// v54 language picker
+"Showing the app in": "ಆ್ಯಪ್ ಈ ಭಾಷೆಯಲ್ಲಿದೆ:",
+"Show all languages": "ಎಲ್ಲಾ ಭಾಷೆಗಳನ್ನು ತೋರಿಸಿ",
+"Show fewer": "ಕಡಿಮೆ ತೋರಿಸಿ",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "ಪೂರ್ಣವಾಗಿಲ್ಲ",
+"Remind me later": "ನಂತರ ನೆನಪಿಸಿ",
+"In 10 minutes": "10 ನಿಮಿಷಗಳಲ್ಲಿ",
+"Tonight, 9 PM": "ಇಂದು ರಾತ್ರಿ, 9 PM",
+"Tomorrow, 9 AM": "ನಾಳೆ, 9 AM",
+"Moved to": "ಇಲ್ಲಿಗೆ ಸರಿಸಲಾಗಿದೆ:",
+"Couldn't move that reminder. Please try again.": "ರಿಮೈಂಡರ್ ಸರಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+"Undo": "ರದ್ದುಮಾಡಿ",
+"this device": "ಈ ಸಾಧನ",
+"Rings on": "ಇಲ್ಲಿ ರಿಂಗ್ ಆಗುತ್ತದೆ:",
+"blocked here": "ಇಲ್ಲಿ ಬ್ಲಾಕ್",
+"Test": "ಪರೀಕ್ಷೆ",
+"Alerts are blocked on this device": "ಈ ಸಾಧನದಲ್ಲಿ ಅಲರ್ಟ್‌ಗಳು ಬ್ಲಾಕ್ ಆಗಿವೆ",
+"Your reminders won't ring here until you allow notifications.": "ನೋಟಿಫಿಕೇಶನ್ ಅನುಮತಿಸುವವರೆಗೆ ರಿಮೈಂಡರ್‌ಗಳು ಇಲ್ಲಿ ರಿಂಗ್ ಆಗುವುದಿಲ್ಲ.",
+"How to fix": "ಸರಿಪಡಿಸುವುದು ಹೇಗೆ",
+"Use Telegram instead": "ಬದಲಾಗಿ Telegram ಬಳಸಿ",
+"Want your reminders to ring on this phone?": "ರಿಮೈಂಡರ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ರಿಂಗ್ ಆಗಬೇಕೇ?",
+"Right now they only show inside the app.": "ಈಗ ಅವು ಆ್ಯಪ್ ಒಳಗೆ ಮಾತ್ರ ಕಾಣಿಸುತ್ತವೆ.",
+"You add this often": "ನೀವು ಇದನ್ನು ಆಗಾಗ ಸೇರಿಸುತ್ತೀರಿ",
+"Thank you! This really helps.": "ಧನ್ಯವಾದ! ಇದು ನಿಜವಾಗಿಯೂ ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+"Couldn't send that. Please try again.": "ಕಳುಹಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+"No thanks": "ಬೇಡ, ಧನ್ಯವಾದ",
+"You've finished {n} reminders. What's one thing that annoyed you?": "ನೀವು {n} ರಿಮೈಂಡರ್‌ಗಳನ್ನು ಮುಗಿಸಿದ್ದೀರಿ. ನಿಮಗೆ ಕಿರಿಕಿರಿ ಮಾಡಿದ ಒಂದು ವಿಷಯ ಯಾವುದು?",
+"Anything: slow, confusing, missing...": "ಏನಾದರೂ: ನಿಧಾನ, ಗೊಂದಲ, ಏನೋ ಇಲ್ಲ...",
+"Send": "ಕಳುಹಿಸಿ",
+"Sent without your name or email.": "ನಿಮ್ಮ ಹೆಸರು ಅಥವಾ ಇಮೇಲ್ ಇಲ್ಲದೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 ದಿನದ ನಂತರ",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "ಮುಗಿಯಿತು. ಚೆನ್ನಾಗಿದೆ!",
+"Couldn't update that reminder. Please try again.": "ರಿಮೈಂಡರ್ ಅಪ್‌ಡೇಟ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "ಅಪ್‌ಡೇಟ್ ಇಮೇಲ್‌ಗಳು",
+"A few e-mails a year about big new features. Your reminders are not affected.": "ದೊಡ್ಡ ಹೊಸ ವೈಶಿಷ್ಟ್ಯಗಳ ಬಗ್ಗೆ ವರ್ಷಕ್ಕೆ ಕೆಲವು ಇಮೇಲ್‌ಗಳು. ನಿಮ್ಮ ರಿಮೈಂಡರ್‌ಗಳ ಮೇಲೆ ಪರಿಣಾಮವಿಲ್ಲ.",
 };

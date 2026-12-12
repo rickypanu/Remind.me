@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "ആഴ്ച, മാസം, വർഷം",
 "Did not ring?": "അടിച്ചില്ലേ?",
 "Fix your phone": "നിങ്ങളുടെ ഫോൺ ശരിയാക്കുക",
+
+// v54 language picker
+"Showing the app in": "ആപ്പ് ഈ ഭാഷയിൽ:",
+"Show all languages": "എല്ലാ ഭാഷകളും കാണിക്കുക",
+"Show fewer": "കുറച്ച് കാണിക്കുക",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "പൂർത്തിയായില്ല",
+"Remind me later": "പിന്നീട് ഓർമ്മിപ്പിക്കുക",
+"In 10 minutes": "10 മിനിറ്റിൽ",
+"Tonight, 9 PM": "ഇന്ന് രാത്രി, 9 PM",
+"Tomorrow, 9 AM": "നാളെ, 9 AM",
+"Moved to": "ഇങ്ങോട്ട് മാറ്റി:",
+"Couldn't move that reminder. Please try again.": "റിമൈൻഡർ മാറ്റാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+"Undo": "പഴയപടിയാക്കുക",
+"this device": "ഈ ഉപകരണം",
+"Rings on": "ഇവിടെ റിംഗ് ചെയ്യും:",
+"blocked here": "ഇവിടെ ബ്ലോക്ക്",
+"Test": "ടെസ്റ്റ്",
+"Alerts are blocked on this device": "ഈ ഉപകരണത്തിൽ അലേർട്ടുകൾ ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു",
+"Your reminders won't ring here until you allow notifications.": "നോട്ടിഫിക്കേഷൻ അനുവദിക്കുന്നത് വരെ റിമൈൻഡറുകൾ ഇവിടെ റിംഗ് ചെയ്യില്ല.",
+"How to fix": "എങ്ങനെ ശരിയാക്കാം",
+"Use Telegram instead": "പകരം Telegram ഉപയോഗിക്കുക",
+"Want your reminders to ring on this phone?": "റിമൈൻഡറുകൾ ഈ ഫോണിൽ റിംഗ് ചെയ്യണോ?",
+"Right now they only show inside the app.": "ഇപ്പോൾ അവ ആപ്പിനുള്ളിൽ മാത്രമേ കാണൂ.",
+"You add this often": "നിങ്ങൾ ഇത് പലപ്പോഴും ചേർക്കുന്നു",
+"Thank you! This really helps.": "നന്ദി! ഇത് ശരിക്കും സഹായിക്കുന്നു.",
+"Couldn't send that. Please try again.": "അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+"No thanks": "വേണ്ട, നന്ദി",
+"You've finished {n} reminders. What's one thing that annoyed you?": "നിങ്ങൾ {n} റിമൈൻഡറുകൾ പൂർത്തിയാക്കി. നിങ്ങളെ ശല്യപ്പെടുത്തിയ ഒരു കാര്യം എന്താണ്?",
+"Anything: slow, confusing, missing...": "എന്തും: വേഗം കുറവ്, ആശയക്കുഴപ്പം, എന്തോ കുറവ്...",
+"Send": "അയയ്ക്കുക",
+"Sent without your name or email.": "നിങ്ങളുടെ പേരോ ഇമെയിലോ ഇല്ലാതെ അയയ്ക്കുന്നു.",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 ദിവസം കഴിഞ്ഞ്",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "പൂർത്തിയായി. കൊള്ളാം!",
+"Couldn't update that reminder. Please try again.": "റിമൈൻഡർ അപ്ഡേറ്റ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "അപ്ഡേറ്റ് ഇമെയിലുകൾ",
+"A few e-mails a year about big new features. Your reminders are not affected.": "വലിയ പുതിയ ഫീച്ചറുകളെക്കുറിച്ച് വർഷത്തിൽ ചില ഇമെയിലുകൾ. നിങ്ങളുടെ റിമൈൻഡറുകളെ ബാധിക്കില്ല.",
 };

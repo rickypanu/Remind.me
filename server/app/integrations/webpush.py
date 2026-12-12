@@ -35,7 +35,9 @@ ALLOWED_PUSH_HOSTS = frozenset(
 )
 WINDOWS_PUSH_SUFFIX = ".notify.windows.com"  # Microsoft Edge (WNS); switchable with PUSH_ALLOW_WINDOWS
 MAX_ENDPOINT_CHARS = 2048
-PUSH_TTL_SECONDS = 60 * 60  # a reminder that could not be delivered within an hour is stale
+PUSH_TTL_SECONDS = 60 * 60  # default: a message that could not be delivered within an hour is stale
+PAYLOAD_KEYS = ("task_id", "token", "tag", "url", "kind", "due", "minutes", "category", "urgent")
+_TOPIC_RE = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
 PUSH_TIMEOUT_SECONDS = 10
 
 _PRINTABLE_ASCII_RE = re.compile(r"^[\x21-\x7e]+$")  # no spaces, controls or non-ASCII (also rules out IDN tricks)
@@ -131,7 +133,20 @@ class WebPushSender:
         self._private_key = settings.vapid_private_key.get_secret_value() if settings.vapid_private_key else None
         self._claims = settings.vapid_claims
 
-    async def send(self, subscription: dict, title: str, body: str, data: dict | None = None) -> PushOutcome:
+    async def send(
+        self,
+        subscription: dict,
+        title: str,
+        body: str,
+        data: dict | None = None,
+        *,
+        urgency: str = "normal",
+        ttl: int = PUSH_TTL_SECONDS,
+        topic: str | None = None,
+    ) -> PushOutcome:
+        """``urgency="high"`` asks the push service to wake a sleeping phone now (Android Doze); ``ttl`` is how long an
+        undelivered message may wait; ``topic`` makes a newer message REPLACE an undelivered older one with the same
+        topic (an offline phone then gets only the latest alert for a task, not three)."""
         if not self.enabled or not self._private_key or not self._claims:
             return PushOutcome.DISABLED
         try:
@@ -143,10 +158,14 @@ class WebPushSender:
 
         message = {"title": title[:200], "body": body[:500]}
         if data:
-            message.update({k: v for k, v in data.items() if k in ("task_id", "token", "tag", "url")})
+            message.update({k: v for k, v in data.items() if k in PAYLOAD_KEYS})
         payload = json.dumps(message)
+        headers = {"Urgency": urgency if urgency in ("very-low", "low", "normal", "high") else "normal"}
+        if topic and _TOPIC_RE.match(topic):
+            headers["Topic"] = topic
+        ttl = max(30, min(int(ttl), 24 * 3600))
         try:
-            status = await asyncio.to_thread(self._send_blocking, checked.to_storage(), payload)
+            status = await asyncio.to_thread(self._send_blocking, checked.to_storage(), payload, headers, ttl)
         except Exception as exc:  # noqa: BLE001 - classify, never let one device break a delivery batch
             status = getattr(getattr(exc, "response", None), "status_code", None)
             if status in (404, 410):
@@ -157,7 +176,7 @@ class WebPushSender:
             return PushOutcome.GONE
         return PushOutcome.SENT
 
-    def _send_blocking(self, subscription: dict, payload: str) -> int | None:
+    def _send_blocking(self, subscription: dict, payload: str, headers: dict | None = None, ttl: int = PUSH_TTL_SECONDS) -> int | None:
         # Imported here so merely importing this module never needs the optional native dependencies.
         import requests
         from pywebpush import webpush
@@ -173,7 +192,8 @@ class WebPushSender:
                 data=payload,
                 vapid_private_key=self._private_key,
                 vapid_claims=dict(self._claims),  # pywebpush adds aud/exp to the dict it is given
-                ttl=PUSH_TTL_SECONDS,
+                ttl=ttl,
+                headers=dict(headers or {}),
                 timeout=PUSH_TIMEOUT_SECONDS,
                 requests_session=session,
             )

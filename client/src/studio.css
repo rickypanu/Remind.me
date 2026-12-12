@@ -603,3 +603,58 @@ html.dark .st-nav a[aria-current="page"] { background: var(--st-lime); color: va
 html.dark .st-tile-lime { background: color-mix(in oklab, var(--st-lime) 16%, #16181d); }
 html.dark .st-tile-lav { background: color-mix(in oklab, var(--st-lav) 16%, #16181d); }
 html.dark .st-tile-lime .st-round-white, html.dark .st-tile-lav .st-round-white { background: #2a2e37; color: #ececee; }
+
+/* ---- v54: language tiles ---- */
+.st-lang-on { background: var(--st-card-b); color: #fff; }
+.st-lang-check { background: var(--st-lime); color: #1c1c1e; }
+
+/* ---- v54: on phones the bottom nav is docked to the screen edge, so it joins the system bar below it
+   (manifest theme_color is the same ink colour) and nothing light shows underneath. ---- */
+@media (max-width: 639.98px) {
+  .st-nav {
+    left: 0; right: 0; bottom: 0; max-width: none; margin: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    padding: .375rem .5rem calc(.375rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -10px 30px -18px rgba(20, 20, 22, .45);
+  }
+  body.st-has-nav { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+  html.dark .st-nav { background: #1c1c1e; box-shadow: 0 -1px 0 rgb(255 255 255 / .06); }
+}
+
+/* ---- v55: Undo toast, snooze menu, swipe hints ---- */
+.rm-undo-toast { display: inline-flex; align-items: center; gap: .75rem; }
+.rm-undo-btn { flex: none; border-radius: 9999px; background: var(--st-lime); color: #1c1c1e; font-weight: 700; font-size: .8125rem; padding: .3rem .8rem; }
+.rm-undo-btn:focus-visible { outline: 2px solid #1c1c1e; outline-offset: 2px; }
+.st-swipe { position: relative; }
+.st-swipe-hint { position: absolute; inset: 0; border-radius: 1.5rem; display: flex; align-items: center; padding: 0 1.25rem; font-size: .8125rem; font-weight: 700; pointer-events: none; }
+.st-swipe-hint--done { background: var(--st-lime); color: #1c1c1e; justify-content: flex-start; }
+.st-swipe-hint--later { background: var(--st-card-b); color: #fff; justify-content: flex-end; }
+.st-snooze { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 30; min-width: 14.5rem; white-space: nowrap; border-radius: 1.25rem; background: #fff; padding: .375rem; box-shadow: 0 1px 2px rgba(20,20,22,.06), 0 18px 40px -16px rgba(20,20,22,.35); }
+.st-snooze button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: .75rem; border-radius: .9rem; padding: .55rem .75rem; font-size: .8125rem; font-weight: 600; color: #1c1c1e; text-align: left; }
+.st-snooze button:hover, .st-snooze button:focus-visible { background: var(--st-grey); outline: none; }
+.st-snooze small { font-weight: 500; color: #6b6b70; font-size: .75rem; }
+html.dark .st-snooze { background: #22252d; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 18px 40px -16px rgb(0 0 0 / .7); }
+html.dark .st-snooze button { color: #ececee; }
+html.dark .st-snooze button:hover { background: #2c3039; }
+html.dark .st-snooze small { color: #a3a3a8; }
+
+/* ---- v56: in-app reminder card (a push that arrives while the app is open) ---- */
+.rm-remind-toast { display: flex; gap: .75rem; align-items: flex-start; min-width: min(20rem, 82vw); max-width: 26rem; }
+.rm-remind-icon { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 9999px; display: grid; place-items: center; background: var(--st-lime); font-size: 1.05rem; }
+.rm-remind-text { display: flex; flex-direction: column; gap: .15rem; min-width: 0; flex: 1; }
+.rm-remind-text > b { font-size: .9375rem; font-weight: 700; line-height: 1.25; }
+.rm-remind-text > span { font-size: .8125rem; opacity: .8; line-height: 1.35; }
+.rm-remind-actions { display: flex; align-items: center; gap: .4rem; margin-top: .45rem; }
+.rm-remind-primary, .rm-remind-secondary { border-radius: 9999px; font-weight: 700; font-size: .8125rem; padding: .4rem .9rem; }
+.rm-remind-primary { background: #1c1c1e; color: #fff; }
+.rm-remind-secondary { background: var(--st-grey); color: #1c1c1e; }
+.rm-remind-close { margin-left: auto; width: 1.75rem; height: 1.75rem; border-radius: 9999px; font-size: 1.1rem; line-height: 1; color: #6b6b70; }
+.rm-remind-close:hover { background: var(--st-grey); }
+html.dark .rm-remind-primary { background: var(--st-lime); color: #1c1c1e; }
+html.dark .rm-remind-secondary { background: #2c3039; color: #ececee; }
+.rm-remind-primary:focus-visible, .rm-remind-secondary:focus-visible, .rm-remind-close:focus-visible { outline: 2px solid var(--st-lav-deep); outline-offset: 2px; }
+
+/* the reminder a notification pointed to */
+@keyframes st-flash { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 20%, 70% { box-shadow: 0 0 0 4px var(--st-lime-deep); } }
+.st-flash { animation: st-flash 1.8s ease 1; }
+@media (prefers-reduced-motion: reduce) { .st-flash { animation: none; outline: 3px solid var(--st-lime-deep); } }

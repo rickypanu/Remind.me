@@ -101,6 +101,8 @@ INDEX_SPECS: tuple[IndexSpec, ...] = (
     IndexSpec(collection="deliveries", keys=(("user_id", 1), ("created_at", -1)), name="ix_deliveries_user"),
     # --- client error reports (14 days) ------------------------------------------------------
     IndexSpec(collection="client_errors", keys=(("created_at", 1),), name="ttl_client_errors", options={"expireAfterSeconds": 14 * 24 * 3600}),
+    # --- one-line feedback from the app (90 days, anonymous) ---------------------------------
+    IndexSpec(collection="feedback", keys=(("created_at", 1),), name="ttl_feedback", options={"expireAfterSeconds": 90 * 24 * 3600}),
     # --- tasks -------------------------------------------------------------------------------
     # "my reminders", dashboard buckets
     IndexSpec(collection="tasks", keys=(("user_id", 1), ("due_date", 1)), name="ix_tasks_user_due"),

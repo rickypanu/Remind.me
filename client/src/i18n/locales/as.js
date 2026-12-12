@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "সপ্তাহ, মাহ, বছৰ",
 "Did not ring?": "বজা নাই?",
 "Fix your phone": "আপোনাৰ ফোন ঠিক কৰক",
+
+// v54 language picker
+"Showing the app in": "এপটো এই ভাষাত:",
+"Show all languages": "সকলো ভাষা দেখুৱাওক",
+"Show fewer": "কম দেখুৱাওক",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "হোৱা নাই",
+"Remind me later": "পিছত মনত পেলাওক",
+"In 10 minutes": "10 মিনিটত",
+"Tonight, 9 PM": "আজি ৰাতি, 9 PM",
+"Tomorrow, 9 AM": "কাইলৈ, 9 AM",
+"Moved to": "স্থানান্তৰ কৰা হ'ল:",
+"Couldn't move that reminder. Please try again.": "ৰিমাইণ্ডাৰটো স্থানান্তৰ কৰিব পৰা নগ'ল। পুনৰ চেষ্টা কৰক।",
+"Undo": "ঘূৰাই লওক",
+"this device": "এই ডিভাইচ",
+"Rings on": "বাজিব:",
+"blocked here": "ইয়াত ব্লক",
+"Test": "টেষ্ট",
+"Alerts are blocked on this device": "এই ডিভাইচত এলাৰ্ট ব্লক কৰা আছে",
+"Your reminders won't ring here until you allow notifications.": "জাননীৰ অনুমতি নিদিয়ালৈকে ৰিমাইণ্ডাৰ ইয়াত নাবাজিব।",
+"How to fix": "কেনেকৈ ঠিক কৰিব",
+"Use Telegram instead": "তাৰ সলনি Telegram ব্যৱহাৰ কৰক",
+"Want your reminders to ring on this phone?": "ৰিমাইণ্ডাৰ এই ফোনত বজাব বিচাৰে নেকি?",
+"Right now they only show inside the app.": "এতিয়া সেইবোৰ কেৱল এপৰ ভিতৰত দেখা যায়।",
+"You add this often": "আপুনি এইটো সঘনাই যোগ কৰে",
+"Thank you! This really helps.": "ধন্যবাদ! ই সঁচাকৈয়ে সহায় কৰে।",
+"Couldn't send that. Please try again.": "পঠিয়াব পৰা নগ'ল। পুনৰ চেষ্টা কৰক।",
+"No thanks": "নালাগে, ধন্যবাদ",
+"You've finished {n} reminders. What's one thing that annoyed you?": "আপুনি {n}টা ৰিমাইণ্ডাৰ সম্পূৰ্ণ কৰিলে। কোনটো কথাই আমনি দিলে?",
+"Anything: slow, confusing, missing...": "যিকোনো: লেহেমীয়া, বিভ্ৰান্তিকৰ, কিবা নাই...",
+"Send": "পঠিয়াওক",
+"Sent without your name or email.": "আপোনাৰ নাম বা ইমেইল অবিহনে পঠিওৱা হয়।",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 দিন পিছত",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "সম্পূৰ্ণ হ'ল। বঢ়িয়া!",
+"Couldn't update that reminder. Please try again.": "ৰিমাইণ্ডাৰ আপডেট কৰিব পৰা নগ'ল। পুনৰ চেষ্টা কৰক।",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "আপডেট ইমেইল",
+"A few e-mails a year about big new features. Your reminders are not affected.": "ডাঙৰ নতুন সুবিধাৰ বিষয়ে বছৰত কেইখনমান ইমেইল। আপোনাৰ ৰিমাইণ্ডাৰত প্ৰভাৱ নপৰে।",
 };

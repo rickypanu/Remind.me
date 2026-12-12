@@ -9,6 +9,7 @@
 
 from app.repositories.announcements import AnnouncementRepository
 from app.repositories.avatars import AvatarRepository
+from app.repositories.broadcasts import BroadcastJobRepository
 from app.repositories.completions import CompletionRepository
 from app.repositories.locks import LockRepository
 from app.repositories.password_resets import PasswordResetRepository
@@ -21,6 +22,7 @@ from app.repositories.users import UserRepository
 __all__ = [
     "AnnouncementRepository",
     "AvatarRepository",
+    "BroadcastJobRepository",
     "CompletionRepository",
     "LinkTokenRepository",
     "LockRepository",

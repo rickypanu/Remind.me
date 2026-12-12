@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "અઠવાડિયું, મહિનો, વર્ષ",
 "Did not ring?": "વાગ્યું નહીં?",
 "Fix your phone": "તમારો ફોન ઠીક કરો",
+
+// v54 language picker
+"Showing the app in": "એપ આ ભાષામાં છે:",
+"Show all languages": "બધી ભાષાઓ બતાવો",
+"Show fewer": "ઓછી બતાવો",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "પૂરું નથી",
+"Remind me later": "પછી યાદ અપાવો",
+"In 10 minutes": "10 મિનિટમાં",
+"Tonight, 9 PM": "આજે રાત્રે, 9 PM",
+"Tomorrow, 9 AM": "કાલે, 9 AM",
+"Moved to": "અહીં ખસેડ્યું:",
+"Couldn't move that reminder. Please try again.": "રિમાઇન્ડર ખસેડી શકાયું નહીં. ફરી પ્રયાસ કરો.",
+"Undo": "પાછું લો",
+"this device": "આ ડિવાઇસ",
+"Rings on": "અહીં વાગશે:",
+"blocked here": "અહીં બ્લોક",
+"Test": "ટેસ્ટ",
+"Alerts are blocked on this device": "આ ડિવાઇસ પર અલર્ટ બ્લોક છે",
+"Your reminders won't ring here until you allow notifications.": "નોટિફિકેશનની મંજૂરી ન આપો ત્યાં સુધી રિમાઇન્ડર અહીં નહીં વાગે.",
+"How to fix": "કેવી રીતે ઠીક કરવું",
+"Use Telegram instead": "તેના બદલે Telegram વાપરો",
+"Want your reminders to ring on this phone?": "શું રિમાઇન્ડર આ ફોન પર વાગે એવું ઇચ્છો છો?",
+"Right now they only show inside the app.": "હમણાં તે ફક્ત એપની અંદર દેખાય છે.",
+"You add this often": "તમે આ વારંવાર ઉમેરો છો",
+"Thank you! This really helps.": "આભાર! આનાથી ખરેખર મદદ મળે છે.",
+"Couldn't send that. Please try again.": "મોકલી શકાયું નહીં. ફરી પ્રયાસ કરો.",
+"No thanks": "ના, આભાર",
+"You've finished {n} reminders. What's one thing that annoyed you?": "તમે {n} રિમાઇન્ડર પૂરા કર્યા. કઈ એક વાત તમને હેરાન કરે છે?",
+"Anything: slow, confusing, missing...": "કંઈ પણ: ધીમું, ગૂંચવણભર્યું, કંઈક ખૂટે છે...",
+"Send": "મોકલો",
+"Sent without your name or email.": "તમારા નામ કે ઇમેઇલ વગર મોકલાય છે.",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 દિવસ પછી",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "પૂરું થયું. સરસ!",
+"Couldn't update that reminder. Please try again.": "રિમાઇન્ડર અપડેટ થઈ શક્યું નહીં. ફરી પ્રયાસ કરો.",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "અપડેટ ઇમેઇલ",
+"A few e-mails a year about big new features. Your reminders are not affected.": "મોટા નવા ફીચર વિશે વર્ષમાં થોડા ઇમેઇલ. તમારા રિમાઇન્ડર પર અસર થતી નથી.",
 };

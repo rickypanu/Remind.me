@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "সপ্তাহ, মাস, বছর",
 "Did not ring?": "বাজেনি?",
 "Fix your phone": "আপনার ফোন ঠিক করুন",
+
+// v54 language picker
+"Showing the app in": "অ্যাপটি এই ভাষায়:",
+"Show all languages": "সব ভাষা দেখান",
+"Show fewer": "কম দেখান",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "হয়নি",
+"Remind me later": "পরে মনে করিয়ে দিন",
+"In 10 minutes": "10 মিনিটে",
+"Tonight, 9 PM": "আজ রাতে, 9 PM",
+"Tomorrow, 9 AM": "আগামীকাল, 9 AM",
+"Moved to": "সরানো হয়েছে:",
+"Couldn't move that reminder. Please try again.": "রিমাইন্ডারটি সরানো গেল না। আবার চেষ্টা করুন।",
+"Undo": "ফিরিয়ে নিন",
+"this device": "এই ডিভাইস",
+"Rings on": "বাজবে:",
+"blocked here": "এখানে ব্লক",
+"Test": "টেস্ট",
+"Alerts are blocked on this device": "এই ডিভাইসে অ্যালার্ট ব্লক করা",
+"Your reminders won't ring here until you allow notifications.": "নোটিফিকেশনের অনুমতি না দিলে রিমাইন্ডার এখানে বাজবে না।",
+"How to fix": "কীভাবে ঠিক করবেন",
+"Use Telegram instead": "বরং Telegram ব্যবহার করুন",
+"Want your reminders to ring on this phone?": "রিমাইন্ডার কি এই ফোনে বাজাতে চান?",
+"Right now they only show inside the app.": "এখন সেগুলো শুধু অ্যাপের ভিতরে দেখা যায়।",
+"You add this often": "আপনি এটা প্রায়ই যোগ করেন",
+"Thank you! This really helps.": "ধন্যবাদ! এটা সত্যিই সাহায্য করে।",
+"Couldn't send that. Please try again.": "পাঠানো গেল না। আবার চেষ্টা করুন।",
+"No thanks": "না, ধন্যবাদ",
+"You've finished {n} reminders. What's one thing that annoyed you?": "আপনি {n}টি রিমাইন্ডার শেষ করেছেন। কোন একটা জিনিস বিরক্ত করেছে?",
+"Anything: slow, confusing, missing...": "যেকোনো কিছু: ধীর, বিভ্রান্তিকর, কিছু নেই...",
+"Send": "পাঠান",
+"Sent without your name or email.": "আপনার নাম বা ইমেল ছাড়া পাঠানো হয়।",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 দিন পরে",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "সম্পূর্ণ হয়েছে। দারুণ!",
+"Couldn't update that reminder. Please try again.": "রিমাইন্ডার আপডেট করা গেল না। আবার চেষ্টা করুন।",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "আপডেট ইমেল",
+"A few e-mails a year about big new features. Your reminders are not affected.": "বড় নতুন ফিচার নিয়ে বছরে কয়েকটি ইমেল। আপনার রিমাইন্ডারে কোনো প্রভাব পড়ে না।",
 };

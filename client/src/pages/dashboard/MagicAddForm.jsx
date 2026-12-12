@@ -17,6 +17,8 @@ import EditReminderDialog from "../../components/EditReminderDialog";
 const voiceLang = (lang) => (lang === "en" ? "en-IN" : lang === "hinglish" ? "hi-IN" : dateLocale(lang));
 const MAX_LENGTH = 500;
 const EXAMPLES = ["Gym tomorrow 7am", "Call mom in 30 min", "Revise every day 8pm", "kal sham 6 baje assignment"];
+// First visit: student-shaped starters, so the first reminder is one tap away
+const STARTERS = ["Assignment due Friday 11pm", "Exam Monday 9am", "Class tomorrow 10am", "Drink water every day 11am"];
 
 /** What the reminder will say, e.g. "31 Oct, 6:00 pm" or "Every Mon, Thu at 7:00 AM". */
 function whenLabel(payload) {
@@ -28,7 +30,7 @@ function whenLabel(payload) {
  * "Type or speak a reminder" box on the dashboard. The sentence is understood on the phone and saved at once
  * (see hooks/useQuickAdd.js), so it works in about a second, even offline or while the server is waking up.
  */
-export default function MagicAddForm({ isOffline, titles = [] }) {
+export default function MagicAddForm({ isOffline, titles = [], quick = [], isNew = false }) {
   const { t, lang } = useI18n();
   const [text, setText] = useState("");
   const inputRef = useRef(null);
@@ -156,17 +158,35 @@ export default function MagicAddForm({ isOffline, titles = [] }) {
           </p>
         ) : (
           <div className="scrollbar-hide -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5">
-            {EXAMPLES.map((example) => (
+            {quick.slice(0, 4).map((title) => (
+              <button
+                key={`q-${title}`}
+                type="button"
+                data-no-translate
+                title={t("You add this often")}
+                onClick={() => {
+                  setText(`${title} `);
+                  inputRef.current?.focus();
+                }}
+                className="inline-flex max-w-[12rem] shrink-0 items-center gap-1 rounded-full bg-[color:var(--st-lime-soft)] px-3 py-1.5 text-[12.5px] font-semibold text-slate-800 transition-colors hover:bg-[color:var(--st-lime)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-95"
+              >
+                <Repeat size={11} strokeWidth={2.6} aria-hidden="true" className="shrink-0 opacity-60" />
+                <span className="truncate">{title}</span>
+              </button>
+            ))}
+            {(isNew ? STARTERS : EXAMPLES).slice(0, Math.max(1, 4 - Math.min(quick.length, 4))).map((example) => (
               <button
                 key={example}
                 type="button"
+                data-no-translate={isNew ? "" : undefined}
                 onClick={() => {
-                  setText(t(example));
+                  // Starters stay in English so quick add always understands them
+                  setText(isNew ? example : t(example));
                   inputRef.current?.focus();
                 }}
                 className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-95"
               >
-                {example}
+                {isNew ? example : t(example)}
               </button>
             ))}
           </div>

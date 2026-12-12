@@ -30,6 +30,8 @@ import OverdueBanner from "./OverdueBanner";
 import NextUp from "./NextUp";
 import WeekStrip from "./WeekStrip";
 import GlanceCards from "./GlanceCards";
+import AlertsStatus from "./AlertsStatus";
+import FeedbackAsk from "./FeedbackAsk";
 import GettingStarted from "./GettingStarted";
 import TaskSkeleton from "./TaskSkeleton";
 import { useI18n } from "../../i18n/index.jsx";
@@ -150,11 +152,30 @@ export default function Dashboard() {
               ? `Done! Next reminder: ${formatDueIst(next.due_date)} IST`
               : "Done! That was the last reminder in this series.";
         }
-        notify.success(message + savedOfflineNote(t));
+        // A one-time reminder can be taken back for a few seconds (repeating ones already moved on to the next date).
+        if (next.status === "completed" && next.schedule_type === "once" && task.status !== "completed") {
+          notify.undo(message + savedOfflineNote(t), () => { toggleTask(next).catch(() => {}); }, { label: t("Undo") });
+        } else {
+          notify.success(message + savedOfflineNote(t));
+        }
       }
       return result;
     },
     [toggleTask, t, today]
+  );
+
+  // "Remind me later": moves a one-time reminder (its alerts are re-armed on the server); Undo puts the time back.
+  const handleSnooze = useCallback(
+    async (task, at) => {
+      const before = task.due_date;
+      try {
+        await editTask(task.id, { due_date: at });
+        notify.undo(`${t("Moved to")} ${formatDueIst(at)}` + savedOfflineNote(t), () => { editTask(task.id, { due_date: before }).catch(() => {}); }, { label: t("Undo") });
+      } catch {
+        notify.error(t("Couldn't move that reminder. Please try again."));
+      }
+    },
+    [editTask, t]
   );
 
   const handleDelete = useCallback(
@@ -165,7 +186,7 @@ export default function Dashboard() {
     [removeTask, t]
   );
 
-  const cardProps = (task) => ({ task, onToggle: handleToggle, onDelete: handleDelete, onEdit: editTask });
+  const cardProps = (task) => ({ task, onToggle: handleToggle, onDelete: handleDelete, onEdit: editTask, onSnooze: handleSnooze });
 
   const greeting = useMemo(() => greetingForHour(getIstHour()), []);
   const tabs = useMemo(
@@ -181,6 +202,18 @@ export default function Dashboard() {
   }, [categories, catFilter]);
   const byCat = useCallback((list) => (catFilter ? list.filter((x) => x.category === catFilter) : list), [catFilter]);
   const titles = useMemo(() => [...new Set(tasks.map((x) => x.title).filter(Boolean))].slice(0, 200), [tasks]);
+  // Quick chips from the person's own habits: one-time reminders they have added at least twice
+  const myQuick = useMemo(() => {
+    const seen = new Map();
+    for (const x of tasks) {
+      if (x.deleted || !x.title || (x.schedule_type && x.schedule_type !== "once")) continue;
+      const key = x.title.trim().toLowerCase();
+      const row = seen.get(key) || { title: x.title.trim(), n: 0 };
+      row.n += 1;
+      seen.set(key, row);
+    }
+    return [...seen.values()].filter((r) => r.n >= 2 && r.title.length <= 40).sort((a, b) => b.n - a.n).slice(0, 4).map((r) => r.title);
+  }, [tasks]);
   const counts = useMemo(() => dayCounts(tasks), [tasks]);
   const needle = query.trim().toLowerCase();
   const searchHits = useMemo(() => {
@@ -207,6 +240,36 @@ export default function Dashboard() {
     setActiveTab(id);
   }, []);
 
+
+  // Opened from a notification (/u#task-<id>): show that reminder, scroll to it and flash it once.
+  useEffect(() => {
+    if (!ready) return undefined;
+    const show = () => {
+      const m = /^#task-([\w-]+)$/.exec(window.location.hash || "");
+      if (!m) return;
+      const id = m[1];
+      if (upcoming.some((x) => String(x.id) === id) && activeTab !== "upcoming") changeTab("upcoming");
+      let tries = 0;
+      const find = () => {
+        const el = document.getElementById(`task-${id}`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.remove("st-flash");
+          void el.offsetWidth; // restart the animation
+          el.classList.add("st-flash");
+          el.focus?.({ preventScroll: true });
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        } else if (tries++ < 10) {
+          setTimeout(find, 120);
+        }
+      };
+      requestAnimationFrame(find);
+    };
+    show();
+    window.addEventListener("hashchange", show);
+    return () => window.removeEventListener("hashchange", show);
+  }, [ready, upcoming, activeTab, changeTab]);
+
   return (
     <div className="min-h-screen bg-[color:var(--rm-page)] pb-6 text-slate-900 antialiased relative overflow-x-clip">
       <Header />
@@ -229,6 +292,8 @@ export default function Dashboard() {
           )}
         </div>
 
+        {ready && <AlertsStatus hasPending={today.length + upcoming.length > 0} />}
+
         {ready && tasks.some((x) => !x.deleted) && (
           <GlanceCards
             today={today.length}
@@ -247,7 +312,9 @@ export default function Dashboard() {
 
         {ready && <GettingStarted hasTasks={tasks.some((x) => !x.deleted)} />}
 
-        <MagicAddForm isOffline={isOffline} titles={titles} />
+        <MagicAddForm isOffline={isOffline} titles={titles} quick={myQuick} isNew={ready && !tasks.some((x) => !x.deleted)} />
+
+        {ready && <FeedbackAsk doneCount={completed.length} />}
 
         <div id="overdue-anchor" className="scroll-mt-20"><OverdueBanner tasks={byCat(missed)} cardProps={cardProps} /></div>
 

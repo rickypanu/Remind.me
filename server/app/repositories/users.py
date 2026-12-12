@@ -88,6 +88,12 @@ class UserRepository:
     async def telegram_fields(self, user_id: ObjectId) -> dict | None:
         return await self._c.find_one({"_id": user_id}, {"telegram_chat_id": 1, "phone_number": 1})
 
+    async def find_by_telegram_chat(self, chat_id: str) -> dict | None:
+        """The account linked to this Telegram chat (only ``_id`` is loaded)."""
+        if not chat_id:
+            return None
+        return await self._c.find_one({"telegram_chat_id": str(chat_id)}, {"_id": 1})
+
     async def telegram_chat_ids(self) -> AsyncIterator[Any]:
         query = {"telegram_chat_id": {"$exists": True, "$nin": [None, ""]}}
         async for user in self._c.find(query, {"telegram_chat_id": 1}):

@@ -1575,4 +1575,48 @@ export default {
 "Week, month, year": "ਹਫ਼ਤਾ, ਮਹੀਨਾ, ਸਾਲ",
 "Did not ring?": "ਵੱਜਿਆ ਨਹੀਂ?",
 "Fix your phone": "ਆਪਣਾ ਫ਼ੋਨ ਠੀਕ ਕਰੋ",
+
+// v54 language picker
+"Showing the app in": "ਐਪ ਇਸ ਭਾਸ਼ਾ ਵਿੱਚ ਹੈ:",
+"Show all languages": "ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਦਿਖਾਓ",
+"Show fewer": "ਘੱਟ ਦਿਖਾਓ",
+
+// v55 UX: snooze, alerts, feedback
+"Not done": "ਪੂਰਾ ਨਹੀਂ",
+"Remind me later": "ਬਾਅਦ ਵਿੱਚ ਯਾਦ ਕਰਾਓ",
+"In 10 minutes": "10 ਮਿੰਟ ਵਿੱਚ",
+"Tonight, 9 PM": "ਅੱਜ ਰਾਤ, 9 PM",
+"Tomorrow, 9 AM": "ਕੱਲ੍ਹ, 9 AM",
+"Moved to": "ਇੱਥੇ ਭੇਜਿਆ:",
+"Couldn't move that reminder. Please try again.": "ਰਿਮਾਈਂਡਰ ਨਹੀਂ ਹਿਲਾਇਆ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+"Undo": "ਵਾਪਸ ਲਓ",
+"this device": "ਇਹ ਡਿਵਾਈਸ",
+"Rings on": "ਇੱਥੇ ਵੱਜੇਗਾ:",
+"blocked here": "ਇੱਥੇ ਬਲੌਕ",
+"Test": "ਟੈਸਟ",
+"Alerts are blocked on this device": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਅਲਰਟ ਬਲੌਕ ਹਨ",
+"Your reminders won't ring here until you allow notifications.": "ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਨੋਟੀਫਿਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੰਦੇ, ਰਿਮਾਈਂਡਰ ਇੱਥੇ ਨਹੀਂ ਵੱਜਣਗੇ।",
+"How to fix": "ਕਿਵੇਂ ਠੀਕ ਕਰੀਏ",
+"Use Telegram instead": "ਇਸਦੀ ਥਾਂ Telegram ਵਰਤੋ",
+"Want your reminders to ring on this phone?": "ਕੀ ਤੁਸੀਂ ਚਾਹੁੰਦੇ ਹੋ ਕਿ ਰਿਮਾਈਂਡਰ ਇਸ ਫ਼ੋਨ 'ਤੇ ਵੱਜਣ?",
+"Right now they only show inside the app.": "ਹੁਣ ਇਹ ਸਿਰਫ਼ ਐਪ ਦੇ ਅੰਦਰ ਦਿਖਦੇ ਹਨ।",
+"You add this often": "ਤੁਸੀਂ ਇਹ ਅਕਸਰ ਜੋੜਦੇ ਹੋ",
+"Thank you! This really helps.": "ਧੰਨਵਾਦ! ਇਸ ਨਾਲ ਸੱਚਮੁੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ।",
+"Couldn't send that. Please try again.": "ਭੇਜ ਨਹੀਂ ਸਕੇ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+"No thanks": "ਨਹੀਂ, ਧੰਨਵਾਦ",
+"You've finished {n} reminders. What's one thing that annoyed you?": "ਤੁਸੀਂ {n} ਰਿਮਾਈਂਡਰ ਪੂਰੇ ਕੀਤੇ। ਕਿਹੜੀ ਇੱਕ ਗੱਲ ਤੰਗ ਕਰਦੀ ਹੈ?",
+"Anything: slow, confusing, missing...": "ਕੁਝ ਵੀ: ਹੌਲੀ, ਉਲਝਣ ਵਾਲਾ, ਕੁਝ ਘੱਟ...",
+"Send": "ਭੇਜੋ",
+"Sent without your name or email.": "ਤੁਹਾਡੇ ਨਾਮ ਜਾਂ ਈਮੇਲ ਤੋਂ ਬਿਨਾਂ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ।",
+
+// v55 UX: snooze, alerts, feedback
+"1 day later": "1 ਦਿਨ ਬਾਅਦ",
+
+// v55 UX: snooze, alerts, feedback
+"Marked done. Nice work!": "ਪੂਰਾ ਹੋ ਗਿਆ। ਵਧੀਆ!",
+"Couldn't update that reminder. Please try again.": "ਰਿਮਾਈਂਡਰ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+
+// v55 UX: snooze, alerts, feedback
+"Update e-mails": "ਅੱਪਡੇਟ ਈਮੇਲ",
+"A few e-mails a year about big new features. Your reminders are not affected.": "ਵੱਡੇ ਨਵੇਂ ਫੀਚਰਾਂ ਬਾਰੇ ਸਾਲ ਵਿੱਚ ਕੁਝ ਈਮੇਲ। ਤੁਹਾਡੇ ਰਿਮਾਈਂਡਰਾਂ 'ਤੇ ਅਸਰ ਨਹੀਂ ਪੈਂਦਾ।",
 };

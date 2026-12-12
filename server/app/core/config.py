@@ -238,6 +238,9 @@ class Settings(BaseSettings):
     brevo_api_key: SecretStr | None = None
     email_sender_address: EmailStr | None = None
     email_sender_name: str = "GetRemindMe"
+    # Update e-mails sent per run of an announcement. Brevo's free plan allows about 300 e-mails a day in total;
+    # an announcement that hits this cap pauses, and the admin page offers "Send to the rest" the next day.
+    email_broadcast_limit: int = 280
 
     # ---- web push (VAPID) ----------------------------------------------------------------
     vapid_private_key: SecretStr | None = None

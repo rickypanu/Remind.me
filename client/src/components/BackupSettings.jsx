@@ -45,6 +45,13 @@ export default function BackupSettings() {
           label={t("Sunday summary")}
           hint={t("Sunday evening: what you finished last week and what is due this week.")}
         />
+        <Switch
+          on={me ? me.email_updates !== false : true}
+          disabled={!me}
+          onChange={(v) => save({ email_updates: v })}
+          label={t("Update e-mails")}
+          hint={t("A few e-mails a year about big new features. Your reminders are not affected.")}
+        />
       </div>
     </div>
   );
