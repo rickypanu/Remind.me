@@ -1619,4 +1619,8 @@ export default {
 // v55 UX: snooze, alerts, feedback
 "Update e-mails": "اپڈیٹ ای میلز",
 "A few e-mails a year about big new features. Your reminders are not affected.": "بڑے نئے فیچرز کے بارے میں سال میں چند ای میلز۔ آپ کے ریمائنڈرز پر اثر نہیں پڑتا۔",
+
+// v55 UX: snooze, alerts, feedback
+"Offline · changes are saved": "آف لائن · تبدیلیاں محفوظ ہیں",
+"Some changes haven't reached the cloud yet. They're safe on this device and we'll keep trying.": "کچھ تبدیلیاں ابھی کلاؤڈ تک نہیں پہنچیں۔ یہ اس ڈیوائس پر محفوظ ہیں، ہم کوشش جاری رکھیں گے۔",
 };

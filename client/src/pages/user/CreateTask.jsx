@@ -250,7 +250,7 @@ export default function CreateTask() {
       await createTask(payload);
       const created =
         scheduleType === "once" ? "Reminder created." : scheduleType === "daily" ? "Daily reminder created." : "Weekly reminder created.";
-      notify.success(navigator.onLine ? created : `${created} Saved on this device. It will sync when you're back online.`);
+      notify.success(created);
       if (again) {
         // Keep the schedule and category (lists of similar reminders), clear the rest.
         touched.current = new Set();

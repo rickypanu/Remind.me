@@ -81,7 +81,6 @@ export default function Login() {
     try {
       // Stores the short-lived access token and the rotating refresh token (the API client renews the former silently)
       await login.mutateAsync({ email, password: formData.password });
-      notify.success(t("Welcome back!"));
       navigate("/u");
     } catch (err) {
       setError(getErrorMessage(err));

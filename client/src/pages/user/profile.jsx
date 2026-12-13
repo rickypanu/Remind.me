@@ -278,7 +278,6 @@ export default function Profile() {
     try {
       await renameUser.mutateAsync(trimmedName);
       setIsEditingName(false);
-      notify.success("Name updated.");
     } catch (error) {
       console.error("Failed to update name:", error);
       notify.error(error, "Could not update your name. Please try again.");

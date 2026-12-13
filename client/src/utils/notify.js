@@ -13,7 +13,7 @@ import { getErrorMessage } from "./errors";
 const base = { className: "rm-toast", position: "top-center" };
 
 export const notify = {
-  success: (message, opts = {}) => toast.success(message, { ...base, duration: 3000, ...opts }),
+  success: (message, opts = {}) => toast.success(message, { ...base, duration: 2200, ...opts }),
   info: (message, opts = {}) => toast(message, { ...base, duration: 3500, icon: "ℹ️", ...opts }),
   // Accepts a string OR an error object. Errors stay on screen a little longer so they can be read.
   error: (errOrMessage, fallback = "Something went wrong. Please try again.", opts = {}) => {

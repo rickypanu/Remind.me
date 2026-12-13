@@ -27,7 +27,6 @@ export default function GoogleButton({ label = "Continue with Google" }) {
     finishGoogleRedirect()
       .then((tokens) => {
         if (alive && tokens) {
-          notify.success(t("Welcome!"));
           navigate("/u", { replace: true });
         }
       })
@@ -45,7 +44,6 @@ export default function GoogleButton({ label = "Continue with Google" }) {
     try {
       const tokens = await signInWithGoogle();
       if (tokens) {
-        notify.success(t("Welcome!"));
         navigate("/u", { replace: true });
       }
     } catch (err) {

@@ -69,7 +69,7 @@ export default function EditReminderDialog({ task, onClose, onSave }) {
     setSaving(true);
     try {
       await onSave(task.id, changes);
-      notify.success(navigator.onLine ? "Reminder updated." : "Reminder updated. Saved on this device.");
+      notify.success("Reminder updated.");
       onClose();
     } catch {
       setError("Couldn't save that change. Please try again.");

@@ -1619,4 +1619,8 @@ export default {
 // v55 UX: snooze, alerts, feedback
 "Update e-mails": "புதுப்பிப்பு மின்னஞ்சல்கள்",
 "A few e-mails a year about big new features. Your reminders are not affected.": "பெரிய புதிய அம்சங்கள் பற்றி ஆண்டுக்குச் சில மின்னஞ்சல்கள். உங்கள் நினைவூட்டல்கள் பாதிக்கப்படாது.",
+
+// v55 UX: snooze, alerts, feedback
+"Offline · changes are saved": "ஆஃப்லைன் · மாற்றங்கள் சேமிக்கப்பட்டன",
+"Some changes haven't reached the cloud yet. They're safe on this device and we'll keep trying.": "சில மாற்றங்கள் இன்னும் கிளவுடை அடையவில்லை. அவை இந்தச் சாதனத்தில் பாதுகாப்பாக உள்ளன, நாங்கள் தொடர்ந்து முயற்சிப்போம்.",
 };

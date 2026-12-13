@@ -125,6 +125,8 @@ They reuse the old accent ids, so a colour someone picked before maps to one of 
 
 **Send an update to everyone (v57):** Admin page → write a title and a plain-text message, tick Updates page / Telegram / E-mail, "Send a test to me", then "Send to everyone". E-mails go out in the background, at most `EMAIL_BROADCAST_LIMIT` per run (default 280, for Brevo's daily cap); a paused job shows "Send to the rest". Nobody gets the same e-mail twice. Every e-mail has a one-click "Stop update e-mails" link (`/v1/email/unsubscribe`), and users can switch "Update e-mails" off in Profile → Notifications.
 
+**Quiet sync (v58):** saving and syncing happen silently in the background. No more "Syncing…", "Changes saved to cloud", "Back online" or "Saved on this device" messages. Offline shows a small "Offline · changes are saved" label at the top that shrinks to an icon after 4 s. One quiet message appears only if changes still haven't uploaded after 3 minutes online; a change the server rejects is still reported at once. Redundant "Welcome back" / "Name updated" toasts were removed, and success toasts last 2.2 s.
+
 ## License
 This project is proprietary and developed by Ricky Panu.
 

@@ -71,7 +71,6 @@ function TodayEmpty({ done, t }) {
   );
 }
 
-const savedOfflineNote = (t) => (navigator.onLine ? "" : " " + t("Saved on this device."));
 
 export default function Dashboard() {
   const { t, locale } = useI18n();
@@ -154,9 +153,9 @@ export default function Dashboard() {
         }
         // A one-time reminder can be taken back for a few seconds (repeating ones already moved on to the next date).
         if (next.status === "completed" && next.schedule_type === "once" && task.status !== "completed") {
-          notify.undo(message + savedOfflineNote(t), () => { toggleTask(next).catch(() => {}); }, { label: t("Undo") });
+          notify.undo(message, () => { toggleTask(next).catch(() => {}); }, { label: t("Undo") });
         } else {
-          notify.success(message + savedOfflineNote(t));
+          notify.success(message);
         }
       }
       return result;
@@ -170,7 +169,7 @@ export default function Dashboard() {
       const before = task.due_date;
       try {
         await editTask(task.id, { due_date: at });
-        notify.undo(`${t("Moved to")} ${formatDueIst(at)}` + savedOfflineNote(t), () => { editTask(task.id, { due_date: before }).catch(() => {}); }, { label: t("Undo") });
+        notify.undo(`${t("Moved to")} ${formatDueIst(at)}`, () => { editTask(task.id, { due_date: before }).catch(() => {}); }, { label: t("Undo") });
       } catch {
         notify.error(t("Couldn't move that reminder. Please try again."));
       }
@@ -181,7 +180,7 @@ export default function Dashboard() {
   const handleDelete = useCallback(
     async (task) => {
       await removeTask(task);
-      notify.success(t("Reminder deleted.") + savedOfflineNote(t));
+      notify.success(t("Reminder deleted."));
     },
     [removeTask, t]
   );
